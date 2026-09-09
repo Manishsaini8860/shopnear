@@ -37,6 +37,8 @@ function App() {
   const [nearbyProducts, setNearbyProducts] = useState(false)
   const [userLocation, setUserLocation] = useState(null)
 
+  const [menuOpen, setMenuOpen] = useState(false)
+
   useEffect(() => {
     fetchProducts()
   }, [])
@@ -147,27 +149,32 @@ function App() {
   function goHome() {
     setView('home')
     setNearbyProducts(false)
+    setMenuOpen(false)
   }
 
   function goProducts() {
     setView('products')
     setNearbyProducts(false)
+    setMenuOpen(false)
   }
 
   function goAdd() {
     setFormSuccess('')
     setFormError('')
     setView('add')
+    setMenuOpen(false)
   }
 
   function goAbout() {
     setView('about')
     setNearbyProducts(false)
+    setMenuOpen(false)
   }
 
   function openDetails(product) {
     setSelectedProduct(product)
     setView('details')
+    setMenuOpen(false)
   }
 
   function backToProducts() {
@@ -293,6 +300,7 @@ function App() {
         setNearbyProducts(true)
         setGettingLocation(false)
         setView('products')
+        setMenuOpen(false)
       },
       (error) => {
         setGettingLocation(false)
@@ -438,12 +446,17 @@ function App() {
   return (
     <div className="app">
       <Header
+        view={view}
         goHome={goHome}
         goProducts={goProducts}
         goAdd={goAdd}
         goAbout={goAbout}
         findNearbyProducts={findNearbyProducts}
         gettingLocation={gettingLocation}
+        search={search}
+        setSearch={setSearch}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
       />
 
       {view === 'home' && (
@@ -452,6 +465,8 @@ function App() {
           goAdd={goAdd}
           products={products}
           openDetails={openDetails}
+          categories={categories}
+          setCategory={setCategory}
         />
       )}
 
@@ -497,52 +512,101 @@ function App() {
 
       {view === 'about' && <About />}
 
-      <Footer />
+      <Footer
+        goHome={goHome}
+        goProducts={goProducts}
+        goAdd={goAdd}
+        goAbout={goAbout}
+      />
     </div>
   )
 }
 
 function Header({
+  view,
   goHome,
   goProducts,
   goAdd,
   goAbout,
   findNearbyProducts,
   gettingLocation,
+  search,
+  setSearch,
+  menuOpen,
+  setMenuOpen,
 }) {
+  function handleHeaderSearchSubmit(e) {
+    e.preventDefault()
+    goProducts()
+  }
+
   return (
     <header className="header">
       <div className="header-inner">
         <button className="logo" onClick={goHome}>
-          ShopNear
+          Shop<span className="logo-accent">Near</span>
         </button>
 
-        <nav className="nav">
-          <button onClick={goHome}>
+        <form
+          className="header-search"
+          onSubmit={handleHeaderSearchSubmit}
+        >
+          <input
+            type="text"
+            placeholder="Search products, categories..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <button type="submit" className="header-search-btn" aria-label="Search">
+            🔍
+          </button>
+        </form>
+
+        <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
+          <button
+            className={view === 'home' ? 'nav-link active' : 'nav-link'}
+            onClick={goHome}
+          >
             Home
           </button>
 
-          <button onClick={goProducts}>
+          <button
+            className={view === 'products' ? 'nav-link active' : 'nav-link'}
+            onClick={goProducts}
+          >
             Products
           </button>
 
           <button
+            className="nav-link nav-nearby"
             onClick={findNearbyProducts}
             disabled={gettingLocation}
           >
-            {gettingLocation
-              ? 'Finding...'
-              : '📍 Nearby'}
+            {gettingLocation ? 'Finding...' : '📍 Nearby'}
           </button>
 
-          <button onClick={goAdd}>
+          <button
+            className={view === 'add' ? 'nav-link active' : 'nav-link'}
+            onClick={goAdd}
+          >
             Add Product
           </button>
 
-          <button onClick={goAbout}>
+          <button
+            className={view === 'about' ? 'nav-link active' : 'nav-link'}
+            onClick={goAbout}
+          >
             About
           </button>
         </nav>
+
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
       </div>
     </header>
   )
@@ -553,57 +617,91 @@ function Home({
   goAdd,
   products,
   openDetails,
+  categories,
+  setCategory,
 }) {
-  const latestProducts = products.slice(0, 6)
-  const featuredCategories = Array.from(
-    new Set(products.map((product) => product.category).filter(Boolean))
-  ).slice(0, 5)
+  const latestProducts = products.slice(0, 8)
+  const categoryChips = categories.filter((c) => c !== 'All Categories')
+
+  function handleCategoryClick(cat) {
+    setCategory(cat)
+    goProducts()
+  }
 
   return (
     <main>
       <section className="hero">
         <div className="hero-content">
-          <h1>Good finds are closer than you think.</h1>
-
+          <span className="hero-eyebrow">Local Marketplace</span>
+          <h1>Shop Local. Discover Nearby.</h1>
           <p>
-            Shop from nearby sellers and discover
-            products available in your local area.
+            Find products from sellers around you and shop conveniently
+            from your local market.
           </p>
 
           <div className="hero-buttons">
-            <button
-              className="btn btn-primary"
-              onClick={goProducts}
-            >
+            <button className="btn btn-primary" onClick={goProducts}>
               Browse Products
             </button>
 
-            <button
-              className="btn btn-outline"
-              onClick={goAdd}
-            >
+            <button className="btn btn-outline" onClick={goAdd}>
               Sell Your Product
             </button>
           </div>
         </div>
+
+        <div className="hero-cards">
+          <div className="hero-mini-card">
+            <span className="hero-mini-icon">🛍️</span>
+            <p>Local Products</p>
+          </div>
+          <div className="hero-mini-card">
+            <span className="hero-mini-icon">📍</span>
+            <p>Nearby Sellers</p>
+          </div>
+          <div className="hero-mini-card">
+            <span className="hero-mini-icon">🤝</span>
+            <p>Trusted Community</p>
+          </div>
+        </div>
       </section>
+
+      {categoryChips.length > 0 && (
+        <section className="section category-section">
+          <div className="section-header">
+            <h2>Shop by Category</h2>
+          </div>
+
+          <div className="category-chips">
+            {categoryChips.map((cat) => (
+              <button
+                key={cat}
+                className="category-chip"
+                onClick={() => handleCategoryClick(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="section-header">
           <h2>Latest Products</h2>
 
-          <button
-            className="text-button"
-            onClick={goProducts}
-          >
-            View All
+          <button className="text-button" onClick={goProducts}>
+            View All →
           </button>
         </div>
 
         {latestProducts.length === 0 ? (
-          <p className="empty-text">
-            No products available yet.
-          </p>
+          <div className="empty-state">
+            <p className="empty-title">No products available yet.</p>
+            <p className="empty-subtitle">
+              Be the first to list a product on ShopNear.
+            </p>
+          </div>
         ) : (
           <div className="product-grid">
             {latestProducts.map((product, index) => (
@@ -616,30 +714,6 @@ function Home({
           </div>
         )}
       </section>
-
-      {featuredCategories.length > 0 && (
-        <section className="section category-section">
-          <div className="section-header">
-            <div>
-              <h2>Browse local picks</h2>
-              <p>Explore what sellers around you are offering.</p>
-            </div>
-          </div>
-
-          <div className="category-list">
-            {featuredCategories.map((item) => (
-              <button
-                className="category-chip"
-                key={item}
-                onClick={goProducts}
-              >
-                <span>{item.slice(0, 1).toUpperCase()}</span>
-                {item}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
     </main>
   )
 }
@@ -661,142 +735,125 @@ function ProductsPage({
     <main className="products-page">
       <section className="section">
         <div className="page-title">
-          <h1>
-            {nearbyProducts
-              ? '📍 Nearby Products'
-              : 'Products'}
-          </h1>
+          <h1>{nearbyProducts ? 'Products Near You' : 'All Products'}</h1>
 
           <p>
             {nearbyProducts
-              ? 'Products available within 10 km of your location.'
+              ? 'Discover products available from sellers around your location.'
               : 'Find products from local sellers.'}
           </p>
+
+          {nearbyProducts && (
+            <span className="location-indicator">
+              📍 Products within 10 km
+            </span>
+          )}
         </div>
 
         <div className="filters">
           <input
             type="text"
+            className="search-box"
             placeholder="Search products..."
             value={search}
-            onChange={(e) =>
-              setSearch(e.target.value)
-            }
+            onChange={(e) => setSearch(e.target.value)}
           />
 
           <select
+            className="category-select"
             value={category}
-            onChange={(e) =>
-              setCategory(e.target.value)
-            }
+            onChange={(e) => setCategory(e.target.value)}
           >
             {categories.map((item) => (
-              <option
-                key={item}
-                value={item}
-              >
+              <option key={item} value={item}>
                 {item}
               </option>
             ))}
           </select>
         </div>
 
-        {loading && (
-          <p className="status-text">
-            Loading products...
-          </p>
+        {loading && <p className="status-text">Loading products...</p>}
+
+        {errorMsg && <p className="error-text">{errorMsg}</p>}
+
+        {nearbyProducts && !loading && !errorMsg && products.length === 0 && (
+          <div className="empty-state">
+            <p className="empty-title">No products found within 10 km.</p>
+            <p className="empty-subtitle">
+              Try browsing all products instead.
+            </p>
+          </div>
         )}
 
-        {errorMsg && (
-          <p className="error-text">
-            {errorMsg}
-          </p>
+        {!nearbyProducts && !loading && !errorMsg && products.length === 0 && (
+          <div className="empty-state">
+            <p className="empty-title">No products found.</p>
+            <p className="empty-subtitle">
+              Try a different search term or category.
+            </p>
+          </div>
         )}
 
-        {nearbyProducts &&
-          !loading &&
-          !errorMsg &&
-          products.length === 0 && (
-            <p className="empty-text">
-              No products found within 10 km.
-            </p>
-          )}
-
-        {!nearbyProducts &&
-          !loading &&
-          !errorMsg &&
-          products.length === 0 && (
-            <p className="empty-text">
-              No products found.
-            </p>
-          )}
-
-        {!loading &&
-          !errorMsg &&
-          products.length > 0 && (
-            <div className="product-grid">
-              {products.map((product, index) => (
-                <ProductCard
-                  key={`${product.name}-${index}`}
-                  product={product}
-                  openDetails={openDetails}
-                  showDistance={nearbyProducts}
-                />
-              ))}
-            </div>
-          )}
+        {!loading && !errorMsg && products.length > 0 && (
+          <div className="product-grid">
+            {products.map((product, index) => (
+              <ProductCard
+                key={`${product.name}-${index}`}
+                product={product}
+                openDetails={openDetails}
+                showDistance={nearbyProducts}
+              />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   )
 }
 
-function ProductCard({
-  product,
-  openDetails,
-  showDistance = false,
-}) {
+function ProductCard({ product, openDetails, showDistance = false }) {
   return (
-    <article className="product-card">
-      <div className="product-image">
+    <article className="product-card" onClick={() => openDetails(product)}>
+      <div className="product-image-wrap">
         {product.image_url ? (
           <img
+            className="product-image"
             src={product.image_url}
             alt={product.name}
           />
         ) : (
-          <div className="no-image">
-            No Image
-          </div>
+          <div className="image-placeholder">No Image</div>
+        )}
+
+        {showDistance && product.distance !== null && (
+          <span className="distance-badge">
+            📍 {product.distance.toFixed(1)} km away
+          </span>
         )}
       </div>
 
       <div className="product-info">
-        <p className="product-category">
-          {product.category || 'Other'}
-        </p>
+        <span className="category">{product.category || 'Other'}</span>
 
         <h3>{product.name}</h3>
 
-        <p className="product-description">
-          {product.description ||
-            'No description available.'}
+        <p className="description">
+          {product.description || 'No description available.'}
         </p>
 
-        {showDistance &&
-          product.distance !== null && (
-            <p className="status-text">
-              📍 {product.distance.toFixed(1)} km away
-            </p>
-          )}
+        {product.seller_location && (
+          <p className="card-seller-location">📍 {product.seller_location}</p>
+        )}
 
         <div className="product-bottom">
-          <strong>₹{product.price}</strong>
+          <span className="price">₹{product.price}</span>
 
           <button
-            className="btn btn-primary small-btn"
-            onClick={() =>
+            className="btn btn-primary view-button"
+            onClick={(e) => {
+              e.stopPropagation()
               openDetails(product)
-            }
+            }}
           >
             View Details
           </button>
@@ -825,19 +882,14 @@ function AddProductPage({
       <section className="section">
         <div className="page-title">
           <h1>Add Product</h1>
-
-          <p>
-            List your product for nearby customers.
-          </p>
+          <p>List your product for nearby customers.</p>
         </div>
 
-        <form
-          className="product-form"
-          onSubmit={handleAddProduct}
-        >
+        <form className="product-form" onSubmit={handleAddProduct}>
+          <div className="form-section-title">Product Information</div>
+
           <div className="form-group">
             <label>Product Name</label>
-
             <input
               type="text"
               name="name"
@@ -849,7 +901,6 @@ function AddProductPage({
 
           <div className="form-group">
             <label>Description</label>
-
             <textarea
               name="description"
               value={form.description}
@@ -862,7 +913,6 @@ function AddProductPage({
           <div className="form-row">
             <div className="form-group">
               <label>Price</label>
-
               <input
                 type="number"
                 name="price"
@@ -875,7 +925,6 @@ function AddProductPage({
 
             <div className="form-group">
               <label>Category</label>
-
               <input
                 type="text"
                 name="category"
@@ -889,40 +938,27 @@ function AddProductPage({
           <div className="form-group">
             <label>Product Image</label>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-            />
+            <input type="file" accept="image/*" onChange={handleImageChange} />
 
             <p className="input-help">
-              Select an image from your computer or
-              phone. Maximum size: 5 MB.
+              Select an image from your computer or phone. Maximum size: 5 MB.
             </p>
 
             {selectedImage && (
-              <p className="selected-file">
-                Selected: {selectedImage.name}
-              </p>
+              <p className="selected-file">Selected: {selectedImage.name}</p>
             )}
 
             {imagePreview && (
               <div className="image-preview">
-                <img
-                  src={imagePreview}
-                  alt="Product preview"
-                />
+                <img src={imagePreview} alt="Product preview" />
               </div>
             )}
           </div>
 
-          <div className="form-divider">
-            <h2>Seller Details</h2>
-          </div>
+          <div className="form-section-title">Seller Information</div>
 
           <div className="form-group">
             <label>Seller Name</label>
-
             <input
               type="text"
               name="seller_name"
@@ -934,7 +970,6 @@ function AddProductPage({
 
           <div className="form-group">
             <label>Seller Phone Number</label>
-
             <input
               type="tel"
               name="seller_phone"
@@ -944,9 +979,10 @@ function AddProductPage({
             />
           </div>
 
+          <div className="form-section-title">Location</div>
+
           <div className="form-group">
             <label>Seller Location</label>
-
             <input
               type="text"
               name="seller_location"
@@ -957,7 +993,7 @@ function AddProductPage({
 
             <button
               type="button"
-              className="btn btn-outline"
+              className="btn btn-outline location-btn"
               onClick={getCurrentLocation}
               disabled={gettingLocation}
             >
@@ -966,34 +1002,21 @@ function AddProductPage({
                 : '📍 Use My Current Location'}
             </button>
 
-            {form.seller_latitude &&
-              form.seller_longitude && (
-                <p className="status-text">
-                  Location captured ✓
-                </p>
-              )}
+            {form.seller_latitude && form.seller_longitude && (
+              <p className="status-text">Location captured ✓</p>
+            )}
           </div>
 
-          {formError && (
-            <p className="error-text">
-              {formError}
-            </p>
-          )}
+          {formError && <div className="alert alert-error">{formError}</div>}
 
           {formSuccess && (
-            <p className="success-text">
-              {formSuccess}
-            </p>
+            <div className="alert alert-success">{formSuccess}</div>
           )}
 
           <button
             type="submit"
             className="btn btn-primary submit-btn"
-            disabled={
-              submitting ||
-              uploadingImage ||
-              gettingLocation
-            }
+            disabled={submitting || uploadingImage || gettingLocation}
           >
             {uploadingImage
               ? 'Uploading Image...'
@@ -1007,75 +1030,68 @@ function AddProductPage({
   )
 }
 
-function ProductDetails({
-  product,
-  backToProducts,
-}) {
+function ProductDetails({ product, backToProducts }) {
   function handleContactSeller() {
     if (product.seller_phone) {
-      window.location.href =
-        `tel:${product.seller_phone}`
+      window.location.href = `tel:${product.seller_phone}`
     }
   }
 
   return (
     <main className="details-page">
       <section className="section">
-        <button
-          className="btn btn-outline"
-          onClick={backToProducts}
-        >
+        <button className="btn btn-outline back-button" onClick={backToProducts}>
           ← Back to Products
         </button>
 
-        <div className="details-content">
-          <div className="details-image">
+        <div className="details-content details-card">
+          <div className="details-image-wrap">
             {product.image_url ? (
               <img
+                className="details-image"
                 src={product.image_url}
                 alt={product.name}
               />
             ) : (
-              <div className="no-image">
-                No Image
-              </div>
+              <div className="image-placeholder large">No Image</div>
             )}
           </div>
 
           <div className="details-info">
-            <p className="product-category">
+            <span className="details-category">
               {product.category || 'Other'}
-            </p>
+            </span>
 
             <h1>{product.name}</h1>
 
-            <h2>₹{product.price}</h2>
+            <p className="details-price">₹{product.price}</p>
 
             <p className="details-description">
-              {product.description ||
-                'No description available.'}
+              {product.description || 'No description available.'}
             </p>
 
-            {(product.seller_location ||
-              product.seller_name) && (
+            {(product.seller_location || product.seller_name) && (
               <p className="details-seller">
-                Sold by{' '}
-                {product.seller_name ||
-                  'Local Seller'}
+                Sold by {product.seller_name || 'Local Seller'}
                 {product.seller_location
                   ? ` — ${product.seller_location}`
                   : ''}
               </p>
             )}
 
+            {product.distance !== null &&
+              product.distance !== undefined && (
+                <span className="distance-badge static">
+                  📍 {product.distance.toFixed(1)} km away
+                </span>
+              )}
+
             {product.seller_phone && (
-              <p className="details-phone">
-                Phone: {product.seller_phone}
-              </p>
+              <p className="details-phone">Phone: {product.seller_phone}</p>
             )}
 
             <button
-              className="btn btn-primary"
+              className="btn btn-primary contact-btn"
               onClick={handleContactSeller}
               disabled={!product.seller_phone}
             >
@@ -1094,28 +1110,26 @@ function About() {
       <section className="section">
         <div className="page-title">
           <h1>About ShopNear</h1>
-
           <p>
-            ShopNear is a local marketplace designed
-            to connect customers with nearby sellers.
+            ShopNear is a local marketplace designed to connect customers
+            with nearby sellers.
           </p>
         </div>
 
         <div className="about-content">
           <p>
-            Customers can discover products available
-            from local sellers without having to visit
-            multiple shops physically.
+            Customers can discover products available from local sellers
+            without having to visit multiple shops physically.
           </p>
 
           <p>
-            Sellers can list their products and reach
-            more customers in their local area.
+            Sellers can list their products and reach more customers in
+            their local area.
           </p>
 
           <p>
-            ShopNear aims to make local shopping easier,
-            faster and more convenient.
+            ShopNear aims to make local shopping easier, faster and more
+            convenient.
           </p>
         </div>
       </section>
@@ -1123,14 +1137,38 @@ function About() {
   )
 }
 
-function Footer() {
+function Footer({ goHome, goProducts, goAdd, goAbout }) {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <strong>ShopNear</strong>
-        <p>
-          © {new Date().getFullYear()} ShopNear. Local finds, made simple.
-        </p>
+        <div className="footer-brand">
+          <span className="footer-logo">
+            Shop<span className="logo-accent">Near</span>
+          </span>
+          <p>Your local marketplace.</p>
+        </div>
+
+        <div className="footer-links">
+          <div className="footer-col">
+            <h4>Shop</h4>
+            <button onClick={goProducts}>Products</button>
+            <button onClick={goHome}>Home</button>
+          </div>
+
+          <div className="footer-col">
+            <h4>Sell</h4>
+            <button onClick={goAdd}>Add Product</button>
+          </div>
+
+          <div className="footer-col">
+            <h4>Company</h4>
+            <button onClick={goAbout}>About</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} ShopNear. All rights reserved.</p>
       </div>
     </footer>
   )
