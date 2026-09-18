@@ -7,24 +7,31 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "node scripts/test-e2e.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
     "dotenv": "^17.4.2",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.3"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
     "oxlint": "^1.79.0",
+    "puppeteer-core": "^25.11.0",
     "vite": "^8.2.2"
   },
-  "description": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
-  "main": "supabase.js",
-  "keywords": [],
+  "description": "ShopNear - Trusted local shopping discovery and comparison platform.",
+  "keywords": [
+    "hyperlocal",
+    "ecommerce",
+    "marketplace",
+    "shopnear"
+  ],
   "author": "",
   "license": "ISC"
 }
