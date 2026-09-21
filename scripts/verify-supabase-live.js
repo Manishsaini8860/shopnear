@@ -74,7 +74,12 @@ async function verifySupabaseLive() {
     // 2. Navigate to Catalog
     console.log('Navigating to Customer Catalog...')
     await page.goto(`${BASE_URL}/customer/products`, { waitUntil: 'domcontentloaded' })
-    await new Promise((r) => setTimeout(r, 2500)) // Wait for Supabase background sync and images to load
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('.customer-product-card').length > 5, { timeout: 8000 })
+    } catch {
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+    await new Promise((r) => setTimeout(r, 1500)) // Wait for images to finish loading
 
     // Reload or inspect products
     const productTitles = await page.$$eval('.customer-product-card h3', (els) => els.map((e) => e.innerText.trim()))

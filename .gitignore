@@ -25,3 +25,5 @@ test-artifacts/
 *.sln
 *.sw?
 ShopNear/
+
+.vercel

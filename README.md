@@ -120,3 +120,8 @@ Follow the detailed step-by-step instructions in:
 - **Data Adapter**: Unified local simulation service (`dataService.js`) with Supabase client bindings (`supabase.js`)
 - **Database (Target)**: PostgreSQL 15+ via Supabase with Row-Level Security (RLS)
 - **Quality & Automation**: Oxlint, Puppeteer Core, Chrome Headless
+
+---
+
+## Deployment
+ShopNear is configured for deployment to Vercel with single-page application (SPA) rewrites via `vercel.json`.
