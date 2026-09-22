@@ -84,21 +84,23 @@ export function CustomerSellersPage() {
               </div>
 
               <div className="store-card-actions">
-                <Link to={`/customer/seller/${s.id}`} className="btn btn-primary btn-sm" style={{ flex: 1, textAlign: 'center' }}>
+                <Link to={`/customer/seller/${s.id}`} className="btn btn-primary btn-sm store-catalog-btn">
                   View Shop Catalog ({s.product_count} items)
                 </Link>
-                <a href={`tel:${s.phone}`} className="btn btn-outline btn-sm">
-                  📞 Call
-                </a>
-                <a
-                  href={`https://wa.me/91${s.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-ghost btn-sm"
-                  title="Chat on WhatsApp"
-                >
-                  💬 WhatsApp
-                </a>
+                <div className="store-contact-row">
+                  <a href={`tel:${s.phone}`} className="btn btn-outline btn-sm store-contact-btn">
+                    📞 Call
+                  </a>
+                  <a
+                    href={`https://wa.me/91${s.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-ghost btn-sm store-contact-btn"
+                    title="Chat on WhatsApp"
+                  >
+                    💬 WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
           ))}

@@ -42,9 +42,9 @@ export function AdminLayout() {
           </div>
 
           <div className="admin-header-right">
-            <span className="security-indicator">
+            <span className="security-indicator" title="Private Admin Session">
               <span className="lock-icon">🔒</span>
-              Private Admin Session
+              <span className="security-label">Private Admin Session</span>
             </span>
             <span className="admin-user-tag">
               {profile?.full_name || user?.email || 'Administrator'}
