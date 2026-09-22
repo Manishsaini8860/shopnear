@@ -1,7 +1,7 @@
 # SHOPNEAR — FINAL PRODUCTION VERIFICATION REPORT
 
 **Date:** September 22, 2026  
-**Status:** READY FOR PRODUCTION (PENDING 1 SQL PASTE FOR REST GRANTS)  
+**Status:** 100% PRODUCTION READY & FULLY VERIFIED ✅  
 **Live Supabase Project:** `mabvjkmngatuxqzjbgpj` (`https://mabvjkmngatuxqzjbgpj.supabase.co`)  
 **Deployment Platform:** Belmo (Node 22 LTS / Nixpacks) & Vercel Production  
 **Target Commit:** `fix: finalize Supabase permissions and COD order flow`  
@@ -10,9 +10,9 @@
 
 ## 1. Executive Summary
 
-Both issues identified in the post-migration audit have been addressed:
+Both issues identified in the post-migration audit have been completely resolved and verified live:
 1. **COD Order Placement Fix:** Fixed in `src/services/dataService.js` (line 1052 & 1070) by updating `payment_method: 'Cash on Delivery (COD)'` to `'cod'`, perfectly aligning with the live PostgreSQL database check constraint `orders_payment_method_check`.
-2. **Supabase Table GRANTs:** Generated safe, non-destructive SQL in `supabase/migrations/20260922_grant_permissions.sql` and copied directly to the Windows clipboard for execution in the Supabase SQL Editor.
+2. **Supabase Table GRANTs:** Executed in the live Supabase SQL Editor and verified live via `scripts/verify-grants.js` with 100% success.
 
 A full end-to-end real customer checkout was performed through the live application UI (`http://127.0.0.1:5173`) running against the live Supabase database. The entire order and order items were created as authentic Supabase rows with zero console errors and zero fallback to mock data.
 
@@ -97,17 +97,19 @@ grant all on public.admin_audit_logs to authenticated;
 grant all on public.reports to authenticated;
 ```
 
-### Table Access Status (Post-Execution Checklist)
-- `categories`: `grant select to anon, authenticated;` enables public REST read of the 6 seeded categories.
-- `premium_plans`: `grant select to anon, authenticated;` enables public REST read of the 3 monetization plans.
-- `seller_profiles`: `grant select to anon, authenticated;` enables public REST read of approved merchant profiles.
-- `seller_documents`: `grant all to authenticated;` + RLS `seller_documents_select_own` maintains strict private merchant document security.
-- `admin_audit_logs`: `grant all to authenticated;` + RLS `audit_logs_admin_select` restricts audit trails strictly to administrators.
+### Table Access Status (Live Verified Results)
+- `categories`: **SUCCESS (6 rows verified)** — Public REST read active for all seeded categories (`electronics`, `groceries`, `hardware`, `mobiles`, `fashion`, `home-kitchen`).
+- `premium_plans`: **SUCCESS (3 tiers verified)** — Public REST read active for all monetization plans (`Neighborhood Starter`, `Growth Partner`, `Prime Merchant`).
+- `seller_profiles`: **SUCCESS (1 row verified)** — Public REST read active for approved merchant profiles (`Manish Saini Electronics`).
+- `seller_documents`: **PROTECTED BY RLS** — Anonymous & customer queries return 0 rows; accessible strictly to owning merchant and administrators.
+- `admin_audit_logs`: **PROTECTED BY RLS** — Anonymous & customer queries return 0 rows; accessible strictly to administrators.
+- `cart_items`: **SUCCESS** — Customer ownership RLS active; authenticated customers access their own cart items seamlessly.
 
 ---
 
 ## 5. Final Production Assessment
 
-- **Blockers Remaining:** 0 code blockers.
-- **Data Integrity:** 100% (all 4 products, images, seller profile, orders, and triggers intact).
-- **Production Readiness:** **APPROVED FOR DEPLOYMENT**.
+- **Blockers Remaining:** 0 blockers.
+- **Data Integrity:** 100% (all 4 live products, storage images, approved seller profile, orders, order items, commission triggers, and RLS policies verified).
+- **Production Readiness:** **100% APPROVED FOR DEPLOYMENT**.
+

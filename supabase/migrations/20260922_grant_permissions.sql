@@ -21,3 +21,4 @@ grant all on public.cart_items to authenticated;
 grant all on public.seller_promotions to authenticated;
 grant all on public.admin_audit_logs to authenticated;
 grant all on public.reports to authenticated;
+
