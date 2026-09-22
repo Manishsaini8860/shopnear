@@ -85,13 +85,13 @@ export function AdminApplicationsPage() {
           <table className="portal-table">
             <thead>
               <tr>
-                <th>Shop & Merchant</th>
+                <th>Shop &amp; Merchant</th>
                 <th>Category</th>
-                <th>Address</th>
+                <th style={{ minWidth: '160px' }}>Address</th>
                 <th>Contact</th>
                 <th>Status</th>
                 <th>Submitted</th>
-                <th>Actions</th>
+                <th style={{ minWidth: '200px' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -133,7 +133,7 @@ export function AdminApplicationsPage() {
                       {new Date(profile.applied_at || s.created_at).toLocaleDateString()}
                     </td>
                     <td>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', gap: '6px', alignItems: 'center', whiteSpace: 'nowrap' }}>
                         <button
                           type="button"
                           className="portal-btn portal-btn-sm portal-btn-secondary"

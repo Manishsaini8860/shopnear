@@ -66,10 +66,13 @@ export function CustomerComparePage() {
 
       {/* Category selector & Product Picker */}
       <div className="comparison-picker-box">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <strong>Select Products to Compare (Choose up to 4):</strong>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <label htmlFor="compare-cat-filter" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+        <div className="picker-header-row">
+          <div className="picker-title-group">
+            <strong>Select Products to Compare</strong>
+            <span className="picker-counter">({comparedProducts.length}/4 active)</span>
+          </div>
+          <div className="picker-filter-group">
+            <label htmlFor="compare-cat-filter" style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
               Category:
             </label>
             <select
@@ -77,7 +80,7 @@ export function CustomerComparePage() {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="category-dropdown"
-              style={{ minHeight: '36px', minWidth: '120px', padding: '6px 12px', fontSize: '0.85rem' }}
+              style={{ minHeight: '34px', minWidth: '130px', padding: '4px 10px', fontSize: '0.84rem' }}
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -113,19 +116,60 @@ export function CustomerComparePage() {
           <p>Select at least one product above to inspect prices and store details.</p>
         </div>
       ) : (
-        <div className="comparison-matrix-wrapper" style={{ marginTop: '28px' }}>
+        <div className="comparison-matrix-wrapper">
           <table className="comparison-matrix-table">
+            <colgroup>
+              <col style={{ width: comparedProducts.length === 1 ? '30%' : comparedProducts.length === 2 ? '24%' : comparedProducts.length === 3 ? '22%' : '20%' }} />
+              {comparedProducts.map((p) => (
+                <col
+                  key={p.id}
+                  style={{
+                    width: `${(100 - (comparedProducts.length === 1 ? 30 : comparedProducts.length === 2 ? 24 : comparedProducts.length === 3 ? 22 : 20)) / comparedProducts.length}%`
+                  }}
+                />
+              ))}
+            </colgroup>
             <thead>
               <tr>
-                <th style={{ width: '220px' }}>Attribute</th>
+                <th className="attr-header-cell">
+                  <div className="attr-header-content">
+                    <span className="compare-count-badge">{comparedProducts.length} of 4 Compared</span>
+                    <span className="attr-header-title">Feature Breakdown</span>
+                    <span className="attr-header-sub">Side-by-side local verification</span>
+                  </div>
+                </th>
                 {comparedProducts.map((p) => (
                   <th key={p.id} className="matrix-product-col">
-                    <img src={p.image_url} alt={p.name} className="matrix-thumb" />
-                    <h4>{p.name}</h4>
-                    <span className="price-main" style={{ fontSize: '1.4rem' }}>₹{p.price}</span>
-                    {p.original_price && (
-                      <span className="price-struck">₹{p.original_price}</span>
-                    )}
+                    <div className="matrix-product-header">
+                      <div className="matrix-thumb-box">
+                        <img
+                          src={p.image_url && p.image_url.trim() ? p.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
+                          alt={p.name}
+                          className="matrix-thumb"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src =
+                              'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
+                          }}
+                        />
+                        {p.distance_km && <span className="matrix-dist-tag">{p.distance_km} km</span>}
+                      </div>
+                      <h4 className="matrix-product-name">{p.name}</h4>
+                      <div className="matrix-price-wrap">
+                        <span className="price-main">₹{p.price}</span>
+                        {p.original_price && (
+                          <span className="price-struck">₹{p.original_price}</span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        className="remove-compare-btn"
+                        onClick={() => toggleProductSelection(p.id)}
+                        title="Remove from comparison"
+                      >
+                        ✕ Remove
+                      </button>
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -151,8 +195,8 @@ export function CustomerComparePage() {
                 <td className="attr-label">Store Location &amp; Distance</td>
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
-                    <p>📍 {p.seller_location}</p>
-                    <span className="distance-badge" style={{ marginTop: '4px' }}>
+                    <p style={{ margin: 0, fontWeight: 500 }}>📍 {p.seller_location}</p>
+                    <span className="distance-badge" style={{ marginTop: '4px', display: 'inline-block' }}>
                       {p.distance_km ? `${p.distance_km} km away` : 'Within 2 km'}
                     </span>
                   </td>
@@ -165,7 +209,7 @@ export function CustomerComparePage() {
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
                     <span className="stock-tag in-stock">
-                      ● In Stock ({p.stock_quantity} available)
+                      ● In Stock ({p.stock_quantity} units)
                     </span>
                   </td>
                 ))}
@@ -177,11 +221,11 @@ export function CustomerComparePage() {
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
                     {p.offline_available ? (
-                      <span className="text-success" style={{ fontWeight: 600 }}>
+                      <span className="text-success" style={{ fontWeight: 600, fontSize: '0.86rem' }}>
                         ✓ Walk-in &amp; Verify in Person
                       </span>
                     ) : (
-                      <span className="text-muted">Home Delivery Only</span>
+                      <span className="text-muted" style={{ fontSize: '0.86rem' }}>Home Delivery Only</span>
                     )}
                   </td>
                 ))}
@@ -201,7 +245,7 @@ export function CustomerComparePage() {
                         ))}
                       </ul>
                     ) : (
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{p.description}</p>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0 }}>{p.description}</p>
                     )}
                   </td>
                 ))}
@@ -209,17 +253,21 @@ export function CustomerComparePage() {
 
               {/* Row 6: Customer Decision Actions */}
               <tr className="matrix-decision-row">
-                <td className="attr-label">Customer Decision</td>
+                <td className="attr-label">
+                  <strong>Customer Decision</strong>
+                  <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', margin: '4px 0 0' }}>
+                    Choose instant COD delivery or physical shop visit
+                  </p>
+                </td>
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
                     <div className="matrix-decision-btns">
                       <button
                         type="button"
                         className="btn btn-primary btn-sm"
-                        style={{ width: '100%', marginBottom: '8px' }}
                         onClick={() => handleBuyOnline(p)}
                       >
-                        Buy Online (COD) 🛒
+                        Order COD 🛒
                       </button>
 
                       <a
@@ -227,17 +275,15 @@ export function CustomerComparePage() {
                         target="_blank"
                         rel="noreferrer"
                         className="btn btn-outline btn-sm"
-                        style={{ width: '100%', marginBottom: '8px' }}
                       >
-                        🚶 Visit Shop Offline
+                        🚶 Visit Shop
                       </a>
 
                       <Link
                         to={`/customer/product/${p.id}`}
                         className="btn btn-ghost btn-xs"
-                        style={{ width: '100%' }}
                       >
-                        Full Details &amp; Warranty →
+                        Details &amp; Warranty →
                       </Link>
                     </div>
                   </td>

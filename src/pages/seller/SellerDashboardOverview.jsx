@@ -42,7 +42,7 @@ export function SellerDashboardOverview() {
       </div>
 
       {/* KPI Stats Grid */}
-      <div className="stats-kpi-grid">
+      <div className="stats-kpi-grid seller-kpi-bar">
         <div className="kpi-card">
           <div className="kpi-header">
             <span className="kpi-label">Active Catalog Items</span>

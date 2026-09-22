@@ -88,10 +88,10 @@ export function AdminAuditPage() {
           <table className="portal-table">
             <thead>
               <tr>
-                <th>Timestamp</th>
-                <th>Event Action</th>
-                <th>Target / Merchant</th>
-                <th>Event Details & Audit Notes</th>
+                <th style={{ width: '180px' }}>Timestamp</th>
+                <th style={{ width: '180px' }}>Event Action</th>
+                <th style={{ width: '200px' }}>Target / Merchant</th>
+                <th>Event Details &amp; Audit Notes</th>
               </tr>
             </thead>
             <tbody>

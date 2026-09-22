@@ -125,8 +125,12 @@ export function AdminProductsPage() {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <img
-                          src={prod.image_url || 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100'}
+                          src={prod.image_url && prod.image_url.trim() ? prod.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
                           alt={prod.name}
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
+                          }}
                           style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '6px' }}
                         />
                         <div>

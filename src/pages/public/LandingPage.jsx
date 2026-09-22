@@ -107,13 +107,13 @@ export function LandingPage() {
                       <div className="hero-card-img-wrap">
                         {p.image_url ? (
                           <img
-                            src={p.image_url}
+                            src={p.image_url && p.image_url.trim() ? p.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
                             alt={p.name}
                             className="hero-card-img"
                             onError={(e) => {
                               e.currentTarget.onerror = null
                               e.currentTarget.src =
-                                'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+                                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
                             }}
                           />
                         ) : (
@@ -156,7 +156,12 @@ export function LandingPage() {
         <div className="landing-container">
           <div className="trust-badges-grid">
             <div className="trust-badge-item">
-              <div className="trust-icon-box">🛡️</div>
+              <div className="trust-icon-box" style={{ color: 'var(--primary)' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
               <div className="trust-badge-text">
                 <strong>100% Verified Stores</strong>
                 <p>Physical store &amp; trade license KYC audit</p>
@@ -164,7 +169,15 @@ export function LandingPage() {
             </div>
 
             <div className="trust-badge-item">
-              <div className="trust-icon-box">⚖️</div>
+              <div className="trust-icon-box" style={{ color: 'var(--primary)' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
+                  <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
+                  <path d="M7 21h10" />
+                  <path d="M12 3v18" />
+                  <path d="M3 7h18" />
+                </svg>
+              </div>
               <div className="trust-badge-text">
                 <strong>Transparent Comparison</strong>
                 <p>Real-time prices across nearby shops</p>
@@ -172,7 +185,12 @@ export function LandingPage() {
             </div>
 
             <div className="trust-badge-item">
-              <div className="trust-icon-box">🚶</div>
+              <div className="trust-icon-box" style={{ color: 'var(--primary)' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
               <div className="trust-badge-text">
                 <strong>Walk-In or Delivery</strong>
                 <p>Inspect in person or get COD at your door</p>
@@ -180,7 +198,11 @@ export function LandingPage() {
             </div>
 
             <div className="trust-badge-item">
-              <div className="trust-icon-box">⚡</div>
+              <div className="trust-icon-box" style={{ color: 'var(--primary)' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
               <div className="trust-badge-text">
                 <strong>Zero Online Markup</strong>
                 <p>Exact same prices as in-store counter</p>

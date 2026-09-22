@@ -176,13 +176,13 @@ export function CustomerProductsPage() {
               <div key={p.id} className="customer-product-card">
                 <div className="card-thumb-wrap">
                   <img
-                    src={p.image_url}
+                    src={p.image_url && p.image_url.trim() ? p.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
                     alt={p.name}
                     className="card-image"
                     onError={(e) => {
                       e.currentTarget.onerror = null
                       e.currentTarget.src =
-                        'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+                        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
                     }}
                   />
                   {discountPercent && (

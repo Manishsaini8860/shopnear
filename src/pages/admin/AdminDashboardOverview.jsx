@@ -54,7 +54,7 @@ export function AdminDashboardOverview() {
       </div>
 
       {/* KPI Cards */}
-      <div className="kpi-grid">
+      <div className="kpi-grid admin-kpi-bar">
         <div className="kpi-card">
           <div className="kpi-icon">🏪</div>
           <div className="kpi-info">

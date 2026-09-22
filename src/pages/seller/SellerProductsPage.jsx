@@ -161,13 +161,13 @@ export function SellerProductsPage() {
           <table className="portal-data-table">
             <thead>
               <tr>
-                <th>Item</th>
+                <th style={{ minWidth: '240px' }}>Item</th>
                 <th>Category</th>
                 <th>Price (₹)</th>
                 <th>In-Stock</th>
                 <th>Moderation</th>
                 <th>Offline Pickup</th>
-                <th>Actions</th>
+                <th style={{ minWidth: '130px' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -176,9 +176,14 @@ export function SellerProductsPage() {
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <img
-                        src={p.image_url || 'https://via.placeholder.com/48'}
+                        src={p.image_url && p.image_url.trim() ? p.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
                         alt={p.name}
                         className="table-item-thumb"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null
+                          e.currentTarget.src =
+                            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
+                        }}
                       />
                       <div>
                         <strong>{p.name}</strong>

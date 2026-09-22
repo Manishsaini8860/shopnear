@@ -50,12 +50,12 @@ export function CustomerProductDetails() {
         {/* Left Column: Image */}
         <div className="details-gallery-card">
           <img
-            src={product.image_url}
+            src={product.image_url && product.image_url.trim() ? product.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
             alt={product.name}
             className="main-product-image"
             onError={(e) => {
               e.currentTarget.onerror = null
-              e.currentTarget.src = 'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+              e.currentTarget.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
             }}
           />
           {product.distance_km && (

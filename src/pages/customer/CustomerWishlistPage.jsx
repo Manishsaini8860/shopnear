@@ -64,9 +64,13 @@ export function CustomerWishlistPage() {
             <div key={item.id} className="catalog-product-card">
               <div className="product-card-media">
                 <img
-                  src={item.image_url || 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400'}
+                  src={item.image_url && item.image_url.trim() ? item.image_url : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'}
                   alt={item.name}
                   className="product-card-img"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
+                  }}
                 />
                 <span className="product-category-tag">{item.category}</span>
               </div>

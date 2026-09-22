@@ -375,7 +375,7 @@ let currentState = loadState()
 
 export function formatProductImageUrl(rawImage) {
   if (!rawImage || typeof rawImage !== 'string' || !rawImage.trim()) {
-    return 'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+    return 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80'
   }
   const clean = rawImage.trim()
   if (clean.startsWith('http://') || clean.startsWith('https://')) {
