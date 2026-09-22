@@ -391,17 +391,18 @@ export function formatProductImageUrl(rawImage) {
   return clean
 }
 
-// Background synchronization of live products from Supabase
+// Background synchronization of live data from Supabase
 async function syncFromSupabase() {
   if (!isSupabaseConfigured) return
   try {
-    const { data, error } = await supabase
+    // 1. Sync Products
+    const { data: prodData, error: prodErr } = await supabase
       .from('products')
       .select('*')
       .order('created_at', { ascending: false })
 
-    if (!error && Array.isArray(data) && data.length > 0) {
-      const liveProducts = data.map((p) => ({
+    if (!prodErr && Array.isArray(prodData) && prodData.length > 0) {
+      const liveProducts = prodData.map((p) => ({
         id: p.id,
         seller_id: p.seller_id,
         name: p.name,
@@ -456,8 +457,9 @@ async function syncFromSupabase() {
       const liveIds = new Set(liveProducts.map((p) => p.id))
       const retainedMocks = currentState.products.filter((p) => !liveIds.has(p.id))
       currentState.products = [...liveProducts, ...retainedMocks]
-      saveState(currentState)
     }
+
+    saveState(currentState)
   } catch (err) {
     console.warn('Background Supabase sync notice:', err.message)
   }
@@ -533,7 +535,7 @@ export const dataService = {
   },
 
   // SELLER VERIFICATION (ADMIN ACTIONS)
-  approveSeller(userId, adminName = 'System Admin') {
+  async approveSeller(userId, adminName = 'System Admin') {
     const user = currentState.users.find((u) => u.id === userId)
     if (!user || !user.seller_profile) return null
 
@@ -548,10 +550,34 @@ export const dataService = {
       `Approved by ${adminName}. Storefront is now live in Customer Portal.`
     )
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('seller_profiles')
+          .update({
+            verification_status: 'approved',
+            rejection_reason: null,
+            reviewed_at: new Date().toISOString(),
+          })
+          .eq('user_id', userId)
+
+        await supabase
+          .from('profiles')
+          .update({
+            seller_verification_status: 'verified',
+            account_type: 'seller',
+          })
+          .eq('user_id', userId)
+      } catch (err) {
+        console.warn('Supabase approveSeller notice:', err.message)
+      }
+    }
+
     return user
   },
 
-  rejectSeller(userId, reason, adminName = 'System Admin') {
+  async rejectSeller(userId, reason, adminName = 'System Admin') {
     const user = currentState.users.find((u) => u.id === userId)
     if (!user || !user.seller_profile) return null
 
@@ -566,10 +592,33 @@ export const dataService = {
       `Rejected with reason: "${reason}"`
     )
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('seller_profiles')
+          .update({
+            verification_status: 'rejected',
+            rejection_reason: reason,
+            reviewed_at: new Date().toISOString(),
+          })
+          .eq('user_id', userId)
+
+        await supabase
+          .from('profiles')
+          .update({
+            seller_verification_status: 'rejected',
+          })
+          .eq('user_id', userId)
+      } catch (err) {
+        console.warn('Supabase rejectSeller notice:', err.message)
+      }
+    }
+
     return user
   },
 
-  suspendSeller(userId, reason = 'Administrative review') {
+  async suspendSeller(userId, reason = 'Administrative review') {
     const user = currentState.users.find((u) => u.id === userId)
     if (!user || !user.seller_profile) return null
 
@@ -577,10 +626,22 @@ export const dataService = {
     user.seller_profile.rejection_reason = reason
     this.addAuditLog('SELLER_SUSPENDED', user.seller_profile.shop_name, reason)
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('seller_profiles')
+          .update({ verification_status: 'suspended', rejection_reason: reason })
+          .eq('user_id', userId)
+      } catch (err) {
+        console.warn('Supabase suspendSeller notice:', err.message)
+      }
+    }
+
     return user
   },
 
-  blockSeller(userId, reason = 'Violation of community policies') {
+  async blockSeller(userId, reason = 'Violation of community policies') {
     const user = currentState.users.find((u) => u.id === userId)
     if (!user || !user.seller_profile) return null
 
@@ -588,6 +649,18 @@ export const dataService = {
     user.seller_profile.rejection_reason = reason
     this.addAuditLog('SELLER_BLOCKED', user.seller_profile.shop_name, reason)
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('seller_profiles')
+          .update({ verification_status: 'blocked', rejection_reason: reason })
+          .eq('user_id', userId)
+      } catch (err) {
+        console.warn('Supabase blockSeller notice:', err.message)
+      }
+    }
+
     return user
   },
 
@@ -821,13 +894,28 @@ export const dataService = {
     return true
   },
 
-  moderateProduct(id, status, reason = '') {
+  async moderateProduct(id, status, reason = '') {
     const prod = currentState.products.find((p) => p.id === id)
     if (!prod) return null
     prod.moderation_status = status
     prod.moderation_reason = reason
     this.addAuditLog('PRODUCT_MODERATED', prod.name, `Status set to ${status}. Reason: ${reason}`)
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('products')
+          .update({
+            moderation_status: status,
+            moderation_reason: reason,
+          })
+          .eq('id', id)
+      } catch (err) {
+        console.warn('Supabase moderateProduct notice:', err.message)
+      }
+    }
+
     return prod
   },
 
@@ -894,91 +982,220 @@ export const dataService = {
   },
 
   getOrdersForSeller(sellerId) {
-    return currentState.orders.filter((o) =>
-      o.items.some((item) => item.seller_id === sellerId)
-    )
+    if (!sellerId) return []
+    return currentState.orders
+      .filter((o) => o.items && o.items.some((item) => item.seller_id === sellerId))
+      .map((o) => {
+        const sellerItems = o.items.filter((item) => item.seller_id === sellerId)
+        const sellerTotal = sellerItems.reduce(
+          (sum, it) => sum + (it.subtotal || it.price * it.quantity),
+          0
+        )
+        const sellerStatus = sellerItems.every((it) => it.status === 'delivered')
+          ? 'delivered'
+          : sellerItems.some((it) => it.status === 'shipped')
+          ? 'shipped'
+          : (sellerItems[0]?.status || o.status)
+
+        return {
+          ...o,
+          items: sellerItems,
+          total_amount: sellerTotal,
+          status: sellerStatus,
+        }
+      })
   },
 
-  createOrder({ customerId, customerName, customerPhone, deliveryAddress, items, totalAmount }) {
+  async createOrder({ customerId, customerName, customerPhone, deliveryAddress, items, totalAmount: _totalAmount = 0 }) {
+    if (!items || items.length === 0) {
+      throw new Error('Cannot create an empty order.')
+    }
+
+    // Verify item prices and subtotals (Never trust arbitrary client total)
+    let calculatedTotal = 0
+    const verifiedItems = items.map((it) => {
+      const qty = Math.max(1, Number(it.quantity) || 1)
+      const price = Math.max(0, Number(it.price || it.unit_price) || 0)
+      const subtotal = Math.round(qty * price * 100) / 100
+      calculatedTotal += subtotal
+
+      // Resolve seller_id
+      let sellerId = it.seller_id
+      if (!sellerId) {
+        const prod = currentState.products.find((p) => p.id === (it.product_id || it.id))
+        sellerId = prod?.seller_id || null
+      }
+
+      return {
+        id: it.id || `item-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+        product_id: it.product_id || it.id,
+        product_name: it.product_name || it.name || 'Local Marketplace Item',
+        product_image: it.product_image || it.image_url || it.image || '',
+        price,
+        quantity: qty,
+        subtotal,
+        seller_id: sellerId,
+        seller_name: it.seller_name || '',
+        status: 'pending',
+      }
+    })
+
+    const finalTotal = Math.round(calculatedTotal * 100) / 100
+    const orderNumber = `SN-${Math.floor(100000 + Math.random() * 900000)}`
+
     const newOrder = {
       id: `ord-${Date.now()}`,
-      order_number: `SN-${Math.floor(10000 + Math.random() * 90000)}`,
+      order_number: orderNumber,
       customer_id: customerId,
-      customer_name: customerName,
-      customer_phone: customerPhone,
-      delivery_address: deliveryAddress,
-      items,
-      total_amount: totalAmount,
+      customer_name: customerName || 'Neighborhood Customer',
+      customer_phone: customerPhone || '',
+      delivery_address: deliveryAddress || '',
+      items: verifiedItems,
+      total_amount: finalTotal,
       payment_method: 'Cash on Delivery (COD)',
       status: 'pending',
       created_at: new Date().toISOString(),
     }
-    currentState.orders.unshift(newOrder)
-    currentState.cart = [] // Clear customer cart
-    this.addAuditLog('ORDER_PLACED', newOrder.order_number, `Total: ₹${totalAmount}`)
-    saveState(currentState)
 
     if (isSupabaseConfigured) {
-      supabase.auth
-        .getSession()
-        .then(({ data: sessionData }) => {
-          if (!sessionData?.session?.user) return
+      const sessionData = await supabase.auth.getSession()
+      const sessionUser = sessionData?.data?.session?.user
 
-          const orderPayload = {
-            customer_id: sessionData.session.user.id,
-            customer_name: customerName || 'Neighborhood Customer',
-            delivery_address: deliveryAddress || '',
-            total_amount: Number(totalAmount) || 0,
-            payment_method: 'Cash on Delivery (COD)',
+      if (sessionUser?.id) {
+        const orderPayload = {
+          order_number: orderNumber,
+          customer_id: sessionUser.id,
+          customer_name: customerName || sessionUser.email || 'Neighborhood Customer',
+          customer_phone: customerPhone || '',
+          delivery_address: deliveryAddress || '',
+          delivery_city: 'Local',
+          total_amount: finalTotal,
+          payment_method: 'Cash on Delivery (COD)',
+          status: 'pending',
+        }
+
+        const { data: ord, error: ordErr } = await supabase
+          .from('orders')
+          .insert(orderPayload)
+          .select()
+          .maybeSingle()
+
+        if (ordErr) {
+          console.error('Supabase order creation failed:', ordErr)
+          throw new Error(`Order placement failed: ${ordErr.message}`)
+        }
+
+        if (ord?.id) {
+          newOrder.id = ord.id
+          const itemRows = verifiedItems.map((it) => ({
+            order_id: ord.id,
+            product_id: it.product_id,
+            product_name: it.product_name,
+            product_image: it.product_image,
+            price: it.price,
+            quantity: it.quantity,
+            subtotal: it.subtotal,
+            seller_id: it.seller_id,
             status: 'pending',
-          }
+          }))
 
-          supabase
-            .from('orders')
-            .insert(orderPayload)
-            .select()
-            .maybeSingle()
-            .then(async ({ data: ord, error: ordErr }) => {
-              if (!ordErr && ord && Array.isArray(items) && items.length > 0) {
-                const itemRows = items.map((it) => ({
-                  order_id: ord.id,
-                  product_id: it.product_id || it.id,
-                  product_name: it.name || it.product_name,
-                  quantity: Number(it.quantity) || 1,
-                  price: Number(it.price || it.unit_price) || 0,
-                }))
-                await supabase.from('order_items').insert(itemRows)
-              }
-            })
-            .catch((err) => console.warn('Supabase order insert notice:', err.message))
-        })
-        .catch(() => {})
+          const { error: itemsErr } = await supabase.from('order_items').insert(itemRows)
+          if (itemsErr) {
+            console.error('Supabase order items insert failed:', itemsErr)
+            throw new Error(`Failed to record order items: ${itemsErr.message}`)
+          }
+        }
+      }
     }
+
+    currentState.orders.unshift(newOrder)
+    currentState.cart = []
+    this.addAuditLog('ORDER_PLACED', newOrder.order_number, `Total: ₹${finalTotal}`)
+    saveState(currentState)
 
     return newOrder
   },
 
-  updateOrderStatus(orderId, newStatus, reason = '') {
+  async updateOrderStatus(orderId, newStatus, reason = '', sellerId = null) {
     const order = currentState.orders.find((o) => o.id === orderId)
     if (!order) return null
-    order.status = newStatus
+
+    if (sellerId && order.items) {
+      order.items.forEach((item) => {
+        if (item.seller_id === sellerId) {
+          item.status = newStatus
+        }
+      })
+      const allDelivered = order.items.every((it) => it.status === 'delivered')
+      if (allDelivered) order.status = 'delivered'
+      else order.status = newStatus
+    } else {
+      order.status = newStatus
+      if (order.items) {
+        order.items.forEach((it) => {
+          it.status = newStatus
+        })
+      }
+    }
+
     if (reason) order.cancellation_reason = reason
     order.updated_at = new Date().toISOString()
-    this.addAuditLog('ORDER_STATUS_CHANGED', order.order_number, `Changed to ${newStatus}`)
+    this.addAuditLog(
+      'ORDER_STATUS_CHANGED',
+      order.order_number,
+      `Changed to ${newStatus}${sellerId ? ` for seller ${sellerId}` : ''}`
+    )
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        if (sellerId) {
+          await supabase
+            .from('order_items')
+            .update({ status: newStatus })
+            .eq('order_id', orderId)
+            .eq('seller_id', sellerId)
+        } else {
+          await supabase
+            .from('orders')
+            .update({ status: newStatus, ...(reason ? { cancellation_reason: reason } : {}) })
+            .eq('id', orderId)
+        }
+      } catch (err) {
+        console.warn('Supabase updateOrderStatus notice:', err.message)
+      }
+    }
+
     return order
   },
 
   // AUDIT & REPORTS
   addAuditLog(action, target, details = '') {
-    currentState.audit_logs.unshift({
+    const logEntry = {
       id: `log-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
       timestamp: new Date().toISOString(),
       action,
       target,
       details,
-    })
+    }
+    currentState.audit_logs.unshift(logEntry)
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      supabase.auth.getSession().then(({ data: sessionData }) => {
+        const adminId = sessionData?.session?.user?.id || null
+        supabase
+          .from('admin_audit_logs')
+          .insert({
+            admin_id: adminId,
+            action,
+            target_type: 'entity',
+            target_id: String(target || 'system'),
+            details: { details, actor: sessionData?.session?.user?.email || 'System' },
+          })
+          .catch((err) => console.warn('Supabase audit log notice:', err.message))
+      }).catch(() => {})
+    }
   },
 
   getAuditLogs() {
@@ -989,12 +1206,27 @@ export const dataService = {
     return currentState.reports
   },
 
-  resolveReport(reportId, notes = 'Issue investigated and resolved.') {
+  async resolveReport(reportId, notes = 'Issue investigated and resolved.') {
     const rep = currentState.reports.find((r) => r.id === reportId)
     if (!rep) return null
     rep.status = 'resolved'
     rep.resolution_notes = notes
     saveState(currentState)
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase
+          .from('reports')
+          .update({
+            status: 'resolved',
+            resolution_notes: notes,
+          })
+          .eq('id', reportId)
+      } catch (err) {
+        console.warn('Supabase resolveReport notice:', err.message)
+      }
+    }
+
     return rep
   },
 

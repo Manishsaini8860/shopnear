@@ -38,9 +38,9 @@ export const authService = {
   async login(email, password) {
     const cleanEmail = email.trim().toLowerCase()
 
-    // 1. FAST-PATH: Local mock demo accounts (@shopnear.local)
-    // Preserves instant evaluation for reviewers and automated test chips
-    if (cleanEmail.endsWith('@shopnear.local')) {
+    // 1. FAST-PATH: Local mock demo accounts (@shopnear.local) - STRICTLY DEV ONLY
+    // Preserves instant evaluation for local tests; completely disabled in production builds.
+    if (import.meta.env.DEV && cleanEmail.endsWith('@shopnear.local')) {
       const localUser = dataService.findUserByEmail(cleanEmail)
       if (!localUser) {
         throw new Error('Demo account not found in local system.')

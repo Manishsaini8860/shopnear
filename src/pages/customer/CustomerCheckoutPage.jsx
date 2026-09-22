@@ -35,7 +35,7 @@ export function CustomerCheckoutPage() {
     )
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     setError('')
 
@@ -56,7 +56,7 @@ export function CustomerCheckoutPage() {
         seller_name: item.seller_name,
       }))
 
-      const createdOrder = dataService.createOrder({
+      const createdOrder = await dataService.createOrder({
         customerId: user.id,
         customerName: form.customerName.trim(),
         customerPhone: form.customerPhone.trim(),

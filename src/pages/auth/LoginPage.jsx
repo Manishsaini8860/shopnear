@@ -132,47 +132,49 @@ export function LoginPage() {
           </button>
         </form>
 
-        {/* Instant Demo Account Selector for Rapid Multi-Role Verification */}
-        <div className="demo-accounts-box">
-          <p className="demo-box-title">⚡ Instant Demo Sign-In (Click to Test):</p>
-          <div className="demo-chips-grid">
-            <button
-              type="button"
-              className="demo-chip chip-customer"
-              onClick={() => fillDemoAccount('customer@shopnear.local', 'CustomerPass123!')}
-            >
-              🛍️ Shopper
-            </button>
-            <button
-              type="button"
-              className="demo-chip chip-seller"
-              onClick={() => fillDemoAccount('seller@shopnear.local', 'SellerPass123!')}
-            >
-              🏪 Approved Seller
-            </button>
-            <button
-              type="button"
-              className="demo-chip chip-pending"
-              onClick={() => fillDemoAccount('pending_seller@shopnear.local', 'PendingPass123!')}
-            >
-              ⏳ Pending Seller
-            </button>
-            <button
-              type="button"
-              className="demo-chip chip-rejected"
-              onClick={() => fillDemoAccount('rejected_seller@shopnear.local', 'RejectPass123!')}
-            >
-              ✕ Rejected Seller
-            </button>
-            <button
-              type="button"
-              className="demo-chip chip-admin"
-              onClick={() => fillDemoAccount('admin@shopnear.local', 'AdminPass123!')}
-            >
-              🔒 Administrator
-            </button>
+        {/* Instant Demo Account Selector for Rapid Multi-Role Verification (DEV ONLY) */}
+        {import.meta.env.DEV && (
+          <div className="demo-accounts-box">
+            <p className="demo-box-title">⚡ Instant Demo Sign-In (Click to Test):</p>
+            <div className="demo-chips-grid">
+              <button
+                type="button"
+                className="demo-chip chip-customer"
+                onClick={() => fillDemoAccount('customer@shopnear.local', 'CustomerPass123!')}
+              >
+                🛍️ Shopper
+              </button>
+              <button
+                type="button"
+                className="demo-chip chip-seller"
+                onClick={() => fillDemoAccount('seller@shopnear.local', 'SellerPass123!')}
+              >
+                🏪 Approved Seller
+              </button>
+              <button
+                type="button"
+                className="demo-chip chip-pending"
+                onClick={() => fillDemoAccount('pending_seller@shopnear.local', 'PendingPass123!')}
+              >
+                ⏳ Pending Seller
+              </button>
+              <button
+                type="button"
+                className="demo-chip chip-rejected"
+                onClick={() => fillDemoAccount('rejected_seller@shopnear.local', 'RejectPass123!')}
+              >
+                ✕ Rejected Seller
+              </button>
+              <button
+                type="button"
+                className="demo-chip chip-admin"
+                onClick={() => fillDemoAccount('admin@shopnear.local', 'AdminPass123!')}
+              >
+                🔒 Administrator
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="auth-card-footer">
           <p>

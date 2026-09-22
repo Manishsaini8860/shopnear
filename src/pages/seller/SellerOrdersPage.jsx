@@ -14,7 +14,7 @@ export function SellerOrdersPage() {
   }
 
   function handleStatusChange(orderId, newStatus) {
-    dataService.updateOrderStatus(orderId, newStatus)
+    dataService.updateOrderStatus(orderId, newStatus, '', sellerId)
     refresh()
   }
 
