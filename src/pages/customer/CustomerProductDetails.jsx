@@ -124,6 +124,16 @@ export function CustomerProductDetails() {
             </div>
           </div>
 
+          <div className="product-trust-callout" style={{ margin: '18px 0', padding: '12px 16px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0', display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <span style={{ fontSize: '1.4rem' }}>🛡️</span>
+            <div>
+              <strong style={{ fontSize: '0.88rem', color: '#166534', display: 'block' }}>ShopNear Open-Box Inspection Guarantee</strong>
+              <p style={{ fontSize: '0.8rem', color: '#15803d', margin: 0 }}>
+                Inspect this item in person upon Cash on Delivery. Pay only after verifying authenticity.
+              </p>
+            </div>
+          </div>
+
           {/* Customer Decision Actions */}
           <div className="details-buy-action-buttons">
             <button

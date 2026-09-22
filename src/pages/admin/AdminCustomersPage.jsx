@@ -40,6 +40,7 @@ export function AdminCustomersPage() {
           type="text"
           className="portal-input"
           placeholder="Search shoppers by name, email, or mobile..."
+          aria-label="Search shoppers by name, email, or mobile"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           style={{ width: '100%', maxWidth: '400px', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}

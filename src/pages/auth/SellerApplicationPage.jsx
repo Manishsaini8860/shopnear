@@ -95,6 +95,23 @@ export function SellerApplicationPage() {
           </p>
         </div>
 
+        <div className="seller-steps-progress">
+          <div className="step-prog-item active">
+            <span className="step-num">1</span>
+            <span className="step-text">Merchant Info</span>
+          </div>
+          <div className="step-prog-line active"></div>
+          <div className="step-prog-item active">
+            <span className="step-num">2</span>
+            <span className="step-text">Store Profile</span>
+          </div>
+          <div className="step-prog-line active"></div>
+          <div className="step-prog-item active">
+            <span className="step-num">3</span>
+            <span className="step-text">KYC Verification</span>
+          </div>
+        </div>
+
         {error && <div className="alert alert-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">

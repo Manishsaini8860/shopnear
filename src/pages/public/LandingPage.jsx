@@ -1,11 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { authService } from '../../services/authService'
+import { dataService } from '../../services/dataService'
 
 export function LandingPage() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [featuredProducts] = useState(() => dataService.getProducts({ onlyApproved: true }).slice(0, 4))
 
   useEffect(() => {
     // Authenticated users are automatically redirected to their portal
@@ -14,6 +17,11 @@ export function LandingPage() {
       navigate(destination, { replace: true })
     }
   }, [user, navigate])
+
+  function handleSearchSubmit(e) {
+    e.preventDefault()
+    navigate(`/login?q=${encodeURIComponent(searchQuery)}`)
+  }
 
   return (
     <div className="landing-page-wrapper">
@@ -36,6 +44,29 @@ export function LandingPage() {
             Stop walking store-to-store to check prices and stock. ShopNear lets you discover verified neighborhood merchants, compare prices side-by-side, and choose whether to order for instant Cash on Delivery or walk into the shop.
           </p>
 
+          <div className="hero-search-box">
+            <form onSubmit={handleSearchSubmit} className="search-bar-inner">
+              <span className="search-icon">🔍</span>
+              <input
+                type="text"
+                placeholder="Search products or stores near you (e.g. LED bulbs, groceries)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search products or stores near you"
+              />
+              <button type="submit" className="btn btn-primary">
+                Find Nearby
+              </button>
+            </form>
+            <div className="hero-category-chips">
+              <span className="chips-label">Popular:</span>
+              <Link to="/login" className="chip">💡 Electronics</Link>
+              <Link to="/login" className="chip">🥦 Groceries</Link>
+              <Link to="/login" className="chip">🔧 Hardware</Link>
+              <Link to="/login" className="chip">📱 Mobiles</Link>
+            </div>
+          </div>
+
           <div className="hero-cta-button-group">
             <Link to="/login" className="btn btn-primary btn-lg hero-cta-btn">
               <span>Explore Nearby Products</span>
@@ -53,6 +84,68 @@ export function LandingPage() {
             <span className="dot-divider">•</span>
             <span>🚶 Direct Walk-in Option</span>
           </div>
+
+          {featuredProducts.length > 0 && (
+            <div className="hero-products-preview">
+              <div className="preview-header">
+                <h3>🔥 Trending Nearby Right Now</h3>
+                <span>In Stock • Real Stores • Instant COD</span>
+              </div>
+              <div className="hero-products-grid">
+                {featuredProducts.map((p) => {
+                  const discountPercent = p.original_price && p.original_price > p.price
+                    ? Math.round(((p.original_price - p.price) / p.original_price) * 100)
+                    : null
+
+                  return (
+                    <Link
+                      to="/login"
+                      key={p.id}
+                      className="hero-product-card"
+                      style={{ textDecoration: 'none', color: 'inherit' }}
+                    >
+                      <div className="hero-card-img-wrap">
+                        {p.image_url ? (
+                          <img
+                            src={p.image_url}
+                            alt={p.name}
+                            className="hero-card-img"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null
+                              e.currentTarget.src =
+                                'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+                            }}
+                          />
+                        ) : (
+                          <div style={{ fontSize: '2.5rem' }}>🛍️</div>
+                        )}
+                        <span className="hero-card-badge">✓ Verified Store</span>
+                        <span className="hero-card-distance">📍 {p.distance_km || 1.2} km</span>
+                      </div>
+                      <div className="hero-card-body">
+                        <span className="hero-card-category">{p.category || 'Local Retail'}</span>
+                        <h4 className="hero-card-title">{p.name}</h4>
+                        <div className="hero-card-meta">
+                          <span>🏪 {p.seller_name || 'Verified Merchant'}</span>
+                        </div>
+                        <div className="hero-card-price-row">
+                          <div>
+                            <span className="hero-price">₹{p.price}</span>
+                            {p.original_price && p.original_price > p.price && (
+                              <span className="hero-mrp">₹{p.original_price}</span>
+                            )}
+                          </div>
+                          {discountPercent && (
+                            <span className="hero-discount">{discountPercent}% OFF</span>
+                          )}
+                        </div>
+                      </div>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -214,7 +307,7 @@ export function LandingPage() {
               <span className="window-badge">Live Neighborhood Sample</span>
             </div>
 
-            <div className="matrix-table-wrapper">
+            <div className="matrix-table-wrapper showcase-matrix-wrap">
               <table className="showcase-matrix-table">
                 <thead>
                   <tr>

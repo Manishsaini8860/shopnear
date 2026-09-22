@@ -192,11 +192,21 @@ export function CustomerCheckoutPage() {
               </div>
             </div>
 
+            <div className="product-trust-callout" style={{ margin: '16px 0 12px', padding: '12px 14px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0', display: 'flex', gap: '10px', alignItems: 'center' }}>
+              <span style={{ fontSize: '1.3rem' }}>🛡️</span>
+              <div>
+                <strong style={{ fontSize: '0.84rem', color: '#166534', display: 'block' }}>Open-Box Delivery Verification</strong>
+                <p style={{ fontSize: '0.78rem', color: '#15803d', margin: 0 }}>
+                  Open and inspect items before paying cash. Zero upfront commitment.
+                </p>
+              </div>
+            </div>
+
             <button
               type="submit"
               form="checkout-form"
               className="btn btn-primary btn-lg"
-              style={{ width: '100%', marginTop: '20px' }}
+              style={{ width: '100%', marginTop: '12px' }}
               disabled={submitting}
             >
               {submitting ? 'Placing Order...' : 'Confirm Order (COD) →'}

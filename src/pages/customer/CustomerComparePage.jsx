@@ -77,7 +77,7 @@ export function CustomerComparePage() {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="category-dropdown"
-              style={{ padding: '4px 10px', fontSize: '0.85rem' }}
+              style={{ minHeight: '36px', minWidth: '120px', padding: '6px 12px', fontSize: '0.85rem' }}
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>

@@ -57,6 +57,7 @@ export function AdminAuditPage() {
           type="text"
           className="portal-input"
           placeholder="Filter logs by keyword or target..."
+          aria-label="Filter logs by keyword or target"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           style={{ flex: 1, minWidth: '220px', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}

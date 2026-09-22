@@ -10,6 +10,8 @@ export function CustomerProductsPage() {
 
   const [search, setSearch] = useState(initialQuery)
   const [category, setCategory] = useState(initialCategory)
+  const [sortBy, setSortBy] = useState('featured')
+  const [inStockOnly, setInStockOnly] = useState(false)
   const [addedMessage, setAddedMessage] = useState('')
   const [, setTick] = useState(0)
   const { addItem } = useCart()
@@ -19,15 +21,39 @@ export function CustomerProductsPage() {
   }, [])
 
   const categories = dataService.getState().categories
-  const products = dataService.getProducts({
+  let products = dataService.getProducts({
     category,
     search,
     onlyApproved: true,
   })
 
+  if (inStockOnly) {
+    products = products.filter((p) => p.is_in_stock)
+  }
+
+  if (sortBy === 'price_asc') {
+    products = [...products].sort((a, b) => a.price - b.price)
+  } else if (sortBy === 'price_desc') {
+    products = [...products].sort((a, b) => b.price - a.price)
+  } else if (sortBy === 'distance_asc') {
+    products = [...products].sort((a, b) => (a.distance_km || 99) - (b.distance_km || 99))
+  }
+
   function handleAddToCart(product) {
     addItem(product)
     setAddedMessage(`✓ Added "${product.name}" to your cart!`)
+    setTimeout(() => setAddedMessage(''), 2500)
+  }
+
+  function handleToggleWishlist(product) {
+    if (dataService.isInWishlist(product.id)) {
+      dataService.removeFromWishlist(product.id)
+      setAddedMessage(`Removed "${product.name}" from wishlist.`)
+    } else {
+      dataService.addToWishlist(product.id)
+      setAddedMessage(`❤️ Saved "${product.name}" to your wishlist!`)
+    }
+    setTick((t) => t + 1)
     setTimeout(() => setAddedMessage(''), 2500)
   }
 
@@ -50,8 +76,8 @@ export function CustomerProductsPage() {
       {addedMessage && <div className="toast-notification">{addedMessage}</div>}
 
       {/* Filter Toolbar */}
-      <div className="catalog-filter-bar">
-        <div className="search-input-wrap">
+      <div className="catalog-filter-bar" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="search-input-wrap" style={{ flex: '1 1 260px' }}>
           <span className="search-icon">🔍</span>
           <input
             type="text"
@@ -59,9 +85,10 @@ export function CustomerProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="catalog-search-input"
+            aria-label="Search products by title, category, or seller"
           />
           {search && (
-            <button type="button" className="clear-btn" onClick={() => setSearch('')}>
+            <button type="button" className="clear-btn" onClick={() => setSearch('')} aria-label="Clear search">
               ✕
             </button>
           )}
@@ -81,6 +108,32 @@ export function CustomerProductsPage() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="filter-controls-group">
+          <div className="sort-select-wrap">
+            <label htmlFor="sort-filter" className="sr-only">Sort by</label>
+            <select
+              id="sort-filter"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="category-dropdown"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="distance_asc">Distance: Nearest First</option>
+            </select>
+          </div>
+
+          <label className="instock-checkbox-label">
+            <input
+              type="checkbox"
+              checked={inStockOnly}
+              onChange={(e) => setInStockOnly(e.target.checked)}
+            />
+            <span>In Stock Only</span>
+          </label>
         </div>
       </div>
 
@@ -104,6 +157,8 @@ export function CustomerProductsPage() {
             onClick={() => {
               setSearch('')
               setCategory('All Categories')
+              setInStockOnly(false)
+              setSortBy('featured')
             }}
           >
             Reset Filters
@@ -111,79 +166,99 @@ export function CustomerProductsPage() {
         </div>
       ) : (
         <div className="product-catalog-grid" style={{ marginTop: '20px' }}>
-          {products.map((p) => (
-            <div key={p.id} className="customer-product-card">
-              <div className="card-thumb-wrap">
-                <img
-                  src={p.image_url}
-                  alt={p.name}
-                  className="card-image"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
-                  }}
-                />
-                {p.distance_km && (
-                  <span className="distance-badge">📍 {p.distance_km} km</span>
-                )}
-                {p.offline_available && (
-                  <span className="walkin-badge" title="Walk-in store pickup available">
-                    🚶 Walk-in Available
-                  </span>
-                )}
-              </div>
+          {products.map((p) => {
+            const discountPercent = p.original_price && p.original_price > p.price
+              ? Math.round(((p.original_price - p.price) / p.original_price) * 100)
+              : null
+            const inWishlist = dataService.isInWishlist(p.id)
 
-              <div className="card-content">
-                <span className="card-category-label">{p.category}</span>
-                <Link to={`/customer/products/${p.id}`} className="card-title-link">
-                  <h3>{p.name}</h3>
-                </Link>
-
-                <div className="seller-attribution">
-                  <span>Sold by </span>
-                  <Link to={`/customer/sellers/${p.seller_id}`} className="seller-name-link">
-                    {p.seller_name}
-                  </Link>
-                  <span className="badge badge-success" style={{ marginLeft: '4px' }}>✓ Verified</span>
-                </div>
-
-                <div className="card-price-row">
-                  <div>
-                    <span className="price-main">₹{p.price}</span>
-                    {p.original_price && (
-                      <span className="price-struck">₹{p.original_price}</span>
-                    )}
-                  </div>
-                  <span className="stock-tag in-stock">● In Stock ({p.stock_quantity})</span>
-                </div>
-
-                <div className="card-actions-row">
+            return (
+              <div key={p.id} className="customer-product-card">
+                <div className="card-thumb-wrap">
+                  <img
+                    src={p.image_url}
+                    alt={p.name}
+                    className="card-image"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src =
+                        'https://images.unsplash.com/photo-1550524514-e659b862957b?w=600&auto=format&fit=crop&q=80'
+                    }}
+                  />
+                  {discountPercent && (
+                    <span className="card-discount-badge">{discountPercent}% OFF</span>
+                  )}
                   <button
                     type="button"
-                    className="btn btn-primary btn-sm portal-btn-primary"
-                    style={{ flex: 1 }}
-                    onClick={() => handleAddToCart(p)}
+                    className={`card-wishlist-btn ${inWishlist ? 'active' : ''}`}
+                    onClick={() => handleToggleWishlist(p)}
+                    aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                    title={inWishlist ? 'In Wishlist' : 'Add to Wishlist'}
                   >
-                    Add to Cart 🛒
+                    {inWishlist ? '❤️' : '🤍'}
                   </button>
-                  <Link
-                    to={`/customer/compare?category=${encodeURIComponent(p.category)}`}
-                    className="btn btn-outline btn-sm"
-                    title="Compare with other neighborhood sellers"
-                  >
-                    ⚖️
+                  {p.distance_km && (
+                    <span className="distance-badge">📍 {p.distance_km} km</span>
+                  )}
+                  {p.offline_available && (
+                    <span className="walkin-badge" title="Walk-in store pickup available">
+                      🚶 Walk-in Available
+                    </span>
+                  )}
+                </div>
+
+                <div className="card-content">
+                  <span className="card-category-label">{p.category}</span>
+                  <Link to={`/customer/products/${p.id}`} className="card-title-link">
+                    <h3>{p.name}</h3>
                   </Link>
-                  <Link
-                    to={`/customer/product/${p.id}`}
-                    className="btn btn-ghost btn-sm"
-                    title="View details & offline address"
-                  >
-                    Details
-                  </Link>
+
+                  <div className="seller-attribution">
+                    <span>Sold by </span>
+                    <Link to={`/customer/sellers/${p.seller_id}`} className="seller-name-link">
+                      {p.seller_name}
+                    </Link>
+                    <span className="badge badge-success" style={{ marginLeft: '4px' }}>✓ Verified</span>
+                  </div>
+
+                  <div className="card-price-row">
+                    <div>
+                      <span className="price-main">₹{p.price}</span>
+                      {p.original_price && (
+                        <span className="price-struck">₹{p.original_price}</span>
+                      )}
+                    </div>
+                    <span className="stock-tag in-stock">● In Stock ({p.stock_quantity})</span>
+                  </div>
+
+                  <div className="card-actions-row">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm portal-btn-primary"
+                      style={{ flex: 1 }}
+                      onClick={() => handleAddToCart(p)}
+                    >
+                      Add to Cart 🛒
+                    </button>
+                    <Link
+                      to={`/customer/compare?category=${encodeURIComponent(p.category)}`}
+                      className="btn btn-outline btn-sm"
+                      title="Compare with other neighborhood sellers"
+                    >
+                      ⚖️
+                    </Link>
+                    <Link
+                      to={`/customer/products/${p.id}`}
+                      className="btn btn-ghost btn-sm"
+                      title="View details & offline address"
+                    >
+                      Details
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
     </div>

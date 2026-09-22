@@ -100,10 +100,11 @@ export function AdminPromotionsPage() {
             </div>
             <form onSubmit={handleSavePrice} className="modal-body">
               <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-                <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>
+                <label htmlFor="edit-sub-price" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>
                   Monthly Subscription Fee (INR)
                 </label>
                 <input
+                  id="edit-sub-price"
                   type="number"
                   className="portal-input"
                   value={editPrice}

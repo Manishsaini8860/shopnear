@@ -221,7 +221,7 @@ export function AdminDashboardOverview() {
             ))}
           </div>
           <div style={{ marginTop: '1rem', textAlign: 'right' }}>
-            <Link to="/admin/audit" style={{ fontSize: '0.875rem', color: '#2563eb', textDecoration: 'none', fontWeight: 600 }}>
+            <Link to="/admin/audit" style={{ fontSize: '0.875rem', color: '#2563eb', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: '32px', padding: '4px 8px' }}>
               View full audit history →
             </Link>
           </div>

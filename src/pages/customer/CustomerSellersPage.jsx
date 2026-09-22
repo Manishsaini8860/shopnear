@@ -35,8 +35,10 @@ export function CustomerSellersPage() {
         <div className="search-input-wrap">
           <span className="search-icon">🔍</span>
           <input
+            id="store-search-input"
             type="text"
             placeholder="Search stores by name, category, or sector..."
+            aria-label="Search stores by name, category, or sector"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="catalog-search-input"

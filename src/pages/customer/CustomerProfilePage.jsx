@@ -47,8 +47,9 @@ export function CustomerProfilePage() {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Full Name</label>
+              <label htmlFor="profile-full-name" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Full Name</label>
               <input
+                id="profile-full-name"
                 type="text"
                 className="portal-input"
                 value={formData.full_name}
@@ -59,8 +60,9 @@ export function CustomerProfilePage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Email Address</label>
+              <label htmlFor="profile-email" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Email Address</label>
               <input
+                id="profile-email"
                 type="email"
                 className="portal-input"
                 value={formData.email}
@@ -71,8 +73,9 @@ export function CustomerProfilePage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Phone Number (for order delivery coordination)</label>
+              <label htmlFor="profile-phone" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Phone Number (for order delivery coordination)</label>
               <input
+                id="profile-phone"
                 type="tel"
                 className="portal-input"
                 value={formData.mobile}
@@ -83,8 +86,9 @@ export function CustomerProfilePage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Default Delivery Address</label>
+              <label htmlFor="profile-address" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>Default Delivery Address</label>
               <textarea
+                id="profile-address"
                 className="portal-input"
                 rows={3}
                 value={formData.address}
@@ -95,8 +99,9 @@ export function CustomerProfilePage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>City / Local Area</label>
+              <label htmlFor="profile-city" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.9rem' }}>City / Local Area</label>
               <input
+                id="profile-city"
                 type="text"
                 className="portal-input"
                 value={formData.city}

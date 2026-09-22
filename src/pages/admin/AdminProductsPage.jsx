@@ -76,6 +76,7 @@ export function AdminProductsPage() {
             type="text"
             className="portal-input"
             placeholder="Search by product name, category, or seller..."
+            aria-label="Search by product name, category, or seller"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}

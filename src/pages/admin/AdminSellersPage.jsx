@@ -61,6 +61,7 @@ export function AdminSellersPage() {
             type="text"
             className="portal-input"
             placeholder="Search merchants by shop name, owner, or city..."
+            aria-label="Search merchants by shop name, owner, or city"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
