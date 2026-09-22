@@ -1052,7 +1052,7 @@ export const dataService = {
       delivery_address: deliveryAddress || '',
       items: verifiedItems,
       total_amount: finalTotal,
-      payment_method: 'Cash on Delivery (COD)',
+      payment_method: 'cod',
       status: 'pending',
       created_at: new Date().toISOString(),
     }
@@ -1070,7 +1070,7 @@ export const dataService = {
           delivery_address: deliveryAddress || '',
           delivery_city: 'Local',
           total_amount: finalTotal,
-          payment_method: 'Cash on Delivery (COD)',
+          payment_method: 'cod',
           status: 'pending',
         }
 
