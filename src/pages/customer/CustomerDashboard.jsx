@@ -17,60 +17,169 @@ export function CustomerDashboard() {
 
   const featured = approvedProducts.slice(0, 4)
 
+  const firstName = profile?.full_name?.trim()
+    ? profile.full_name.trim().split(' ')[0]
+    : profile?.name?.trim()
+      ? profile.name.trim().split(' ')[0]
+      : 'Shopper'
+
   return (
-    <div className="portal-content-container">
-      {/* Customer Welcome Header */}
-      <div className="customer-welcome-hero">
+    <div className="portal-content-container customer-dashboard-page">
+      {/* 2-Column Balanced Customer Hero */}
+      <section className="customer-welcome-hero" aria-label="Customer Overview">
         <div className="welcome-hero-content">
-          <span className="location-chip">📍 Noida Community Marketplace • Within 10 km</span>
-          <h1>Welcome back, {profile?.full_name?.split(' ')[0] || 'Shopper'}</h1>
-          <p>
-            Discover nearby shops, compare prices, and decide whether to order Cash on Delivery or visit the store physically.
+          <div className="location-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Noida Sector 18 • 10 km Neighborhood Network</span>
+          </div>
+
+          <h1 className="hero-title">Welcome back, {firstName}</h1>
+
+          <p className="hero-description">
+            Discover nearby verified shops, compare live prices, and choose instant Cash on Delivery with open-box verification or visit physical stores.
           </p>
+
+          <div className="hero-actions-row">
+            <Link to="/customer/compare" className="btn btn-primary btn-md">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+              </svg>
+              <span>Compare Nearby Sellers</span>
+              <span className="cta-arrow">→</span>
+            </Link>
+            <Link to="/customer/products" className="btn btn-outline btn-md">
+              Browse All Products
+            </Link>
+          </div>
         </div>
 
-        <div className="welcome-hero-search">
-          <Link to="/customer/compare" className="btn btn-primary btn-lg">
-            ⚖️ Compare Nearby Sellers →
-          </Link>
-          <Link to="/customer/products" className="btn btn-outline btn-lg">
-            Browse All Products
-          </Link>
+        {/* Live Marketplace Snapshot Card (Right Column) */}
+        <div className="hero-snapshot-card">
+          <div className="snapshot-card-header">
+            <div className="live-indicator">
+              <span className="live-pulse"></span>
+              <span className="live-label">Neighborhood Live Pulse</span>
+            </div>
+            <span className="badge-radius-tag">10 km Radius</span>
+          </div>
+
+          <div className="snapshot-grid">
+            <div className="snapshot-metric-item">
+              <div className="metric-icon-box blue-tint">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </div>
+              <div className="metric-details">
+                <span className="metric-number">{approvedProducts.length} Items</span>
+                <span className="metric-caption">In-Stock Nearby</span>
+              </div>
+            </div>
+
+            <div className="snapshot-metric-item">
+              <div className="metric-icon-box emerald-tint">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
+                </svg>
+              </div>
+              <div className="metric-details">
+                <span className="metric-number">{approvedSellers.length} Stores</span>
+                <span className="metric-caption">Verified Physical Shops</span>
+              </div>
+            </div>
+
+            <div className="snapshot-metric-item">
+              <div className="metric-icon-box amber-tint">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg>
+              </div>
+              <div className="metric-details">
+                <span className="metric-number">Cash on Delivery</span>
+                <span className="metric-caption">Zero Upfront Risk</span>
+              </div>
+            </div>
+
+            <div className="snapshot-metric-item">
+              <div className="metric-icon-box purple-tint">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <div className="metric-details">
+                <span className="metric-number">Open-Box Audit</span>
+                <span className="metric-caption">Inspect Before Paying</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="snapshot-trust-footer">
+            <span className="trust-check-badge">✓</span>
+            <span>100% On-Site Warranty Accountability &amp; Offline Visit Option</span>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Quick Navigation Cards */}
       <div className="quick-access-grid">
         <Link to="/customer/products" className="quick-card">
-          <span className="quick-card-icon">📍</span>
-          <div>
+          <div className="quick-card-icon blue-tint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </div>
+          <div className="quick-card-text">
             <h3>Nearby Products</h3>
             <p>{approvedProducts.length} verified items in stock</p>
           </div>
+          <span className="quick-card-arrow">→</span>
         </Link>
 
         <Link to="/customer/compare" className="quick-card">
-          <span className="quick-card-icon">⚖️</span>
-          <div>
+          <div className="quick-card-icon amber-tint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+            </svg>
+          </div>
+          <div className="quick-card-text">
             <h3>Compare Shops</h3>
             <p>Side-by-side local price check</p>
           </div>
+          <span className="quick-card-arrow">→</span>
         </Link>
 
         <Link to="/customer/sellers" className="quick-card">
-          <span className="quick-card-icon">🏪</span>
-          <div>
+          <div className="quick-card-icon emerald-tint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
+            </svg>
+          </div>
+          <div className="quick-card-text">
             <h3>Local Stores</h3>
             <p>{approvedSellers.length} verified neighborhood shops</p>
           </div>
+          <span className="quick-card-arrow">→</span>
         </Link>
 
         <Link to="/customer/orders" className="quick-card">
-          <span className="quick-card-icon">📦</span>
-          <div>
+          <div className="quick-card-icon purple-tint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <div className="quick-card-text">
             <h3>My Orders</h3>
             <p>{customerOrders.length} active order history</p>
           </div>
+          <span className="quick-card-arrow">→</span>
         </Link>
       </div>
 

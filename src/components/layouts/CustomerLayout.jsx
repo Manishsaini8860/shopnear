@@ -15,8 +15,8 @@ export function CustomerLayout() {
     navigate('/', { replace: true })
   }
 
-  const userInitial = profile?.full_name?.trim()?.charAt(0) || user?.email?.charAt(0) || 'U'
-  const userDisplayName = profile?.full_name || 'My Account'
+  const userInitial = profile?.full_name?.trim()?.charAt(0) || profile?.name?.trim()?.charAt(0) || user?.email?.charAt(0) || 'U'
+  const userDisplayName = profile?.full_name || profile?.name || 'My Account'
 
   return (
     <div className="app-shell customer-shell">
@@ -37,48 +37,77 @@ export function CustomerLayout() {
               <span className="brand-badge">Shopper</span>
             </Link>
 
-            <div className="location-pill desktop-only" style={{ marginLeft: '14px', fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--bg-muted)', padding: '4px 10px', borderRadius: '9999px', border: '1px solid var(--border-color)' }}>
-              <span>📍</span>
-              <span>Sector 18, Noida • 10 km Radius</span>
+            <div className="customer-header-location desktop-only" title="Your Current Local Discovery Zone">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="loc-pin-icon">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span className="loc-city">Sector 18, Noida</span>
+              <span className="loc-dot">•</span>
+              <span className="loc-radius">10 km Radius</span>
             </div>
           </div>
 
-          <nav className="customer-nav desktop-only">
+          <nav className="customer-nav desktop-only" aria-label="Customer Navigation">
             <NavLink
               to="/customer/products"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              Nearby Products
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Nearby Products</span>
             </NavLink>
             <NavLink
               to="/customer/compare"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              ⚖️ Compare Shops
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+              </svg>
+              <span>Compare</span>
             </NavLink>
             <NavLink
               to="/customer/sellers"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              🏪 Local Stores
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
+              </svg>
+              <span>Stores</span>
             </NavLink>
             <NavLink
               to="/customer/orders"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              📦 My Orders
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span>Orders</span>
             </NavLink>
             <NavLink
               to="/customer/wishlist"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              ❤️ Saved
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span>Saved</span>
             </NavLink>
           </nav>
 
           <div className="header-right">
             <Link to="/customer/cart" className="cart-header-link" aria-label="Shopping Cart">
-              <span>🛒</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
               <span className="desktop-only">Bag</span>
               {itemCount > 0 && <span className="cart-count-pill">{itemCount}</span>}
             </Link>
@@ -128,42 +157,62 @@ export function CustomerLayout() {
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                📍 Nearby Products
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+                Nearby Products
               </NavLink>
               <NavLink
                 to="/customer/compare"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                ⚖️ Compare Shops
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+                </svg>
+                Compare Shops
               </NavLink>
               <NavLink
                 to="/customer/sellers"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                🏪 Local Stores
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
+                </svg>
+                Local Stores
               </NavLink>
               <NavLink
                 to="/customer/orders"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                📦 My Orders
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+                My Orders
               </NavLink>
               <NavLink
                 to="/customer/wishlist"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                ❤️ Saved Wishlist
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                Saved Wishlist
               </NavLink>
               <NavLink
                 to="/customer/profile"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                👤 Profile &amp; Address Book
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+                </svg>
+                Profile &amp; Address Book
               </NavLink>
             </div>
           </div>
