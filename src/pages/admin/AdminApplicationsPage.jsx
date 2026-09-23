@@ -202,12 +202,12 @@ export function AdminApplicationsPage() {
               <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', background: '#f8fafc', padding: '1rem', borderRadius: '8px' }}>
+              <div className="kyc-details-grid">
                 <div><strong>Merchant:</strong> {selectedSeller.full_name}</div>
-                <div><strong>Email:</strong> {selectedSeller.email}</div>
+                <div style={{ wordBreak: 'break-word' }}><strong>Email:</strong> {selectedSeller.email}</div>
                 <div><strong>Phone:</strong> {selectedSeller.mobile}</div>
                 <div><strong>Category:</strong> {selectedSeller.seller_profile?.business_category}</div>
-                <div style={{ gridColumn: 'span 2' }}>
+                <div className="kyc-address-col" style={{ gridColumn: 'span 2', wordBreak: 'break-word' }}>
                   <strong>Address:</strong> {selectedSeller.seller_profile?.shop_address}, {selectedSeller.seller_profile?.city}
                 </div>
               </div>
@@ -245,7 +245,7 @@ export function AdminApplicationsPage() {
                 </div>
               </div>
 
-              <div style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+              <div className="kyc-actions-row">
                 {selectedSeller.seller_profile?.verification_status === 'pending' && (
                   <>
                     <button

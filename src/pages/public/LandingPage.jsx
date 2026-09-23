@@ -49,7 +49,7 @@ export function LandingPage() {
               <span className="search-icon">🔍</span>
               <input
                 type="text"
-                placeholder="Search products or stores near you (e.g. LED bulbs, groceries)..."
+                placeholder="Search products or stores near you..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search products or stores near you"

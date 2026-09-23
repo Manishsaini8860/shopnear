@@ -111,6 +111,14 @@ export function CustomerWishlistPage() {
               </div>
             </div>
           ))}
+          {items.length === 1 && (
+            <div className="catalog-product-card wishlist-suggestion-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', padding: '32px 20px', border: '2px dashed var(--border-color)', background: 'var(--bg-muted)', borderRadius: 'var(--radius-lg)' }}>
+              <span style={{ fontSize: '2rem', marginBottom: '10px' }}>🏪</span>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '8px' }}>Explore Nearby Stores</h3>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '16px', maxWidth: '240px' }}>Save more neighborhood items to compare prices or order locally.</p>
+              <Link to="/customer/products" className="portal-btn portal-btn-primary portal-btn-sm">Browse Catalog</Link>
+            </div>
+          )}
         </div>
       )}
     </div>

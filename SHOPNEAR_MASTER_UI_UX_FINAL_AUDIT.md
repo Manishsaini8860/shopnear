@@ -168,3 +168,4 @@ ShopNear has reached a commercial-grade, human-level visual polish standard:
 - **Unified SVG iconography** across navigation and trust badges.
 - **Zero broken images** with 100% resilient fallback handling.
 - **100% schema, RLS, auth, and order flow integrity preserved.**
+

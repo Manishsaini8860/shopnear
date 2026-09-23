@@ -44,24 +44,24 @@ export function CustomerSellerDetails() {
           <div className="seller-avatar-large">🏪</div>
           <div>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '4px' }}>
-              <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--ink)' }}>{seller.name}</h1>
+              <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ffffff' }}>{seller.name}</h1>
               <span className="badge badge-success">✓ Verified Local Merchant</span>
               {seller.is_premium && (
                 <span className="badge badge-warning">⭐ Featured Store</span>
               )}
             </div>
-            <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.95rem' }}>{seller.category}</p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: '6px' }}>
-              📍 <strong>Physical Address:</strong> {seller.address}, {seller.city}
+            <p style={{ color: '#93c5fd', fontWeight: 600, fontSize: '0.95rem' }}>{seller.category}</p>
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.92rem', marginTop: '6px' }}>
+              📍 <strong style={{ color: '#ffffff' }}>Physical Address:</strong> {seller.address}, {seller.city}
             </p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.9rem', marginTop: '4px' }}>
               Proprietor: {seller.owner_name} • ⭐ {seller.rating} ({seller.reviews_count} reviews)
             </p>
           </div>
         </div>
 
         <div className="seller-profile-contacts">
-          <a href={`tel:${seller.phone}`} className="btn btn-outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <a href={`tel:${seller.phone}`} className="btn btn-outline-light" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span>📞</span> Call Store: {seller.phone}
           </a>
           <a
@@ -77,7 +77,7 @@ export function CustomerSellerDetails() {
             href={`https://maps.google.com/?q=${encodeURIComponent(`${seller.name} ${seller.address} ${seller.city}`)}`}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-ghost"
+            className="btn btn-outline-light"
             style={{ fontSize: '0.85rem' }}
           >
             🗺️ Open in Google Maps

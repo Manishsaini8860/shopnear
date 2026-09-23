@@ -1682,7 +1682,7 @@ img {
   line-height: 1.35;
   margin-bottom: 8px;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp:2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -6114,5 +6114,314 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border-radius: var(--radius-md);
   border: 1px solid #bbf7d0;
 }
+
+/* ===========================================================
+   28. MASTER UI/UX DEFECT RESOLUTIONS (DEF-01 through DEF-17)
+   =========================================================== */
+
+/* DEF-01: Tablet Landscape / Small Laptops Customer Header Nav */
+@media (min-width: 769px) and (max-width: 1140px) {
+  .customer-header-location {
+    display: none !important;
+  }
+  .customer-nav .nav-link {
+    padding: 6px 8px !important;
+    font-size: 0.82rem !important;
+    gap: 4px !important;
+  }
+  .user-display-name {
+    display: none !important;
+  }
+  .customer-header-inner {
+    padding: 0 16px !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .customer-nav.desktop-only,
+  .user-profile-menu.desktop-only {
+    display: none !important;
+  }
+  .mobile-toggle-btn {
+    display: flex !important;
+  }
+}
+
+/* DEF-14: Mobile Navigation Backdrop Overlay */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 68px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 90;
+  cursor: pointer;
+}
+.mobile-nav-drawer {
+  position: relative;
+  z-index: 95;
+}
+
+/* DEF-02: Admin KYC Modal Responsive Grid & Buttons */
+.kyc-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.kyc-actions-row {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .modal-container .modal-header h2,
+  .modal-window .modal-header h2 {
+    padding-right: 36px;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .kyc-details-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+  .kyc-details-grid .kyc-address-col,
+  .kyc-details-grid > div[style*="span 2"] {
+    grid-column: span 1 !important;
+  }
+  .kyc-actions-row {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .kyc-actions-row button,
+  .kyc-actions-row .portal-btn {
+    width: 100% !important;
+  }
+}
+
+/* DEF-03: Modals Container & Viewport Overflow Polish */
+.modal-window, .modal-container, .modal-card, .modal-dialog {
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 640px) {
+  .modal-backdrop, .modal-overlay {
+    padding: 12px;
+  }
+  .modal-window, .modal-container {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+    margin: auto 0;
+  }
+}
+
+/* DEF-04: Storefront Hero Contrast & Light Buttons */
+.seller-hero-profile-card h1 {
+  color: #ffffff !important;
+}
+.seller-hero-profile-card p,
+.seller-hero-profile-card span:not(.badge) {
+  color: rgba(255, 255, 255, 0.92);
+}
+.seller-hero-profile-card strong {
+  color: #ffffff;
+}
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.15s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* DEF-05, DEF-06, DEF-13: Admin & Seller Tables Responsive Scroll & Compact Rows */
+.table-responsive,
+.table-responsive-card,
+.portal-table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-xs);
+}
+@media (max-width: 1366px) {
+  .portal-table th, .portal-table td,
+  .portal-data-table th, .portal-data-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+  .portal-table .actions-cell,
+  .portal-data-table .actions-cell,
+  .portal-table td:last-child,
+  .portal-data-table td:last-child {
+    white-space: nowrap;
+    min-width: 140px;
+  }
+}
+
+/* DEF-07: Customer Order Milestone Stepper Vertical Layout on Mobile */
+@media (max-width: 540px) {
+  .timeline-steps-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    margin: 16px 0 8px 12px !important;
+  }
+  .timeline-steps-row::before {
+    top: 16px !important;
+    bottom: 16px !important;
+    left: 17px !important;
+    right: auto !important;
+    width: 3px !important;
+    height: auto !important;
+  }
+  .timeline-step {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    text-align: left !important;
+    flex: none !important;
+    width: 100% !important;
+  }
+  .timeline-step .step-circle {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+  .timeline-step .step-label {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    text-align: left !important;
+  }
+}
+
+/* DEF-08: Seller Orders Header & Filter Chips on Mobile */
+@media (max-width: 640px) {
+  .pipeline-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .order-id-label {
+    white-space: nowrap;
+  }
+  .filter-chips-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    width: 100%;
+  }
+  .filter-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* DEF-09: Product Card Height Variance & Straight Button Baseline */
+.customer-product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.customer-product-card .card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.customer-product-card .card-title-link h3 {
+  min-height: 2.8em;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.customer-product-card .card-seller-info {
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+}
+.customer-product-card .card-actions-row {
+  margin-top: auto !important;
+}
+
+/* DEF-10: Signup Choice Cards Button Alignment */
+.signup-choice-card,
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.choice-card .btn,
+.choice-card a.btn,
+.choice-card .choice-btn,
+.signup-choice-card .btn {
+  margin-top: auto !important;
+  width: 100%;
+}
+
+/* DEF-11: Pricing & Promotion Plan Cards Alignment */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.plan-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+.plan-features-list {
+  flex: 1 !important;
+  margin-bottom: 20px !important;
+}
+.plan-card button,
+.plan-card .btn {
+  margin-top: auto !important;
+}
+
+/* DEF-12: Admin KPI Grid on Tablet 768px */
+@media (min-width: 640px) and (max-width: 960px) {
+  .admin-kpi-bar,
+  .admin-body-container .kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .admin-kpi-bar > :last-child,
+  .admin-body-container .kpi-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* DEF-16 & DEF-17: Form Input Ellipsis & Ultra-Wide Constrained Container */
+.search-bar-inner input {
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.orders-pipeline-list {
+  max-width: 1100px;
+}
+
 
 
