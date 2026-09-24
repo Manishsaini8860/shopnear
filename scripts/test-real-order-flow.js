@@ -62,11 +62,12 @@ async function testRealAppOrderFlow() {
   console.log(`Customer authenticated with Supabase. User ID: ${customerId}`)
 
   // 2. Load page and inject Supabase auth session into localStorage
+  const projectRef = new URL(process.env.VITE_SUPABASE_URL).hostname.split('.')[0]
+  const storageKey = `sb-${projectRef}-auth-token`
   await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' })
-  await page.evaluate((session, name, phone, email, address) => {
+  await page.evaluate((session, name, phone, email, address, sKey) => {
     // Set Supabase auth token
-    const storageKey = `sb-mabvjkmngatuxqzjbgpj-auth-token`
-    localStorage.setItem(storageKey, JSON.stringify(session))
+    localStorage.setItem(sKey, JSON.stringify(session))
 
     // Set app user session
     const appUser = {
@@ -78,7 +79,7 @@ async function testRealAppOrderFlow() {
       delivery_address: address
     }
     localStorage.setItem('shopnear_current_user', JSON.stringify(appUser))
-  }, customerSession, customerName, customerPhone, customerEmail, deliveryAddress)
+  }, customerSession, customerName, customerPhone, customerEmail, deliveryAddress, storageKey)
 
   // 3. Navigate to Customer Catalog
   console.log('2. Browsing Customer Catalog as authenticated user...')

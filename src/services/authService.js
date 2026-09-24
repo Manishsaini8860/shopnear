@@ -61,15 +61,26 @@ export const authService = {
         })
 
         if (!authError && authResult?.user) {
-          // Fetch linked profile from PostgreSQL 'profiles' table
+          // Fetch linked profile from PostgreSQL 'profiles' table (id references auth.users.id)
           let profile = null
           try {
-            const { data: profData } = await supabase
+            const { data: profData, error: profErr } = await supabase
               .from('profiles')
               .select('*')
-              .eq('user_id', authResult.user.id)
+              .eq('id', authResult.user.id)
               .maybeSingle()
-            profile = profData
+
+            if (!profErr && profData) {
+              profile = profData
+            } else {
+              // Backward-compatibility fallback for schemas with user_id column
+              const { data: legacyProf } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('user_id', authResult.user.id)
+                .maybeSingle()
+              profile = legacyProf
+            }
           } catch (pErr) {
             console.warn('Could not fetch user profile from Supabase:', pErr.message)
           }
@@ -79,6 +90,45 @@ export const authService = {
             authResult.user.user_metadata?.account_type ||
             'customer'
 
+          // If seller, fetch dedicated merchant details from seller_profiles
+          let sellerProfile = null
+          if (accountType === 'seller') {
+            try {
+              const { data: spData } = await supabase
+                .from('seller_profiles')
+                .select('*')
+                .eq('user_id', authResult.user.id)
+                .maybeSingle()
+
+              if (spData) {
+                sellerProfile = {
+                  shop_name: spData.shop_name || profile?.shop_name || 'My Local Shop',
+                  business_category: spData.category || profile?.business_category || 'General Store',
+                  shop_description: spData.description || '',
+                  shop_address: spData.address || '',
+                  city: spData.city || 'Local Area',
+                  verification_status: spData.verification_status || profile?.seller_verification_status || 'pending',
+                  trust_level: spData.trust_level || profile?.seller_trust_level || 'basic',
+                  contact_phone: spData.phone || profile?.phone || profile?.mobile || '',
+                  rejection_reason: spData.rejection_reason || null,
+                }
+              }
+            } catch (spErr) {
+              console.warn('Could not fetch seller_profiles:', spErr.message)
+            }
+
+            if (!sellerProfile) {
+              sellerProfile = {
+                shop_name: profile?.shop_name || 'My Local Shop',
+                business_category: profile?.business_category || 'General Store',
+                verification_status: profile?.seller_verification_status || 'pending',
+                trust_level: profile?.seller_trust_level || 'basic',
+                contact_phone: profile?.phone || profile?.mobile || '',
+                rejection_reason: profile?.rejection_reason || null,
+              }
+            }
+          }
+
           const appUser = {
             id: authResult.user.id,
             email: authResult.user.email,
@@ -86,22 +136,10 @@ export const authService = {
               profile?.full_name ||
               authResult.user.user_metadata?.full_name ||
               cleanEmail.split('@')[0],
-            mobile: profile?.mobile || authResult.user.user_metadata?.mobile || '',
+            mobile: profile?.phone || profile?.mobile || authResult.user.user_metadata?.mobile || '',
             account_type: accountType,
             delivery_address: profile?.address || '',
-            ...(accountType === 'seller'
-              ? {
-                  seller_profile: {
-                    shop_name: profile?.shop_name || 'My Local Shop',
-                    business_category: profile?.business_category || 'General Store',
-                    verification_status:
-                      profile?.seller_verification_status || 'pending',
-                    trust_level: profile?.seller_trust_level || 'basic',
-                    contact_phone: profile?.mobile || '',
-                    rejection_reason: profile?.rejection_reason || null,
-                  },
-                }
-              : {}),
+            ...(accountType === 'seller' ? { seller_profile: sellerProfile } : {}),
           }
 
           this.setCurrentUser(appUser)
@@ -109,35 +147,43 @@ export const authService = {
         }
 
         if (authError) {
-          // Check local fallback before failing
+          // Strictly DEV-only mock fallback
+          if (import.meta.env.DEV) {
+            const fallbackUser = dataService.findUserByEmail(cleanEmail)
+            if (fallbackUser && fallbackUser.password === password) {
+              this.setCurrentUser(fallbackUser)
+              return fallbackUser
+            }
+          }
+          throw new Error(authError.message || 'Login failed. Please check your credentials.')
+        }
+      } catch (err) {
+        // If network or Supabase exception, check local storage fallback strictly in DEV
+        if (import.meta.env.DEV) {
           const fallbackUser = dataService.findUserByEmail(cleanEmail)
           if (fallbackUser && fallbackUser.password === password) {
             this.setCurrentUser(fallbackUser)
             return fallbackUser
           }
-          throw new Error(authError.message || 'Login failed. Please check your credentials.')
-        }
-      } catch (err) {
-        // If network or Supabase exception, check local storage fallback
-        const fallbackUser = dataService.findUserByEmail(cleanEmail)
-        if (fallbackUser && fallbackUser.password === password) {
-          this.setCurrentUser(fallbackUser)
-          return fallbackUser
         }
         throw err
       }
     }
 
-    // 3. FALLBACK: Pure local mock mode
-    const user = dataService.findUserByEmail(cleanEmail)
-    if (!user) {
-      throw new Error('No account found with this email address.')
+    // 3. FALLBACK: Pure local mock mode (STRICTLY DEV ONLY)
+    if (import.meta.env.DEV) {
+      const user = dataService.findUserByEmail(cleanEmail)
+      if (!user) {
+        throw new Error('No account found with this email address.')
+      }
+      if (user.password !== password) {
+        throw new Error('Incorrect password. Please try again.')
+      }
+      this.setCurrentUser(user)
+      return user
     }
-    if (user.password !== password) {
-      throw new Error('Incorrect password. Please try again.')
-    }
-    this.setCurrentUser(user)
-    return user
+
+    throw new Error('Supabase authentication is not configured.')
   },
 
   async signupCustomer({ full_name, email, mobile, password, delivery_address }) {
@@ -154,17 +200,17 @@ export const authService = {
         })
 
         if (!authError && authResult?.user) {
-          // Attempt to insert/upsert row into profiles table
+          // Attempt to insert/upsert row into profiles table (id = user UUID)
           try {
             await supabase.from('profiles').upsert(
               {
-                user_id: authResult.user.id,
+                id: authResult.user.id,
                 email: cleanEmail,
                 full_name,
-                mobile: mobile || '',
+                phone: mobile || '',
                 account_type: 'customer',
               },
-              { onConflict: 'user_id' }
+              { onConflict: 'id' }
             )
           } catch (pErr) {
             console.warn('Notice: Could not insert profile row:', pErr.message)
@@ -201,7 +247,11 @@ export const authService = {
       }
     }
 
-    // Fallback local registration
+    // Fallback local registration (Strictly DEV only)
+    if (!import.meta.env.DEV) {
+      throw new Error('Customer registration failed. Please try again.')
+    }
+
     const existing = dataService.findUserByEmail(cleanEmail)
     if (existing) {
       throw new Error('An account with this email address already exists. Please log in.')
@@ -253,14 +303,28 @@ export const authService = {
           try {
             await supabase.from('profiles').upsert(
               {
-                user_id: authResult.user.id,
+                id: authResult.user.id,
                 email: cleanEmail,
                 full_name,
-                mobile: mobile || '',
+                phone: mobile || '',
                 account_type: 'seller',
-                shop_name,
                 seller_verification_status: 'pending',
                 seller_trust_level: 'basic',
+              },
+              { onConflict: 'id' }
+            )
+
+            await supabase.from('seller_profiles').upsert(
+              {
+                user_id: authResult.user.id,
+                shop_name,
+                description: shop_description || '',
+                category: business_category || 'General Store',
+                phone: mobile || '',
+                address: shop_address || '',
+                city: city || 'Local Area',
+                verification_status: 'pending',
+                trust_level: 'basic',
               },
               { onConflict: 'user_id' }
             )
@@ -315,7 +379,11 @@ export const authService = {
       }
     }
 
-    // Fallback local application
+    // Fallback local application (Strictly DEV only)
+    if (!import.meta.env.DEV) {
+      throw new Error('Seller application failed. Please try again.')
+    }
+
     const existing = dataService.findUserByEmail(cleanEmail)
     if (existing) {
       throw new Error('An account with this email address already exists. Please log in.')

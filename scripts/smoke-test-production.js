@@ -89,9 +89,10 @@ async function runProductionSmokeTests() {
   if (authErr || !auth?.session) throw new Error(`Signup error: ${authErr?.message}`)
 
   // Inject real Supabase session into browser localStorage
-  await page.evaluate((session, name, phone, email, address) => {
-    const storageKey = `sb-mabvjkmngatuxqzjbgpj-auth-token`
-    localStorage.setItem(storageKey, JSON.stringify(session))
+  const projectRef = new URL(process.env.VITE_SUPABASE_URL).hostname.split('.')[0]
+  const storageKey = `sb-${projectRef}-auth-token`
+  await page.evaluate((session, name, phone, email, address, sKey) => {
+    localStorage.setItem(sKey, JSON.stringify(session))
     const appUser = {
       id: session.user.id,
       email: email,
@@ -101,7 +102,7 @@ async function runProductionSmokeTests() {
       delivery_address: address
     }
     localStorage.setItem('shopnear_current_user', JSON.stringify(appUser))
-  }, auth.session, testName, testPhone, testEmail, testAddress)
+  }, auth.session, testName, testPhone, testEmail, testAddress, storageKey)
 
   results['4_supabase_auth'] = true
   console.log('   Customer session established:', auth.user.id)

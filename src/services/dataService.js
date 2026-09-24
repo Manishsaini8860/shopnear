@@ -395,7 +395,20 @@ export function formatProductImageUrl(rawImage) {
 async function syncFromSupabase() {
   if (!isSupabaseConfigured) return
   try {
-    // 1. Sync Products
+    // 1. Sync Categories map
+    const categoriesMap = {}
+    try {
+      const { data: catData } = await supabase.from('categories').select('*')
+      if (Array.isArray(catData)) {
+        catData.forEach((c) => {
+          categoriesMap[c.id] = c.name
+        })
+      }
+    } catch (cErr) {
+      console.warn('Categories sync notice:', cErr.message)
+    }
+
+    // 2. Sync Products
     const { data: prodData, error: prodErr } = await supabase
       .from('products')
       .select('*')
@@ -406,7 +419,7 @@ async function syncFromSupabase() {
         id: p.id,
         seller_id: p.seller_id,
         name: p.name,
-        category: p.category || 'Electronics & Electricals',
+        category: p.category || (p.category_id ? categoriesMap[p.category_id] : null) || 'Electronics & Electricals',
         price: Number(p.price) || 0,
         original_price: p.original_price
           ? Number(p.original_price)
@@ -558,17 +571,26 @@ export const dataService = {
           .update({
             verification_status: 'approved',
             rejection_reason: null,
-            reviewed_at: new Date().toISOString(),
           })
           .eq('user_id', userId)
 
-        await supabase
+        const { error: pErr } = await supabase
           .from('profiles')
           .update({
             seller_verification_status: 'verified',
             account_type: 'seller',
           })
-          .eq('user_id', userId)
+          .eq('id', userId)
+
+        if (pErr) {
+          await supabase
+            .from('profiles')
+            .update({
+              seller_verification_status: 'verified',
+              account_type: 'seller',
+            })
+            .eq('user_id', userId)
+        }
       } catch (err) {
         console.warn('Supabase approveSeller notice:', err.message)
       }
@@ -600,16 +622,24 @@ export const dataService = {
           .update({
             verification_status: 'rejected',
             rejection_reason: reason,
-            reviewed_at: new Date().toISOString(),
           })
           .eq('user_id', userId)
 
-        await supabase
+        const { error: pErr } = await supabase
           .from('profiles')
           .update({
             seller_verification_status: 'rejected',
           })
-          .eq('user_id', userId)
+          .eq('id', userId)
+
+        if (pErr) {
+          await supabase
+            .from('profiles')
+            .update({
+              seller_verification_status: 'rejected',
+            })
+            .eq('user_id', userId)
+        }
       } catch (err) {
         console.warn('Supabase rejectSeller notice:', err.message)
       }
@@ -633,6 +663,11 @@ export const dataService = {
           .from('seller_profiles')
           .update({ verification_status: 'suspended', rejection_reason: reason })
           .eq('user_id', userId)
+
+        await supabase
+          .from('profiles')
+          .update({ seller_verification_status: 'suspended' })
+          .eq('id', userId)
       } catch (err) {
         console.warn('Supabase suspendSeller notice:', err.message)
       }
@@ -656,6 +691,11 @@ export const dataService = {
           .from('seller_profiles')
           .update({ verification_status: 'blocked', rejection_reason: reason })
           .eq('user_id', userId)
+
+        await supabase
+          .from('profiles')
+          .update({ seller_verification_status: 'blocked' })
+          .eq('id', userId)
       } catch (err) {
         console.warn('Supabase blockSeller notice:', err.message)
       }
@@ -810,11 +850,15 @@ export const dataService = {
             name: newProduct.name,
             description: newProduct.description || '',
             price: Number(newProduct.price),
-            category: newProduct.category || 'General',
+            original_price: Number(newProduct.original_price) || null,
             image_url: formattedImageUrl,
-            seller_name: newProduct.seller_name || '',
-            seller_phone: newProduct.seller_phone || '',
-            seller_location: newProduct.seller_location || '',
+            stock_quantity: Number(newProduct.stock_quantity) || 10,
+            is_in_stock: true,
+            moderation_status: 'approved',
+            is_featured: Boolean(newProduct.is_featured),
+          }
+          if (newProduct.category_id) {
+            row.category_id = newProduct.category_id
           }
 
           supabase
@@ -857,9 +901,11 @@ export const dataService = {
       if (cleanUpdates.name !== undefined) updatePayload.name = cleanUpdates.name
       if (cleanUpdates.description !== undefined) updatePayload.description = cleanUpdates.description
       if (cleanUpdates.price !== undefined) updatePayload.price = Number(cleanUpdates.price)
-      if (cleanUpdates.category !== undefined) updatePayload.category = cleanUpdates.category
+      if (cleanUpdates.original_price !== undefined) updatePayload.original_price = Number(cleanUpdates.original_price)
+      if (cleanUpdates.category_id !== undefined) updatePayload.category_id = cleanUpdates.category_id
       if (cleanUpdates.image_url !== undefined) updatePayload.image_url = cleanUpdates.image_url
-      if (cleanUpdates.seller_location !== undefined) updatePayload.seller_location = cleanUpdates.seller_location
+      if (cleanUpdates.stock_quantity !== undefined) updatePayload.stock_quantity = Number(cleanUpdates.stock_quantity)
+      if (cleanUpdates.is_in_stock !== undefined) updatePayload.is_in_stock = Boolean(cleanUpdates.is_in_stock)
 
       if (Object.keys(updatePayload).length > 0) {
         supabase
@@ -908,7 +954,6 @@ export const dataService = {
           .from('products')
           .update({
             moderation_status: status,
-            moderation_reason: reason,
           })
           .eq('id', id)
       } catch (err) {
@@ -1089,13 +1134,12 @@ export const dataService = {
           newOrder.id = ord.id
           const itemRows = verifiedItems.map((it) => ({
             order_id: ord.id,
+            seller_id: it.seller_id,
             product_id: it.product_id,
             product_name: it.product_name,
             product_image: it.product_image,
-            price: it.price,
+            unit_price: it.price,
             quantity: it.quantity,
-            subtotal: it.subtotal,
-            seller_id: it.seller_id,
             status: 'pending',
           }))
 
@@ -1189,8 +1233,8 @@ export const dataService = {
           .insert({
             admin_id: adminId,
             action,
-            target_type: 'entity',
-            target_id: String(target || 'system'),
+            entity_type: 'entity',
+            entity_id: String(target || 'system'),
             details: { details, actor: sessionData?.session?.user?.email || 'System' },
           })
           .catch((err) => console.warn('Supabase audit log notice:', err.message))
@@ -1219,7 +1263,6 @@ export const dataService = {
           .from('reports')
           .update({
             status: 'resolved',
-            resolution_notes: notes,
           })
           .eq('id', reportId)
       } catch (err) {
