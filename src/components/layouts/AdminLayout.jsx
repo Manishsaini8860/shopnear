@@ -198,6 +198,14 @@ export function AdminLayout() {
           <div className="admin-sidebar-footer">
             <p>Admin Privilege Level 1</p>
             <p className="subtext">All actions are recorded to audit logs.</p>
+            <button
+              type="button"
+              className="btn btn-outline-danger btn-sm"
+              style={{ width: '100%', marginTop: '12px' }}
+              onClick={handleLogout}
+            >
+              Sign Out
+            </button>
           </div>
         </aside>
 

@@ -59,33 +59,40 @@ export function PublicLayout() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="mobile-nav-drawer">
-            <div className="mobile-nav-links">
-              <a href="/#how-it-works" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                🔍 How It Works
-              </a>
-              <a href="/#compare-showcase" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                ⚖️ Compare Matrix
-              </a>
-              <Link to="/about" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                ℹ️ About ShopNear
-              </Link>
-              <Link to="/seller/apply" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                🏪 For Local Sellers
-              </Link>
+          <>
+            <div
+              className="mobile-nav-backdrop"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="mobile-nav-drawer">
+              <div className="mobile-nav-links">
+                <a href="/#how-it-works" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+                  🔍 How It Works
+                </a>
+                <a href="/#compare-showcase" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+                  ⚖️ Compare Matrix
+                </a>
+                <Link to="/about" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+                  ℹ️ About ShopNear
+                </Link>
+                <Link to="/seller/apply" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+                  🏪 For Local Sellers
+                </Link>
+              </div>
+              <div className="mobile-nav-actions">
+                <Link to="/login" className="btn btn-outline" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                  Sign In
+                </Link>
+                <Link to="/signup" className="btn btn-primary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                  Create Shopper Account →
+                </Link>
+                <Link to="/seller/apply" className="btn btn-secondary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                  Register Your Shop
+                </Link>
+              </div>
             </div>
-            <div className="mobile-nav-actions">
-              <Link to="/login" className="btn btn-outline" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                Sign In
-              </Link>
-              <Link to="/signup" className="btn btn-primary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                Create Shopper Account →
-              </Link>
-              <Link to="/seller/apply" className="btn btn-secondary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                Register Your Shop
-              </Link>
-            </div>
-          </div>
+          </>
         )}
       </header>
 

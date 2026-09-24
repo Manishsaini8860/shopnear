@@ -132,6 +132,7 @@ export function CustomerLayout() {
                 type="button"
                 className="btn btn-outline-danger btn-xs"
                 onClick={handleLogout}
+                style={{ minHeight: '32px', padding: '0 12px' }}
                 title="Sign Out"
               >
                 Sign Out
@@ -163,7 +164,12 @@ export function CustomerLayout() {
                   <span className="user-initial">{userInitial}</span>
                   <strong style={{ fontSize: '0.95rem', color: 'var(--ink)' }}>{userDisplayName}</strong>
                 </div>
-                <button type="button" className="btn btn-outline-danger btn-xs" onClick={handleLogout}>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger btn-sm"
+                  onClick={handleLogout}
+                  style={{ minHeight: '38px', padding: '0 14px' }}
+                >
                   Sign Out
                 </button>
               </div>

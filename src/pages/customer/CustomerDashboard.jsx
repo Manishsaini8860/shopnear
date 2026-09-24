@@ -240,10 +240,17 @@ export function CustomerDashboard() {
 
                 <div className="card-actions-row">
                   <Link to={`/customer/product/${p.id}`} className="btn btn-outline btn-sm" style={{ flex: 1, textAlign: 'center' }}>
-                    View &amp; Compare
+                    View Details
                   </Link>
-                  <Link to={`/customer/compare?category=${encodeURIComponent(p.category)}`} className="btn btn-ghost btn-sm" title="Compare against other sellers">
-                    ⚖️ Compare
+                  <Link
+                    to={`/customer/compare?category=${encodeURIComponent(p.category)}`}
+                    className="btn btn-compare btn-sm"
+                    title="Compare against other neighborhood sellers"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+                    </svg>
+                    <span>Compare</span>
                   </Link>
                 </div>
               </div>

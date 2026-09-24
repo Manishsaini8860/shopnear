@@ -219,6 +219,14 @@ export function SellerLayout() {
             <p className="notice-desc">
               Only approved local merchants appear in neighborhood search.
             </p>
+            <button
+              type="button"
+              className="btn btn-outline-danger btn-sm"
+              style={{ width: '100%', marginTop: '12px' }}
+              onClick={handleLogout}
+            >
+              Sign Out
+            </button>
           </div>
         </aside>
 

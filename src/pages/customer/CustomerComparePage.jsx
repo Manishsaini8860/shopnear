@@ -25,6 +25,7 @@ export function CustomerComparePage() {
     : allApproved.filter((p) => p.category === selectedCategory)
 
   const comparedProducts = allApproved.filter((p) => selectedProductIds.includes(p.id))
+  const minPrice = comparedProducts.length > 1 ? Math.min(...comparedProducts.map((p) => p.price)) : null
 
   function toggleProductSelection(id) {
     if (selectedProductIds.includes(id)) {
@@ -167,6 +168,11 @@ export function CustomerComparePage() {
                           <span className="price-struck">₹{p.original_price}</span>
                         )}
                       </div>
+                      {minPrice !== null && p.price === minPrice && (
+                        <span className="badge badge-success" style={{ fontSize: '0.72rem', marginTop: '2px' }}>
+                          ★ Best Price
+                        </span>
+                      )}
                       <button
                         type="button"
                         className="remove-compare-btn"

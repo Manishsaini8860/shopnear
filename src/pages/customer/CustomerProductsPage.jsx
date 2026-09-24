@@ -242,17 +242,19 @@ export function CustomerProductsPage() {
                     <button
                       type="button"
                       className="btn btn-primary btn-sm portal-btn-primary"
-                      style={{ flex: 1 }}
                       onClick={() => handleAddToCart(p)}
                     >
                       Add to Cart 🛒
                     </button>
                     <Link
                       to={`/customer/compare?category=${encodeURIComponent(p.category)}`}
-                      className="btn btn-outline btn-sm"
+                      className="btn btn-compare btn-sm"
                       title="Compare with other neighborhood sellers"
                     >
-                      ⚖️
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
+                      </svg>
+                      <span>Compare</span>
                     </Link>
                     <Link
                       to={`/customer/products/${p.id}`}
