@@ -4,9 +4,14 @@ import { dataService } from '../../services/dataService'
 
 export function CustomerSellersPage() {
   const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All Stores')
   const sellers = dataService.getApprovedSellers()
 
+  const categories = ['All Stores', ...new Set(sellers.map((s) => s.category).filter(Boolean))]
+
   const filtered = sellers.filter((s) => {
+    const matchesCat = selectedCategory === 'All Stores' || s.category === selectedCategory
+    if (!matchesCat) return false
     if (!search.trim()) return true
     const q = search.toLowerCase()
     return (
@@ -49,6 +54,19 @@ export function CustomerSellersPage() {
             </button>
           )}
         </div>
+      </div>
+
+      <div className="filter-chips-row" style={{ marginTop: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
+            onClick={() => setSelectedCategory(cat)}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       {filtered.length === 0 ? (

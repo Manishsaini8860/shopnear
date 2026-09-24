@@ -121,6 +121,14 @@ export function CustomerCartPage() {
               Proceed to Checkout →
             </button>
 
+            <Link
+              to="/customer/products"
+              className="btn btn-outline"
+              style={{ width: '100%', marginTop: '10px', textAlign: 'center' }}
+            >
+              ← Continue Shopping
+            </Link>
+
             <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
               🔒 Zero upfront payment • Inspect products on delivery
             </p>

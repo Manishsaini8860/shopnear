@@ -19,6 +19,16 @@ export function AdminApplicationsPage() {
     loadSellers()
   }, [])
 
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape' && actionModal) {
+        setActionModal(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [actionModal])
+
   const filteredSellers = sellers.filter((s) => {
     if (filter === 'all') return true
     return s.seller_profile?.verification_status === filter

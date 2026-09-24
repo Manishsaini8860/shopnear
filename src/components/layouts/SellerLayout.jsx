@@ -77,6 +77,13 @@ export function SellerLayout() {
       </header>
 
       <div className="seller-body-container">
+        {sidebarOpen && (
+          <div
+            className="portal-sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
         <aside className={`seller-sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
           <div className="seller-sidebar-header">
             <p className="sidebar-section-title">Seller Management</p>

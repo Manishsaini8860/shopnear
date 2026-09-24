@@ -18,6 +18,17 @@ export function SellerProductsPage() {
     })
   }, [sellerId])
 
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape' && (showAddModal || editingProduct)) {
+        setShowAddModal(false)
+        setEditingProduct(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [showAddModal, editingProduct])
+
   const [form, setForm] = useState({
     name: '',
     category: 'Electronics',

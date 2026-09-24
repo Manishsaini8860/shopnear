@@ -50,6 +50,17 @@ export function CustomerLayout() {
 
           <nav className="customer-nav desktop-only" aria-label="Customer Navigation">
             <NavLink
+              to="/customer"
+              end
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span>Dashboard</span>
+            </NavLink>
+            <NavLink
               to="/customer/products"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
@@ -108,7 +119,7 @@ export function CustomerLayout() {
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              <span className="desktop-only">Bag</span>
+              <span className="desktop-only">Cart</span>
               {itemCount > 0 && <span className="cart-count-pill">{itemCount}</span>}
             </Link>
 
@@ -158,6 +169,18 @@ export function CustomerLayout() {
               </div>
 
               <div className="mobile-nav-links">
+                <NavLink
+                  to="/customer"
+                  end
+                  className="mobile-nav-link"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                  Customer Dashboard
+                </NavLink>
                 <NavLink
                   to="/customer/products"
                   className="mobile-nav-link"

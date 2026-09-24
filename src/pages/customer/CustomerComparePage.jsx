@@ -50,6 +50,12 @@ export function CustomerComparePage() {
 
   return (
     <div className="portal-content-container">
+      <div className="breadcrumb-bar" style={{ marginBottom: '16px' }}>
+        <Link to="/customer/products">← Back to Products Catalog</Link>
+        <span style={{ margin: '0 8px', color: 'var(--text-muted)' }}>/</span>
+        <span>Compare Matrix</span>
+      </div>
+
       <div className="portal-page-header">
         <div>
           <div className="badge-row" style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>

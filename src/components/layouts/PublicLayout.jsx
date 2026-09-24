@@ -24,10 +24,10 @@ export function PublicLayout() {
           </Link>
 
           <nav className="public-nav desktop-only">
-            <a href="#how-it-works" className="public-nav-link">
+            <a href="/#how-it-works" className="public-nav-link">
               How It Works
             </a>
-            <a href="#compare-showcase" className="public-nav-link">
+            <a href="/#compare-showcase" className="public-nav-link">
               Compare Matrix
             </a>
             <Link to="/about" className="public-nav-link">
@@ -61,10 +61,10 @@ export function PublicLayout() {
         {mobileMenuOpen && (
           <div className="mobile-nav-drawer">
             <div className="mobile-nav-links">
-              <a href="#how-it-works" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <a href="/#how-it-works" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
                 🔍 How It Works
               </a>
-              <a href="#compare-showcase" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <a href="/#compare-showcase" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
                 ⚖️ Compare Matrix
               </a>
               <Link to="/about" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>

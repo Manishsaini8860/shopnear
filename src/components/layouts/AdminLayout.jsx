@@ -62,6 +62,13 @@ export function AdminLayout() {
       </header>
 
       <div className="admin-body-container">
+        {sidebarOpen && (
+          <div
+            className="portal-sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
         <aside className={`admin-sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
           <div className="admin-sidebar-title">
             <span>Administration</span>

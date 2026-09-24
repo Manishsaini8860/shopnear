@@ -9,6 +9,7 @@ export function CustomerProductDetails() {
   const product = dataService.getProductById(id)
   const { addItem, startCheckout } = useCart()
   const [toast, setToast] = useState('')
+  const [, setTick] = useState(0)
 
   if (!product) {
     return (
@@ -34,6 +35,20 @@ export function CustomerProductDetails() {
   function handleBuyNow() {
     startCheckout(product)
     navigate('/customer/checkout')
+  }
+
+  const isWishlisted = dataService.isInWishlist(product.id)
+
+  function handleToggleWishlist() {
+    if (isWishlisted) {
+      dataService.removeFromWishlist(product.id)
+      setToast(`Removed "${product.name}" from wishlist.`)
+    } else {
+      dataService.addToWishlist(product.id)
+      setToast(`❤️ Saved "${product.name}" to your wishlist!`)
+    }
+    setTick((t) => t + 1)
+    setTimeout(() => setToast(''), 2500)
   }
 
   return (
@@ -154,11 +169,19 @@ export function CustomerProductDetails() {
             </button>
           </div>
 
-          <div className="details-secondary-actions" style={{ marginTop: '14px', display: 'flex', gap: '10px' }}>
+          <div className="details-secondary-actions" style={{ marginTop: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className={isWishlisted ? 'btn btn-secondary' : 'btn btn-outline'}
+              style={{ flex: 1, minWidth: '160px' }}
+              onClick={handleToggleWishlist}
+            >
+              {isWishlisted ? '❤️ In Wishlist' : '♡ Save to Wishlist'}
+            </button>
             <Link
               to={`/customer/compare?category=${encodeURIComponent(product.category)}`}
               className="btn btn-outline"
-              style={{ flex: 1, textAlign: 'center' }}
+              style={{ flex: 1, minWidth: '180px', textAlign: 'center' }}
             >
               ⚖️ Compare with Nearby Sellers
             </Link>
