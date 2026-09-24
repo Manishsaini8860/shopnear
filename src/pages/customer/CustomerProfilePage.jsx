@@ -41,7 +41,7 @@ export function CustomerProfilePage() {
 
       {saveStatus && <div className="toast-notification">{saveStatus}</div>}
 
-      <div className="portal-grid-two-column" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="portal-grid-two-column">
         <div className="portal-card">
           <h2 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', fontWeight: 600 }}>Personal & Delivery Information</h2>
 

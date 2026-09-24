@@ -40,7 +40,7 @@ export function CustomerWishlistPage() {
             Keep track of neighborhood items you love, check price changes, or purchase when ready.
           </p>
         </div>
-        <Link to="/customer/products" className="portal-btn portal-btn-secondary">
+        <Link to="/customer/products" className="btn btn-outline">
           + Explore Catalog
         </Link>
       </div>
@@ -54,8 +54,14 @@ export function CustomerWishlistPage() {
           <p>
             Explore nearby products from verified local sellers and save items you want to keep an eye on.
           </p>
-          <Link to="/customer/products" className="portal-btn portal-btn-primary">
-            Browse Products
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', margin: '14px 0 20px' }}>
+            <Link to="/customer/products?category=Electronics" className="chip">💡 Electronics</Link>
+            <Link to="/customer/products?category=Groceries" className="chip">🥦 Groceries</Link>
+            <Link to="/customer/products?category=Hardware" className="chip">🔧 Hardware</Link>
+            <Link to="/customer/products?category=Mobiles" className="chip">📱 Mobiles</Link>
+          </div>
+          <Link to="/customer/products" className="btn btn-primary">
+            Browse All Products
           </Link>
         </div>
       ) : (
@@ -93,14 +99,14 @@ export function CustomerWishlistPage() {
                   <div className="product-card-actions" style={{ display: 'flex', gap: '0.5rem' }}>
                     <button
                       type="button"
-                      className="portal-btn portal-btn-primary portal-btn-sm"
+                      className="btn btn-primary btn-sm"
                       onClick={() => handleMoveToCart(item)}
                     >
                       Move to Cart
                     </button>
                     <button
                       type="button"
-                      className="portal-btn portal-btn-secondary portal-btn-sm"
+                      className="btn btn-outline btn-sm"
                       onClick={() => handleRemove(item.id, item.name)}
                       title="Remove from wishlist"
                     >
@@ -116,7 +122,7 @@ export function CustomerWishlistPage() {
               <span style={{ fontSize: '2rem', marginBottom: '10px' }}>🏪</span>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '8px' }}>Explore Nearby Stores</h3>
               <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '16px', maxWidth: '240px' }}>Save more neighborhood items to compare prices or order locally.</p>
-              <Link to="/customer/products" className="portal-btn portal-btn-primary portal-btn-sm">Browse Catalog</Link>
+              <Link to="/customer/products" className="btn btn-primary btn-sm">Browse Catalog</Link>
             </div>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { authService } from '../../services/authService'
@@ -14,18 +14,31 @@ export function LoginPage() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  const resolveDestination = useCallback((targetUser) => {
+    const roleDestination = authService.getDestinationForUser(targetUser)
+    const from = location.state?.from?.pathname
+    let destination = roleDestination
+    if (from && from.startsWith(roleDestination) && !from.includes('status') && !from.includes('pending')) {
+      destination = from
+    } else if (roleDestination === '/customer') {
+      const searchParams = new URLSearchParams(location.search)
+      const q = searchParams.get('q')
+      const category = searchParams.get('category')
+      if (q && q.trim()) {
+        destination = `/customer/products?q=${encodeURIComponent(q.trim())}`
+      } else if (category && category.trim()) {
+        destination = `/customer/products?category=${encodeURIComponent(category.trim())}`
+      }
+    }
+    return destination
+  }, [location])
+
   // If already authenticated, redirect to role portal immediately
   useEffect(() => {
     if (user) {
-      const roleDestination = authService.getDestinationForUser(user)
-      const from = location.state?.from?.pathname
-      let destination = roleDestination
-      if (from && from.startsWith(roleDestination) && !from.includes('status') && !from.includes('pending')) {
-        destination = from
-      }
-      navigate(destination, { replace: true })
+      navigate(resolveDestination(user), { replace: true })
     }
-  }, [user, navigate, location])
+  }, [user, navigate, resolveDestination])
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -39,13 +52,7 @@ export function LoginPage() {
     setSubmitting(true)
     try {
       const loggedUser = await login(email, password)
-      const roleDestination = authService.getDestinationForUser(loggedUser)
-      const from = location.state?.from?.pathname
-      let destination = roleDestination
-      if (from && from.startsWith(roleDestination) && !from.includes('status') && !from.includes('pending')) {
-        destination = from
-      }
-      navigate(destination, { replace: true })
+      navigate(resolveDestination(loggedUser), { replace: true })
     } catch (err) {
       setError(err.message || 'Login failed. Please verify your credentials.')
     } finally {

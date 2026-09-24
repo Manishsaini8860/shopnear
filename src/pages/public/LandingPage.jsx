@@ -20,7 +20,11 @@ export function LandingPage() {
 
   function handleSearchSubmit(e) {
     e.preventDefault()
-    navigate(`/login?q=${encodeURIComponent(searchQuery)}`)
+    if (!searchQuery.trim()) {
+      navigate('/login')
+      return
+    }
+    navigate(`/login?q=${encodeURIComponent(searchQuery.trim())}`)
   }
 
   return (
@@ -60,10 +64,10 @@ export function LandingPage() {
             </form>
             <div className="hero-category-chips">
               <span className="chips-label">Popular:</span>
-              <Link to="/login" className="chip">💡 Electronics</Link>
-              <Link to="/login" className="chip">🥦 Groceries</Link>
-              <Link to="/login" className="chip">🔧 Hardware</Link>
-              <Link to="/login" className="chip">📱 Mobiles</Link>
+              <Link to="/login?category=Electronics" className="chip">💡 Electronics</Link>
+              <Link to="/login?category=Groceries" className="chip">🥦 Groceries</Link>
+              <Link to="/login?category=Hardware" className="chip">🔧 Hardware</Link>
+              <Link to="/login?category=Mobiles" className="chip">📱 Mobiles</Link>
             </div>
           </div>
 

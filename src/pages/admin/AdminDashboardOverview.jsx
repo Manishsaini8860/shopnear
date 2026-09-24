@@ -159,7 +159,7 @@ export function AdminDashboardOverview() {
       )}
 
       {/* Quick Navigation Cards & Recent Activity */}
-      <div className="portal-grid-two-column" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+      <div className="portal-grid-two-column equal-columns">
         <div className="portal-card">
           <h2 style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '1.25rem' }}>
             Administrative Controls

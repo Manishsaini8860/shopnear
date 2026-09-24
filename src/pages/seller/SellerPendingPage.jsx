@@ -53,6 +53,21 @@ export function SellerPendingPage() {
 
         <div className="verification-steps-timeline">
           <h3>Verification Milestones</h3>
+          <div className="timeline-steps-row" style={{ margin: '24px 0 28px' }}>
+            <div className="timeline-step completed">
+              <div className="step-circle">✓</div>
+              <span className="step-label">Application Submitted</span>
+            </div>
+            <div className="timeline-step active">
+              <div className="step-circle">2</div>
+              <span className="step-label">Field &amp; KYC Audit</span>
+            </div>
+            <div className="timeline-step">
+              <div className="step-circle">3</div>
+              <span className="step-label">Storefront Live</span>
+            </div>
+          </div>
+
           <div className="milestones-track">
             <div className="milestone-item completed">
               <span className="milestone-marker">✓</span>

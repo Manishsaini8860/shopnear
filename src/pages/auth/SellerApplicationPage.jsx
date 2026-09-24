@@ -213,21 +213,21 @@ export function SellerApplicationPage() {
             </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="seller-address">Physical Shop Street Address *</label>
-            <input
-              id="seller-address"
-              name="shopAddress"
-              type="text"
-              placeholder="Shop No., Market Complex, Sector / Street"
-              value={form.shopAddress}
-              onChange={handleChange}
-              required
-              disabled={submitting}
-            />
-          </div>
-
           <div className="form-grid-2">
+            <div className="form-group">
+              <label htmlFor="seller-address">Physical Shop Street Address *</label>
+              <input
+                id="seller-address"
+                name="shopAddress"
+                type="text"
+                placeholder="Shop No., Market Complex, Sector / Street"
+                value={form.shopAddress}
+                onChange={handleChange}
+                required
+                disabled={submitting}
+              />
+            </div>
+
             <div className="form-group">
               <label htmlFor="seller-city">City / Region *</label>
               <input
@@ -240,7 +240,11 @@ export function SellerApplicationPage() {
                 disabled={submitting}
               />
             </div>
+          </div>
 
+          <h3 className="form-section-label" style={{ marginTop: '20px' }}>3. Store Verification &amp; KYC</h3>
+
+          <div className="form-grid-2">
             <div className="form-group">
               <label htmlFor="seller-doc-type">Verification Document Type *</label>
               <select
@@ -255,6 +259,22 @@ export function SellerApplicationPage() {
                 <option value="tax_id">GSTIN / Registration Certificate</option>
                 <option value="id_proof">Government ID of Proprietor</option>
               </select>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="seller-doc-file">Verification Document File Name *</label>
+              <input
+                id="seller-doc-file"
+                name="documentFileName"
+                type="text"
+                placeholder="e.g. Trade_License_2026.pdf"
+                value={form.documentFileName}
+                onChange={handleChange}
+                disabled={submitting}
+              />
+              <span className="field-hint" style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
+                Accepted formats: PDF, JPG, PNG (Max 5MB)
+              </span>
             </div>
           </div>
 

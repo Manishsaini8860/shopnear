@@ -50,7 +50,7 @@ export function CustomerSellerDetails() {
                 <span className="badge badge-warning">⭐ Featured Store</span>
               )}
             </div>
-            <p style={{ color: '#93c5fd', fontWeight: 600, fontSize: '0.95rem' }}>{seller.category}</p>
+            <p style={{ color: '#99f6e4', fontWeight: 600, fontSize: '0.95rem' }}>{seller.category}</p>
             <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.92rem', marginTop: '6px' }}>
               📍 <strong style={{ color: '#ffffff' }}>Physical Address:</strong> {seller.address}, {seller.city}
             </p>

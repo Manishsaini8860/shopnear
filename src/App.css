@@ -4214,8 +4214,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   gap: 24px;
   align-items: start;
 }
+.portal-grid-two-column.equal-columns {
+  grid-template-columns: 1fr 1fr;
+}
 @media (max-width: 900px) {
-  .portal-grid-two-column {
+  .portal-grid-two-column,
+  .portal-grid-two-column.equal-columns {
     grid-template-columns: 1fr;
   }
 }
@@ -5033,7 +5037,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Seller Storefront & Profile Details */
 .seller-hero-profile-card {
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   color: #ffffff;
   border-radius: 20px;
   padding: 36px;

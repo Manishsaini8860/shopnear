@@ -8,6 +8,10 @@ export function CustomerOrdersPage() {
 
   return (
     <div className="portal-content-container">
+      <div className="breadcrumb-bar" style={{ marginBottom: '16px' }}>
+        <Link to="/customer">← Back to Customer Dashboard</Link>
+      </div>
+
       <div className="portal-page-header">
         <div>
           <h1>My Orders &amp; Receipts</h1>

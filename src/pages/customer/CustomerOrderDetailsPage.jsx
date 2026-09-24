@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
 
@@ -8,6 +8,19 @@ export function CustomerOrderDetailsPage() {
   const [currentOrder, setCurrentOrder] = useState(order)
   const [cancelReason, setCancelReason] = useState('')
   const [showCancelModal, setShowCancelModal] = useState(false)
+
+  useEffect(() => {
+    if (!showCancelModal) return
+
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setShowCancelModal(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [showCancelModal])
 
   if (!currentOrder) {
     return (
@@ -141,7 +154,7 @@ export function CustomerOrderDetailsPage() {
 
       {/* Cancellation Modal */}
       {showCancelModal && (
-        <div className="modal-backdrop">
+        <div className="modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setShowCancelModal(false) }}>
           <div className="modal-window" style={{ maxWidth: '460px' }}>
             <div className="modal-header">
               <h2>Cancel Order #{currentOrder.order_number}</h2>

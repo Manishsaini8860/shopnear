@@ -55,6 +55,16 @@ export function AdminApplicationsPage() {
     setTimeout(() => setFeedback(''), 4000)
   }
 
+  function handleSuspendConfirm() {
+    if (!selectedSeller) return
+    const shopName = selectedSeller.seller_profile?.shop_name || 'Seller'
+    dataService.suspendSeller(selectedSeller.id, 'Under review by platform safety team')
+    loadSellers()
+    setActionModal(null)
+    setFeedback(`Seller "${shopName}" has been temporarily suspended.`)
+    setTimeout(() => setFeedback(''), 4000)
+  }
+
   return (
     <div className="portal-content-container">
       <div className="portal-page-header">
@@ -185,9 +195,8 @@ export function AdminApplicationsPage() {
                             type="button"
                             className="portal-btn portal-btn-sm portal-btn-danger"
                             onClick={() => {
-                              dataService.suspendSeller(s.id, 'Under review by platform safety team')
-                              loadSellers()
-                              setFeedback(`Seller "${profile.shop_name}" has been temporarily suspended.`)
+                              setSelectedSeller(s)
+                              setActionModal('suspend')
                             }}
                           >
                             Suspend
@@ -367,6 +376,44 @@ export function AdminApplicationsPage() {
                   onClick={() => handleApprove(selectedSeller)}
                 >
                   Confirm Approval
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Suspend Confirmation Modal */}
+      {actionModal === 'suspend' && selectedSeller && (
+        <div className="modal-overlay" onClick={() => setActionModal(null)}>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
+            <div className="modal-header">
+              <h2>Suspend Merchant Account</h2>
+              <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
+            </div>
+            <div className="modal-body">
+              <p style={{ fontSize: '0.95rem', color: '#334155', marginBottom: '1.25rem' }}>
+                Are you sure you want to suspend <strong>{selectedSeller.seller_profile?.shop_name}</strong>?
+              </p>
+              <ul style={{ fontSize: '0.875rem', color: '#64748b', paddingLeft: '1.2rem', marginBottom: '1.5rem' }}>
+                <li>Their storefront and active products will be immediately hidden from customer search.</li>
+                <li>The merchant will see an account restriction notice upon login.</li>
+                <li>You can reinstate this merchant at any time after review.</li>
+              </ul>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                <button
+                  type="button"
+                  className="portal-btn portal-btn-secondary"
+                  onClick={() => setActionModal(null)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="portal-btn portal-btn-danger"
+                  onClick={handleSuspendConfirm}
+                >
+                  Confirm Suspension
                 </button>
               </div>
             </div>

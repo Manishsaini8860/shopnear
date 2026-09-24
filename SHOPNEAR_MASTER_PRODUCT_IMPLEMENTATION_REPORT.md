@@ -128,3 +128,29 @@
 - **Zero Auth Architecture Changes:** JWT token storage and session handling preserved.
 - **Zero Business Logic Mutations:** COD pricing rules, delivery fees, and order calculations remain untouched.
 - **Zero Mock / Hardcoded Data:** All catalog and order interactions use authentic Supabase backend models.
+
+---
+
+## 6. Master Product Acceptance Phase (DEF-ACC-001 - DEF-ACC-012)
+
+Following the initial quality pass, an exhaustive real-user human product acceptance audit was conducted across public, customer, seller, and administrative flows. Twelve concrete defects (`DEF-ACC-001` through `DEF-ACC-012`) were discovered, resolved, and verified in browser execution:
+
+| Defect ID | Severity | Area | Resolution Summary | Status |
+|---|---|---|---|:---:|
+| **DEF-ACC-001** | P1 | Customer Profile | Removed inline grid override; responsive 1-column mobile collapse restored | **VERIFIED** |
+| **DEF-ACC-002** | P1 | Admin Overview | Added `.portal-grid-two-column.equal-columns` with mobile 1-column collapse | **VERIFIED** |
+| **DEF-ACC-003** | P2 | Search Flow | Forwarded landing search query `?q=...` through login into products catalog | **VERIFIED** |
+| **DEF-ACC-004** | P2 | Category Chips | Deep-linked popular landing chips to `/login?category=...` and catalog view | **VERIFIED** |
+| **DEF-ACC-005** | P2 | Order Details | Added `Escape` key and backdrop click listener to Cancel Order modal | **VERIFIED** |
+| **DEF-ACC-006** | P2 | Customer Wishlist | Aligned action buttons with `btn btn-primary` and `btn btn-outline` classes | **VERIFIED** |
+| **DEF-ACC-007** | P2 | Customer Orders | Added `.breadcrumb-bar` linking back to Customer Dashboard | **VERIFIED** |
+| **DEF-ACC-008** | P2 | Wishlist Empty State | Added interactive category discovery launchpad chips (Electronics, Groceries, etc.) | **VERIFIED** |
+| **DEF-ACC-009** | P2 | Seller Pending | Added 3-step visual progress timeline (Submitted -> Audit -> Live) | **VERIFIED** |
+| **DEF-ACC-010** | P2 | Admin Applications | Added confirmation modal dialog before merchant suspension | **VERIFIED** |
+| **DEF-ACC-011** | P3 | Seller Hero Card | Harmonized background gradient to brand deep teal (`#0f766e` to `#115e59`) | **VERIFIED** |
+| **DEF-ACC-012** | P3 | Seller Application | Added document file name input with format/size guidance hint (Max 5MB) | **VERIFIED** |
+
+- **Automated Verification Suite:** `node scripts/verify-12-acceptance-defects.js`
+- **Result:** **12 / 12 Passed (100%)**, 0 Overflows across 9 viewports.
+- **Reference Report:** `SHOPNEAR_PRODUCT_ACCEPTANCE_FINAL.md`
+

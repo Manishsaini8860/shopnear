@@ -20,6 +20,13 @@ export function CustomerProductsPage() {
     return dataService.subscribe(() => setTick((t) => t + 1))
   }, [])
 
+  useEffect(() => {
+    const q = searchParams.get('q') || ''
+    const cat = searchParams.get('category') || 'All Categories'
+    setSearch(q)
+    setCategory(cat)
+  }, [searchParams])
+
   const categories = dataService.getState().categories
   let products = dataService.getProducts({
     category,
