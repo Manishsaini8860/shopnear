@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
 import { useCart } from '../../useCart'
+import { HeartIcon, StoreIcon, PinIcon, CartIcon, TrashIcon } from '../../components/common/Icons'
 
 export function CustomerWishlistPage() {
   const [items, setItems] = useState([])
@@ -49,16 +50,18 @@ export function CustomerWishlistPage() {
 
       {items.length === 0 ? (
         <div className="empty-state-box">
-          <div className="empty-state-icon">❤️</div>
+          <div className="empty-state-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+            <HeartIcon size={38} filled={false} />
+          </div>
           <h3>Your wishlist is empty</h3>
           <p>
             Explore nearby products from verified local sellers and save items you want to keep an eye on.
           </p>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', margin: '14px 0 20px' }}>
-            <Link to="/customer/products?category=Electronics" className="chip">💡 Electronics</Link>
-            <Link to="/customer/products?category=Groceries" className="chip">🥦 Groceries</Link>
-            <Link to="/customer/products?category=Hardware" className="chip">🔧 Hardware</Link>
-            <Link to="/customer/products?category=Mobiles" className="chip">📱 Mobiles</Link>
+            <Link to="/customer/products?category=Electronics" className="chip">Electronics</Link>
+            <Link to="/customer/products?category=Groceries" className="chip">Groceries</Link>
+            <Link to="/customer/products?category=Hardware" className="chip">Hardware</Link>
+            <Link to="/customer/products?category=Mobiles" className="chip">Mobiles</Link>
           </div>
           <Link to="/customer/products" className="btn btn-primary">
             Browse All Products
@@ -86,8 +89,12 @@ export function CustomerWishlistPage() {
                   <Link to={`/customer/products/${item.id}`}>{item.name}</Link>
                 </h3>
                 <div className="product-seller-meta">
-                  <span>🏪 {item.seller_name}</span>
-                  <span className="product-distance">📍 {item.distance_km || 1.8} km</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <StoreIcon size={13} /> {item.seller_name}
+                  </span>
+                  <span className="product-distance" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                    <PinIcon size={11} /> {item.distance_km || 1.8} km
+                  </span>
                 </div>
                 <p className="product-desc-snippet">{item.description}</p>
 
@@ -101,16 +108,19 @@ export function CustomerWishlistPage() {
                       type="button"
                       className="btn btn-primary btn-sm"
                       onClick={() => handleMoveToCart(item)}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                     >
-                      Move to Cart
+                      <CartIcon size={14} />
+                      <span>Move to Cart</span>
                     </button>
                     <button
                       type="button"
                       className="btn btn-outline btn-sm"
                       onClick={() => handleRemove(item.id, item.name)}
                       title="Remove from wishlist"
+                      aria-label="Remove from wishlist"
                     >
-                      ✕
+                      <TrashIcon size={13} />
                     </button>
                   </div>
                 </div>
@@ -119,7 +129,9 @@ export function CustomerWishlistPage() {
           ))}
           {items.length === 1 && (
             <div className="catalog-product-card wishlist-suggestion-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', padding: '32px 20px', border: '2px dashed var(--border-color)', background: 'var(--bg-muted)', borderRadius: 'var(--radius-lg)' }}>
-              <span style={{ fontSize: '2rem', marginBottom: '10px' }}>🏪</span>
+              <span style={{ marginBottom: '10px' }}>
+                <StoreIcon size={32} />
+              </span>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '8px' }}>Explore Nearby Stores</h3>
               <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '16px', maxWidth: '240px' }}>Save more neighborhood items to compare prices or order locally.</p>
               <Link to="/customer/products" className="btn btn-primary btn-sm">Browse Catalog</Link>

@@ -2,6 +2,14 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { dataService } from '../../services/dataService'
+import {
+  PinIcon,
+  CompareIcon,
+  StoreIcon,
+  PhoneIcon,
+  StarIcon,
+  CheckIcon,
+} from '../../components/common/Icons'
 
 export function CustomerDashboard() {
   const { profile } = useAuth()
@@ -29,10 +37,7 @@ export function CustomerDashboard() {
       <section className="customer-welcome-hero" aria-label="Customer Overview">
         <div className="welcome-hero-content">
           <div className="location-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
+            <PinIcon size={13} />
             <span>Noida Sector 18 • 10 km Neighborhood Network</span>
           </div>
 
@@ -44,9 +49,7 @@ export function CustomerDashboard() {
 
           <div className="hero-actions-row">
             <Link to="/customer/compare" className="btn btn-primary btn-md">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
-              </svg>
+              <CompareIcon size={16} />
               <span>Compare Nearby Sellers</span>
               <span className="cta-arrow">→</span>
             </Link>
@@ -120,7 +123,7 @@ export function CustomerDashboard() {
           </div>
 
           <div className="snapshot-trust-footer">
-            <span className="trust-check-badge">✓</span>
+            <span className="trust-check-badge"><CheckIcon size={12} strokeWidth={2.5} /></span>
             <span>100% On-Site Warranty Accountability &amp; Offline Visit Option</span>
           </div>
         </div>
@@ -210,7 +213,9 @@ export function CustomerDashboard() {
                   }}
                 />
                 {p.distance_km && (
-                  <span className="distance-badge">📍 {p.distance_km} km away</span>
+                  <span className="distance-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                    <PinIcon size={11} /> {p.distance_km} km away
+                  </span>
                 )}
               </div>
 
@@ -225,7 +230,9 @@ export function CustomerDashboard() {
                   <Link to={`/customer/seller/${p.seller_id}`} className="seller-name-link">
                     {p.seller_name}
                   </Link>
-                  <span className="badge badge-success" style={{ marginLeft: '4px' }}>✓ Verified</span>
+                  <span className="badge badge-success" style={{ marginLeft: '4px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                    <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                  </span>
                 </div>
 
                 <div className="card-price-row">
@@ -247,9 +254,7 @@ export function CustomerDashboard() {
                     className="btn btn-compare btn-sm"
                     title="Compare against other neighborhood sellers"
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
-                    </svg>
+                    <CompareIcon size={14} />
                     <span>Compare</span>
                   </Link>
                 </div>
@@ -275,7 +280,9 @@ export function CustomerDashboard() {
           {approvedSellers.map((seller) => (
             <div key={seller.id} className="seller-directory-card">
               <div className="seller-header-flex">
-                <div className="store-avatar">🏪</div>
+                <div className="store-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <StoreIcon size={20} />
+                </div>
                 <div>
                   <Link to={`/customer/seller/${seller.id}`}>
                     <h3 className="store-name">{seller.name}</h3>
@@ -284,12 +291,18 @@ export function CustomerDashboard() {
                 </div>
               </div>
 
-              <p className="store-address">📍 {seller.address}, {seller.city}</p>
+              <p className="store-address" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <PinIcon size={13} /> {seller.address}, {seller.city}
+              </p>
 
               <div className="store-rating-row">
-                <span className="star-rating">⭐ {seller.rating} / 5</span>
+                <span className="star-rating" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                  <StarIcon size={13} filled={true} /> {seller.rating} / 5
+                </span>
                 <span className="reviews-count">({seller.reviews_count} reviews)</span>
-                <span className="badge badge-success">✓ Verified</span>
+                <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                  <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                </span>
               </div>
 
               <div className="store-card-actions">
@@ -297,7 +310,8 @@ export function CustomerDashboard() {
                   Visit Store Catalog ({seller.product_count} items)
                 </Link>
                 <a href={`tel:${seller.phone}`} className="btn btn-outline btn-sm">
-                  📞 Call Store
+                  <PhoneIcon size={13} />
+                  <span>Call Store</span>
                 </a>
               </div>
             </div>

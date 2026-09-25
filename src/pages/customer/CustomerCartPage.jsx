@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../../useCart'
+import { CartIcon, ArrowRightIcon, LockIcon, TrashIcon } from '../../components/common/Icons'
 
 export function CustomerCartPage() {
   const { items, increaseQuantity, decreaseQuantity, removeItem, cartTotal } = useCart()
@@ -9,11 +10,14 @@ export function CustomerCartPage() {
     return (
       <div className="portal-content-container">
         <div className="empty-state-card" style={{ padding: '60px 20px' }}>
-          <span className="empty-icon">🛒</span>
+          <span className="empty-icon" style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}>
+            <CartIcon size={42} />
+          </span>
           <h2>Your shopping bag is empty</h2>
           <p>Discover products in stock from shops right in your neighborhood.</p>
-          <Link to="/customer/products" className="btn btn-primary" style={{ marginTop: '20px' }}>
-            Explore Nearby Products →
+          <Link to="/customer/products" className="btn btn-primary" style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span>Explore Nearby Products</span>
+            <ArrowRightIcon size={14} />
           </Link>
         </div>
       </div>
@@ -78,8 +82,10 @@ export function CustomerCartPage() {
                   type="button"
                   className="cart-remove-btn"
                   onClick={() => removeItem(item.product_id)}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                 >
-                  Remove
+                  <TrashIcon size={12} />
+                  <span>Remove</span>
                 </button>
               </div>
             </div>
@@ -115,10 +121,11 @@ export function CustomerCartPage() {
             <button
               type="button"
               className="btn btn-primary btn-lg"
-              style={{ width: '100%', marginTop: '20px' }}
+              style={{ width: '100%', marginTop: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               onClick={() => navigate('/customer/checkout')}
             >
-              Proceed to Checkout →
+              <span>Proceed to Checkout</span>
+              <ArrowRightIcon size={15} />
             </button>
 
             <Link
@@ -126,11 +133,12 @@ export function CustomerCartPage() {
               className="btn btn-outline"
               style={{ width: '100%', marginTop: '10px', textAlign: 'center' }}
             >
-              ← Continue Shopping
+              Continue Shopping
             </Link>
 
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
-              🔒 Zero upfront payment • Inspect products on delivery
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+              <LockIcon size={12} />
+              <span>Zero upfront payment • Inspect products on delivery</span>
             </p>
           </div>
         </div>

@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
+import {
+  CheckIcon,
+  SearchIcon,
+  CloseIcon,
+  StoreIcon,
+  PinIcon,
+  StarIcon,
+  PhoneIcon,
+  ExternalLinkIcon,
+} from '../../components/common/Icons'
 
 export function CustomerSellersPage() {
   const [search, setSearch] = useState('')
@@ -27,7 +37,9 @@ export function CustomerSellersPage() {
       <div className="portal-page-header">
         <div>
           <div className="badge-row" style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
-            <span className="status-pill status-verified">✓ 100% Manually Verified Stores</span>
+            <span className="status-pill status-verified" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <CheckIcon size={12} strokeWidth={2.4} /> 100% Manually Verified Stores
+            </span>
           </div>
           <h1>Neighborhood Verified Merchants</h1>
           <p className="portal-header-subtitle">
@@ -38,7 +50,9 @@ export function CustomerSellersPage() {
 
       <div className="catalog-filter-bar" style={{ maxWidth: '500px' }}>
         <div className="search-input-wrap">
-          <span className="search-icon">🔍</span>
+          <span className="search-icon">
+            <SearchIcon size={16} />
+          </span>
           <input
             id="store-search-input"
             type="text"
@@ -49,8 +63,8 @@ export function CustomerSellersPage() {
             className="catalog-search-input"
           />
           {search && (
-            <button type="button" className="clear-btn" onClick={() => setSearch('')}>
-              ✕
+            <button type="button" className="clear-btn" onClick={() => setSearch('')} aria-label="Clear search">
+              <CloseIcon size={12} />
             </button>
           )}
         </div>
@@ -71,7 +85,9 @@ export function CustomerSellersPage() {
 
       {filtered.length === 0 ? (
         <div className="empty-state-card" style={{ marginTop: '24px' }}>
-          <span className="empty-icon">🏪</span>
+          <span className="empty-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+            <StoreIcon size={36} />
+          </span>
           <h3>No stores match your search</h3>
           <p>Try searching for a different trade name or category.</p>
         </div>
@@ -80,7 +96,9 @@ export function CustomerSellersPage() {
           {filtered.map((s) => (
             <div key={s.id} className="seller-directory-card">
               <div className="seller-header-flex">
-                <div className="store-avatar">🏪</div>
+                <div className="store-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <StoreIcon size={20} />
+                </div>
                 <div>
                   <Link to={`/customer/seller/${s.id}`}>
                     <h3 className="store-name">{s.name}</h3>
@@ -93,12 +111,18 @@ export function CustomerSellersPage() {
                 {s.description || 'Verified neighborhood supplier of authentic products.'}
               </p>
 
-              <p className="store-address">📍 {s.address}, {s.city}</p>
+              <p className="store-address" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <PinIcon size={13} /> {s.address}, {s.city}
+              </p>
 
               <div className="store-rating-row">
-                <span className="star-rating">⭐ {s.rating} / 5</span>
+                <span className="star-rating" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                  <StarIcon size={13} filled={true} /> {s.rating} / 5
+                </span>
                 <span className="reviews-count">({s.reviews_count} reviews)</span>
-                <span className="badge badge-success">✓ Verified Partner</span>
+                <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                  <CheckIcon size={11} strokeWidth={2.4} /> Verified Partner
+                </span>
               </div>
 
               <div className="store-card-actions">
@@ -106,8 +130,9 @@ export function CustomerSellersPage() {
                   View Shop Catalog ({s.product_count} items)
                 </Link>
                 <div className="store-contact-row">
-                  <a href={`tel:${s.phone}`} className="btn btn-outline btn-sm store-contact-btn">
-                    📞 Call
+                  <a href={`tel:${s.phone}`} className="btn btn-outline btn-sm store-contact-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <PhoneIcon size={13} />
+                    <span>Call</span>
                   </a>
                   <a
                     href={`https://wa.me/91${s.whatsapp}`}
@@ -115,8 +140,10 @@ export function CustomerSellersPage() {
                     rel="noreferrer"
                     className="btn btn-ghost btn-sm store-contact-btn"
                     title="Chat on WhatsApp"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                   >
-                    💬 WhatsApp
+                    <ExternalLinkIcon size={13} />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>

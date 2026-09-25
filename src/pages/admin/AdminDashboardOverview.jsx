@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
+import { StoreIcon, ClockIcon, PackageIcon, CartIcon, AlertTriangleIcon, FileTextIcon, TagIcon, ShieldCheckIcon } from '../../components/common/Icons'
 
 export function AdminDashboardOverview() {
   const [stats, setStats] = useState({
@@ -56,7 +57,7 @@ export function AdminDashboardOverview() {
       {/* KPI Cards */}
       <div className="kpi-grid admin-kpi-bar">
         <div className="kpi-card">
-          <div className="kpi-icon">🏪</div>
+          <div className="kpi-icon"><StoreIcon size={24} /></div>
           <div className="kpi-info">
             <span className="kpi-label">Verified Sellers</span>
             <span className="kpi-value">{stats.totalSellers}</span>
@@ -65,7 +66,7 @@ export function AdminDashboardOverview() {
         </div>
 
         <div className="kpi-card" style={{ borderLeft: stats.pendingApplications > 0 ? '4px solid #f59e0b' : '' }}>
-          <div className="kpi-icon">⏳</div>
+          <div className="kpi-icon" style={{ color: stats.pendingApplications > 0 ? '#b45309' : 'inherit' }}><ClockIcon size={24} /></div>
           <div className="kpi-info">
             <span className="kpi-label">Pending Verification</span>
             <span className="kpi-value" style={{ color: stats.pendingApplications > 0 ? '#b45309' : 'inherit' }}>
@@ -76,7 +77,7 @@ export function AdminDashboardOverview() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon">📦</div>
+          <div className="kpi-icon"><PackageIcon size={24} /></div>
           <div className="kpi-info">
             <span className="kpi-label">Catalog Products</span>
             <span className="kpi-value">{stats.totalProducts}</span>
@@ -85,7 +86,7 @@ export function AdminDashboardOverview() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon">🛍️</div>
+          <div className="kpi-icon"><CartIcon size={24} /></div>
           <div className="kpi-info">
             <span className="kpi-label">Total Orders</span>
             <span className="kpi-value">{stats.totalOrders}</span>
@@ -94,7 +95,7 @@ export function AdminDashboardOverview() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon">🚨</div>
+          <div className="kpi-icon" style={{ color: stats.openReports > 0 ? '#ef4444' : 'inherit' }}><AlertTriangleIcon size={24} /></div>
           <div className="kpi-info">
             <span className="kpi-label">Open Reports</span>
             <span className="kpi-value">{stats.openReports}</span>
@@ -107,8 +108,8 @@ export function AdminDashboardOverview() {
       {pendingSellers.length > 0 && (
         <div className="portal-card" style={{ marginBottom: '2rem', border: '1px solid #fde68a', backgroundColor: '#fffbeb' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#92400e', margin: 0 }}>
-              ⚠️ Verification Queue: Action Needed
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#92400e', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <AlertTriangleIcon size={20} /> Verification Queue: Action Needed
             </h2>
             <Link to="/admin/applications" className="portal-btn portal-btn-sm portal-btn-primary">
               Process All
@@ -166,7 +167,7 @@ export function AdminDashboardOverview() {
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <Link to="/admin/applications" className="admin-quick-card">
-              <span className="quick-icon">📝</span>
+              <span className="quick-icon"><FileTextIcon size={20} /></span>
               <div>
                 <strong>Seller Application Queue</strong>
                 <p>Approve physical store licenses or reject incomplete applications.</p>
@@ -174,7 +175,7 @@ export function AdminDashboardOverview() {
             </Link>
 
             <Link to="/admin/products" className="admin-quick-card">
-              <span className="quick-icon">🏷️</span>
+              <span className="quick-icon"><TagIcon size={20} /></span>
               <div>
                 <strong>Product Inventory Moderation</strong>
                 <p>Ensure product listings adhere to safety standards and pricing transparency.</p>
@@ -182,7 +183,7 @@ export function AdminDashboardOverview() {
             </Link>
 
             <Link to="/admin/sellers" className="admin-quick-card">
-              <span className="quick-icon">🏪</span>
+              <span className="quick-icon"><StoreIcon size={20} /></span>
               <div>
                 <strong>Seller Management & Suspensions</strong>
                 <p>View verified merchants, manage trust tiers, or enforce temporary suspensions.</p>
@@ -190,7 +191,7 @@ export function AdminDashboardOverview() {
             </Link>
 
             <Link to="/admin/audit" className="admin-quick-card">
-              <span className="quick-icon">📜</span>
+              <span className="quick-icon"><ShieldCheckIcon size={20} /></span>
               <div>
                 <strong>System Audit Log</strong>
                 <p>Immutable log of administrative approvals, rejections, and security events.</p>

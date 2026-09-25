@@ -2,6 +2,15 @@ import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
 import { useCart } from '../../useCart'
+import {
+  CompareIcon,
+  CheckIcon,
+  CloseIcon,
+  PinIcon,
+  CartIcon,
+  WalkinIcon,
+  ArrowRightIcon,
+} from '../../components/common/Icons'
 
 export function CustomerComparePage() {
   const [searchParams] = useSearchParams()
@@ -60,7 +69,9 @@ export function CustomerComparePage() {
       <div className="portal-page-header">
         <div>
           <div className="badge-row" style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
-            <span className="status-pill status-verified">⚖️ Local Price &amp; Store Comparison</span>
+            <span className="status-pill status-verified" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <CompareIcon size={14} /> Local Price &amp; Store Comparison
+            </span>
           </div>
           <h1>Compare Nearby Shops &amp; Products</h1>
           <p className="portal-header-subtitle">
@@ -106,7 +117,7 @@ export function CustomerComparePage() {
                 className={`picker-chip ${isSelected ? 'selected' : ''}`}
                 onClick={() => toggleProductSelection(p.id)}
               >
-                <span className="chip-check">{isSelected ? '✓' : '+'}</span>
+                <span className="chip-check">{isSelected ? <CheckIcon size={12} strokeWidth={2.4} /> : '+'}</span>
                 <span className="chip-name">{p.name}</span>
                 <span className="chip-price">₹{p.price}</span>
               </button>
@@ -118,7 +129,9 @@ export function CustomerComparePage() {
       {/* Side-by-Side Comparison Matrix */}
       {comparedProducts.length === 0 ? (
         <div className="empty-state-card" style={{ marginTop: '24px' }}>
-          <span className="empty-icon">⚖️</span>
+          <span className="empty-icon" style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}>
+            <CompareIcon size={38} />
+          </span>
           <h3>No products selected for comparison</h3>
           <p>Select at least one product above to inspect prices and store details.</p>
         </div>
@@ -178,8 +191,10 @@ export function CustomerComparePage() {
                         className="remove-compare-btn"
                         onClick={() => toggleProductSelection(p.id)}
                         title="Remove from comparison"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                       >
-                        ✕ Remove
+                        <CloseIcon size={11} strokeWidth={2.4} />
+                        <span>Remove</span>
                       </button>
                     </div>
                   </th>
@@ -196,7 +211,9 @@ export function CustomerComparePage() {
                       <strong>{p.seller_name}</strong>
                     </Link>
                     <div style={{ marginTop: '4px' }}>
-                      <span className="badge badge-success">✓ Verified Merchant</span>
+                      <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={11} strokeWidth={2.4} /> Verified Merchant
+                      </span>
                     </div>
                   </td>
                 ))}
@@ -207,7 +224,9 @@ export function CustomerComparePage() {
                 <td className="attr-label">Store Location &amp; Distance</td>
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
-                    <p style={{ margin: 0, fontWeight: 500 }}>📍 {p.seller_location}</p>
+                    <p style={{ margin: 0, fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <PinIcon size={12} /> {p.seller_location}
+                    </p>
                     <span className="distance-badge" style={{ marginTop: '4px', display: 'inline-block' }}>
                       {p.distance_km ? `${p.distance_km} km away` : 'Within 2 km'}
                     </span>
@@ -233,8 +252,8 @@ export function CustomerComparePage() {
                 {comparedProducts.map((p) => (
                   <td key={p.id}>
                     {p.offline_available ? (
-                      <span className="text-success" style={{ fontWeight: 600, fontSize: '0.86rem' }}>
-                        ✓ Walk-in &amp; Verify in Person
+                      <span className="text-success" style={{ fontWeight: 600, fontSize: '0.86rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <CheckIcon size={12} strokeWidth={2.4} /> Walk-in &amp; Verify in Person
                       </span>
                     ) : (
                       <span className="text-muted" style={{ fontSize: '0.86rem' }}>Home Delivery Only</span>
@@ -278,8 +297,10 @@ export function CustomerComparePage() {
                         type="button"
                         className="btn btn-primary btn-sm"
                         onClick={() => handleBuyOnline(p)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       >
-                        Order COD 🛒
+                        <CartIcon size={13} />
+                        <span>Order COD</span>
                       </button>
 
                       <a
@@ -287,15 +308,19 @@ export function CustomerComparePage() {
                         target="_blank"
                         rel="noreferrer"
                         className="btn btn-outline btn-sm"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       >
-                        🚶 Visit Shop
+                        <WalkinIcon size={13} />
+                        <span>Visit Shop</span>
                       </a>
 
                       <Link
                         to={`/customer/product/${p.id}`}
                         className="btn btn-ghost btn-xs"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                       >
-                        Details &amp; Warranty →
+                        <span>Details &amp; Warranty</span>
+                        <ArrowRightIcon size={12} />
                       </Link>
                     </div>
                   </td>

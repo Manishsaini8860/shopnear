@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { dataService } from '../../services/dataService'
 import { useAuth } from '../../useAuth'
+import { PhoneIcon, ExternalLinkIcon, CloseIcon } from '../../components/common/Icons'
 
 export function AdminApplicationsPage() {
   const { user } = useAuth()
@@ -136,8 +137,14 @@ export function AdminApplicationsPage() {
                       </div>
                     </td>
                     <td>
-                      <div>📞 {profile.contact_phone || s.mobile}</div>
-                      {profile.whatsapp && <div style={{ fontSize: '0.8rem', color: '#059669' }}>💬 WhatsApp</div>}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <PhoneIcon size={12} /> {profile.contact_phone || s.mobile}
+                      </div>
+                      {profile.whatsapp && (
+                        <div style={{ fontSize: '0.8rem', color: '#059669', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                          <ExternalLinkIcon size={11} /> WhatsApp
+                        </div>
+                      )}
                     </td>
                     <td>
                       <span className={`status-badge status-${status}`}>
@@ -218,7 +225,7 @@ export function AdminApplicationsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '650px' }}>
             <div className="modal-header">
               <h2>Merchant Verification KYC: {selectedSeller.seller_profile?.shop_name}</h2>
-              <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setActionModal(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div className="kyc-details-grid">
@@ -302,7 +309,7 @@ export function AdminApplicationsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
             <div className="modal-header">
               <h2>Reject Application: {selectedSeller.seller_profile?.shop_name}</h2>
-              <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setActionModal(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <form onSubmit={handleRejectSubmit} className="modal-body">
               <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1rem' }}>
@@ -351,7 +358,7 @@ export function AdminApplicationsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
             <div className="modal-header">
               <h2>Approve Merchant Storefront</h2>
-              <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setActionModal(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <div className="modal-body">
               <p style={{ fontSize: '0.95rem', color: '#334155', marginBottom: '1.25rem' }}>
@@ -389,7 +396,7 @@ export function AdminApplicationsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
             <div className="modal-header">
               <h2>Suspend Merchant Account</h2>
-              <button type="button" className="close-btn" onClick={() => setActionModal(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setActionModal(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <div className="modal-body">
               <p style={{ fontSize: '0.95rem', color: '#334155', marginBottom: '1.25rem' }}>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { dataService } from '../../services/dataService'
+import { ShieldCheckIcon, CloseIcon } from '../../components/common/Icons'
 
 export function AdminPromotionsPage() {
   const [plans, setPlans] = useState([])
@@ -39,8 +40,8 @@ export function AdminPromotionsPage() {
       {feedback && <div className="toast-notification">{feedback}</div>}
 
       <div className="portal-card" style={{ marginBottom: '2rem', border: '1px solid #bfdbfe', backgroundColor: '#eff6ff' }}>
-        <h3 style={{ margin: '0 0 0.5rem 0', color: '#1e40af', fontSize: '1.05rem', fontWeight: 600 }}>
-          🛡️ Core Monetization Policy & Anti-Corruption Rules
+        <h3 style={{ margin: '0 0 0.5rem 0', color: '#1e40af', fontSize: '1.05rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <ShieldCheckIcon size={18} /> Core Monetization Policy & Anti-Corruption Rules
         </h3>
         <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.875rem', color: '#1e3a8a', lineHeight: 1.6 }}>
           <li>Premium badges are <strong>exclusively available to approved, verified sellers</strong>.</li>
@@ -96,7 +97,7 @@ export function AdminPromotionsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '450px' }}>
             <div className="modal-header">
               <h2>Configure Plan: {editingPlan.name}</h2>
-              <button type="button" className="close-btn" onClick={() => setEditingPlan(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setEditingPlan(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <form onSubmit={handleSavePrice} className="modal-body">
               <div className="form-group" style={{ marginBottom: '1.25rem' }}>

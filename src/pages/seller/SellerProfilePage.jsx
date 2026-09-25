@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../../useAuth'
 import { dataService } from '../../services/dataService'
+import { CopyIcon, CheckIcon, ExternalLinkIcon } from '../../components/common/Icons'
 
 export function SellerProfilePage() {
   const { user, profile, refreshUser } = useAuth()
@@ -120,8 +121,8 @@ export function SellerProfilePage() {
 
         {/* Shareable Storefront Link Box */}
         <div className="stat-card" style={{ padding: '24px', height: 'fit-content' }}>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
-            🔗 Shareable Customer Link
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <ExternalLinkIcon size={18} /> Shareable Customer Link
           </h3>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '16px' }}>
             Share your storefront URL with neighborhood customers so they can view your products and choose between walk-in pickup or COD delivery.
@@ -133,10 +134,18 @@ export function SellerProfilePage() {
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <button type="button" className="btn btn-outline" onClick={handleCopy}>
-              {copied ? '✓ Link Copied!' : '📋 Copy Link'}
+              {copied ? (
+                <>
+                  <CheckIcon size={14} strokeWidth={2.5} /> Link Copied!
+                </>
+              ) : (
+                <>
+                  <CopyIcon size={14} /> Copy Link
+                </>
+              )}
             </button>
-            <a href={shopUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              Open Public Storefront ↗
+            <a href={shopUrl} target="_blank" rel="noreferrer" className="btn btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Open Public Storefront <ExternalLinkIcon size={14} />
             </a>
           </div>
         </div>

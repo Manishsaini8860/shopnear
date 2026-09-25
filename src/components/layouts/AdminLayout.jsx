@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { AccessBanner } from '../common/AccessBanner'
+import { LockIcon, MenuIcon } from '../common/Icons'
 
 export function AdminLayout() {
   const { user, profile, logout } = useAuth()
@@ -25,7 +26,7 @@ export function AdminLayout() {
               onClick={() => setSidebarOpen(!sidebarOpen)}
               aria-label="Toggle Admin Navigation"
             >
-              ☰
+              <MenuIcon size={18} />
             </button>
             <Link to="/admin" className="brand-logo">
               <div className="brand-icon">
@@ -43,7 +44,7 @@ export function AdminLayout() {
 
           <div className="admin-header-right">
             <span className="security-indicator" title="Private Admin Session">
-              <span className="lock-icon">🔒</span>
+              <LockIcon size={13} className="lock-icon" />
               <span className="security-label">Private Admin Session</span>
             </span>
             <span className="admin-user-tag">

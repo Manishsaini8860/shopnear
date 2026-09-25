@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../useAuth'
 import { dataService } from '../../services/dataService'
+import { PackageIcon, CloseIcon, CheckIcon, EditIcon, TrashIcon } from '../../components/common/Icons'
 
 export function SellerProductsPage() {
   const { profile } = useAuth()
@@ -160,7 +161,9 @@ export function SellerProductsPage() {
 
       {products.length === 0 ? (
         <div className="empty-state-card">
-          <span className="empty-icon">📦</span>
+          <span className="empty-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+            <PackageIcon size={36} />
+          </span>
           <h3>No products in your store yet</h3>
           <p>Add your first item so nearby neighborhood shoppers can discover it.</p>
           <button type="button" className="btn btn-primary" onClick={handleOpenAdd} style={{ marginTop: '16px' }}>
@@ -226,14 +229,34 @@ export function SellerProductsPage() {
                       {p.moderation_status}
                     </span>
                   </td>
-                  <td>{p.offline_available ? '✓ Available' : 'Delivery only'}</td>
+                  <td>
+                    {p.offline_available ? (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={11} strokeWidth={2.4} /> Available
+                      </span>
+                    ) : (
+                      'Delivery only'
+                    )}
+                  </td>
                   <td>
                     <div className="table-action-btns">
-                      <button type="button" className="btn btn-ghost btn-xs" onClick={() => handleOpenEdit(p)}>
-                        Edit
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-xs"
+                        onClick={() => handleOpenEdit(p)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                      >
+                        <EditIcon size={12} />
+                        <span>Edit</span>
                       </button>
-                      <button type="button" className="btn btn-outline-danger btn-xs" onClick={() => handleDelete(p.id)}>
-                        Delete
+                      <button
+                        type="button"
+                        className="btn btn-outline-danger btn-xs"
+                        onClick={() => handleDelete(p.id)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                      >
+                        <TrashIcon size={12} />
+                        <span>Delete</span>
                       </button>
                     </div>
                   </td>
@@ -250,8 +273,8 @@ export function SellerProductsPage() {
           <div className="modal-window">
             <div className="modal-header">
               <h2>{editingProduct ? 'Edit Product' : 'Add New Local Product'}</h2>
-              <button type="button" className="modal-close-btn" onClick={() => setShowAddModal(false)}>
-                ✕
+              <button type="button" className="modal-close-btn" onClick={() => setShowAddModal(false)} aria-label="Close modal">
+                <CloseIcon size={14} />
               </button>
             </div>
 

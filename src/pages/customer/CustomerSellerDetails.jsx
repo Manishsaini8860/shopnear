@@ -2,6 +2,17 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
 import { useCart } from '../../useCart'
+import {
+  StoreIcon,
+  CheckIcon,
+  StarIcon,
+  PinIcon,
+  PhoneIcon,
+  ExternalLinkIcon,
+  PackageIcon,
+  WalkinIcon,
+  CartIcon,
+} from '../../components/common/Icons'
 
 export function CustomerSellerDetails() {
   const { id } = useParams()
@@ -13,7 +24,9 @@ export function CustomerSellerDetails() {
     return (
       <div className="portal-content-container">
         <div className="empty-state-card">
-          <span className="empty-icon">🏪</span>
+          <span className="empty-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+            <StoreIcon size={38} />
+          </span>
           <h3>Seller Storefront Not Found</h3>
           <p>The shop you requested does not exist or may not have been verified yet.</p>
           <Link to="/customer/sellers" className="btn btn-primary" style={{ marginTop: '16px' }}>
@@ -41,28 +54,34 @@ export function CustomerSellerDetails() {
       {/* Seller Header Profile Card */}
       <div className="seller-hero-profile-card">
         <div className="seller-profile-main">
-          <div className="seller-avatar-large">🏪</div>
+          <div className="seller-avatar-large" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <StoreIcon size={32} />
+          </div>
           <div>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '4px' }}>
               <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ffffff' }}>{seller.name}</h1>
-              <span className="badge badge-success">✓ Verified Local Merchant</span>
+              <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                <CheckIcon size={11} strokeWidth={2.4} /> Verified Local Merchant
+              </span>
               {seller.is_premium && (
-                <span className="badge badge-warning">⭐ Featured Store</span>
+                <span className="badge badge-warning" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                  <StarIcon size={11} filled={true} /> Featured Store
+                </span>
               )}
             </div>
             <p style={{ color: '#99f6e4', fontWeight: 600, fontSize: '0.95rem' }}>{seller.category}</p>
-            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.92rem', marginTop: '6px' }}>
-              📍 <strong style={{ color: '#ffffff' }}>Physical Address:</strong> {seller.address}, {seller.city}
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.92rem', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <PinIcon size={13} /> <strong style={{ color: '#ffffff' }}>Physical Address:</strong> {seller.address}, {seller.city}
             </p>
-            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.9rem', marginTop: '4px' }}>
-              Proprietor: {seller.owner_name} • ⭐ {seller.rating} ({seller.reviews_count} reviews)
+            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.9rem', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              Proprietor: {seller.owner_name} • <StarIcon size={13} filled={true} /> {seller.rating} ({seller.reviews_count} reviews)
             </p>
           </div>
         </div>
 
         <div className="seller-profile-contacts">
           <a href={`tel:${seller.phone}`} className="btn btn-outline-light" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>📞</span> Call Store: {seller.phone}
+            <PhoneIcon size={14} /> Call Store: {seller.phone}
           </a>
           <a
             href={`https://wa.me/91${seller.whatsapp}`}
@@ -71,16 +90,16 @@ export function CustomerSellerDetails() {
             className="btn btn-primary"
             style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
           >
-            <span>💬</span> Order on WhatsApp
+            <ExternalLinkIcon size={14} /> Order on WhatsApp
           </a>
           <a
             href={`https://maps.google.com/?q=${encodeURIComponent(`${seller.name} ${seller.address} ${seller.city}`)}`}
             target="_blank"
             rel="noreferrer"
             className="btn btn-outline-light"
-            style={{ fontSize: '0.85rem' }}
+            style={{ fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
-            🗺️ Open in Google Maps
+            <PinIcon size={13} /> Open in Google Maps
           </a>
         </div>
       </div>
@@ -109,7 +128,9 @@ export function CustomerSellerDetails() {
 
         {seller.products?.length === 0 ? (
           <div className="empty-state-card">
-            <span className="empty-icon">📦</span>
+            <span className="empty-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+              <PackageIcon size={36} />
+            </span>
             <h3>No products listed currently</h3>
             <p>This seller is currently restocking their inventory.</p>
           </div>
@@ -120,7 +141,9 @@ export function CustomerSellerDetails() {
                 <div className="card-thumb-wrap">
                   <img src={p.image_url} alt={p.name} className="card-image" />
                   {p.offline_available && (
-                    <span className="walkin-badge">🚶 Walk-in Available</span>
+                    <span className="walkin-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <WalkinIcon size={13} /> Walk-in Available
+                    </span>
                   )}
                 </div>
 
@@ -144,10 +167,11 @@ export function CustomerSellerDetails() {
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
-                      style={{ flex: 1 }}
+                      style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
                       onClick={() => handleAddToCart(p)}
                     >
-                      Add to Cart 🛒
+                      <CartIcon size={14} />
+                      <span>Add to Cart</span>
                     </button>
                     <Link to={`/customer/product/${p.id}`} className="btn btn-outline btn-sm">
                       Details

@@ -2,6 +2,17 @@ import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
 import { useCart } from '../../useCart'
+import {
+  SearchIcon,
+  CloseIcon,
+  CompareIcon,
+  ArrowRightIcon,
+  HeartIcon,
+  PinIcon,
+  WalkinIcon,
+  CheckIcon,
+  CartIcon,
+} from '../../components/common/Icons'
 
 export function CustomerProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -85,7 +96,9 @@ export function CustomerProductsPage() {
       {/* Filter Toolbar */}
       <div className="catalog-filter-bar" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
         <div className="search-input-wrap" style={{ flex: '1 1 260px' }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon">
+            <SearchIcon size={16} />
+          </span>
           <input
             type="text"
             placeholder="Search products by title, category, or seller..."
@@ -96,7 +109,7 @@ export function CustomerProductsPage() {
           />
           {search && (
             <button type="button" className="clear-btn" onClick={() => setSearch('')} aria-label="Clear search">
-              ✕
+              <CloseIcon size={12} />
             </button>
           )}
         </div>
@@ -147,14 +160,18 @@ export function CustomerProductsPage() {
       {/* Results Count & Comparison CTA */}
       <div className="results-summary-row">
         <span>Showing {products.length} verified item{products.length === 1 ? '' : 's'} in your local radius</span>
-        <Link to="/customer/compare" className="auth-link" style={{ fontSize: '0.9rem' }}>
-          ⚖️ Open Side-by-Side Shop Comparison →
+        <Link to="/customer/compare" className="btn btn-outline btn-sm" style={{ gap: '6px' }}>
+          <CompareIcon size={15} />
+          <span>Compare Shops</span>
+          <ArrowRightIcon size={13} />
         </Link>
       </div>
 
       {products.length === 0 ? (
         <div className="empty-state-card" style={{ marginTop: '24px' }}>
-          <span className="empty-icon">🔍</span>
+          <span className="empty-icon" style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}>
+            <SearchIcon size={36} />
+          </span>
           <h3>No matching products found</h3>
           <p>Try clearing your search term or switching categories to find other nearby items.</p>
           <button
@@ -202,14 +219,16 @@ export function CustomerProductsPage() {
                     aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
                     title={inWishlist ? 'In Wishlist' : 'Add to Wishlist'}
                   >
-                    {inWishlist ? '❤️' : '🤍'}
+                    <HeartIcon size={16} filled={inWishlist} />
                   </button>
                   {p.distance_km && (
-                    <span className="distance-badge">📍 {p.distance_km} km</span>
+                    <span className="distance-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      <PinIcon size={11} /> {p.distance_km} km
+                    </span>
                   )}
                   {p.offline_available && (
-                    <span className="walkin-badge" title="Walk-in store pickup available">
-                      🚶 Walk-in Available
+                    <span className="walkin-badge" title="Walk-in store pickup available" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <WalkinIcon size={13} /> Walk-in Available
                     </span>
                   )}
                 </div>
@@ -225,7 +244,9 @@ export function CustomerProductsPage() {
                     <Link to={`/customer/sellers/${p.seller_id}`} className="seller-name-link">
                       {p.seller_name}
                     </Link>
-                    <span className="badge badge-success" style={{ marginLeft: '4px' }}>✓ Verified</span>
+                    <span className="badge badge-success" style={{ marginLeft: '4px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                    </span>
                   </div>
 
                   <div className="card-price-row">
@@ -244,16 +265,15 @@ export function CustomerProductsPage() {
                       className="btn btn-primary btn-sm portal-btn-primary"
                       onClick={() => handleAddToCart(p)}
                     >
-                      Add to Cart 🛒
+                      <CartIcon size={14} />
+                      <span>Add to Cart</span>
                     </button>
                     <Link
                       to={`/customer/compare?category=${encodeURIComponent(p.category)}`}
                       className="btn btn-compare btn-sm"
                       title="Compare with other neighborhood sellers"
                     >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
-                      </svg>
+                      <CompareIcon size={14} />
                       <span>Compare</span>
                     </Link>
                     <Link

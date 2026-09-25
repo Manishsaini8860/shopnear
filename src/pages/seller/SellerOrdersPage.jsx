@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../../useAuth'
 import { dataService } from '../../services/dataService'
+import { CartIcon, PhoneIcon, PinIcon } from '../../components/common/Icons'
 
 export function SellerOrdersPage() {
   const { profile } = useAuth()
@@ -49,7 +50,7 @@ export function SellerOrdersPage() {
 
       {filtered.length === 0 ? (
         <div className="empty-state-card">
-          <span className="empty-icon">🛒</span>
+          <span className="empty-icon" style={{ display: 'flex', justifyContent: 'center' }}><CartIcon size={44} /></span>
           <h3>No orders match this filter</h3>
           <p>Orders placed by nearby shoppers will appear here in real time.</p>
         </div>
@@ -73,8 +74,18 @@ export function SellerOrdersPage() {
               </div>
 
               <div className="pipeline-customer-info">
-                <p><strong>Customer:</strong> {order.customer_name} (📞 {order.customer_phone})</p>
-                <p><strong>Delivery Address:</strong> 📍 {order.delivery_address}</p>
+                <p style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  <strong>Customer:</strong> {order.customer_name}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--text-secondary)' }}>
+                    (<PhoneIcon size={13} /> {order.customer_phone})
+                  </span>
+                </p>
+                <p style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <strong>Delivery Address:</strong>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <PinIcon size={14} /> {order.delivery_address}
+                  </span>
+                </p>
               </div>
 
               <div className="pipeline-items-table">

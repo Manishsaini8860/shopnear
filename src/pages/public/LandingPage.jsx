@@ -3,6 +3,19 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { authService } from '../../services/authService'
 import { dataService } from '../../services/dataService'
+import {
+  SearchIcon,
+  StoreIcon,
+  LockIcon,
+  CashIcon,
+  WalkinIcon,
+  PinIcon,
+  PackageIcon,
+  CompareIcon,
+  ShieldCheckIcon,
+  CheckIcon,
+  ArrowRightIcon,
+} from '../../components/common/Icons'
 
 export function LandingPage() {
   const { user } = useAuth()
@@ -50,7 +63,9 @@ export function LandingPage() {
 
           <div className="hero-search-box">
             <form onSubmit={handleSearchSubmit} className="search-bar-inner">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon">
+                <SearchIcon size={16} />
+              </span>
               <input
                 type="text"
                 placeholder="Search products or stores near you..."
@@ -64,35 +79,42 @@ export function LandingPage() {
             </form>
             <div className="hero-category-chips">
               <span className="chips-label">Popular:</span>
-              <Link to="/login?category=Electronics" className="chip">💡 Electronics</Link>
-              <Link to="/login?category=Groceries" className="chip">🥦 Groceries</Link>
-              <Link to="/login?category=Hardware" className="chip">🔧 Hardware</Link>
-              <Link to="/login?category=Mobiles" className="chip">📱 Mobiles</Link>
+              <Link to="/login?category=Electronics" className="chip">Electronics</Link>
+              <Link to="/login?category=Groceries" className="chip">Groceries</Link>
+              <Link to="/login?category=Hardware" className="chip">Hardware</Link>
+              <Link to="/login?category=Mobiles" className="chip">Mobiles</Link>
             </div>
           </div>
 
           <div className="hero-cta-button-group">
             <Link to="/login" className="btn btn-primary btn-lg hero-cta-btn">
               <span>Explore Nearby Products</span>
-              <span className="btn-arrow">→</span>
+              <ArrowRightIcon size={16} />
             </Link>
-            <Link to="/seller/apply" className="btn btn-outline btn-lg hero-seller-btn">
-              <span>🏪 Register Your Shop</span>
+            <Link to="/seller/apply" className="btn btn-outline btn-lg hero-seller-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <StoreIcon size={16} />
+              <span>Register Your Shop</span>
             </Link>
           </div>
 
           <div className="hero-trust-microcopy">
-            <span>🔒 Verified Physical Stores</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <LockIcon size={13} /> Verified Physical Stores
+            </span>
             <span className="dot-divider">•</span>
-            <span>💵 Cash on Delivery</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <CashIcon size={13} /> Cash on Delivery
+            </span>
             <span className="dot-divider">•</span>
-            <span>🚶 Direct Walk-in Option</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <WalkinIcon size={13} /> Direct Walk-in Option
+            </span>
           </div>
 
           {featuredProducts.length > 0 && (
             <div className="hero-products-preview">
               <div className="preview-header">
-                <h3>🔥 Trending Nearby Right Now</h3>
+                <h3>Trending Nearby Right Now</h3>
                 <span>In Stock • Real Stores • Instant COD</span>
               </div>
               <div className="hero-products-grid">
@@ -121,16 +143,24 @@ export function LandingPage() {
                             }}
                           />
                         ) : (
-                          <div style={{ fontSize: '2.5rem' }}>🛍️</div>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                            <PackageIcon size={32} />
+                          </div>
                         )}
-                        <span className="hero-card-badge">✓ Verified Store</span>
-                        <span className="hero-card-distance">📍 {p.distance_km || 1.2} km</span>
+                        <span className="hero-card-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                          <CheckIcon size={11} strokeWidth={2.4} /> Verified Store
+                        </span>
+                        <span className="hero-card-distance" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                          <PinIcon size={11} /> {p.distance_km || 1.2} km
+                        </span>
                       </div>
                       <div className="hero-card-body">
                         <span className="hero-card-category">{p.category || 'Local Retail'}</span>
                         <h4 className="hero-card-title">{p.name}</h4>
                         <div className="hero-card-meta">
-                          <span>🏪 {p.seller_name || 'Verified Merchant'}</span>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                            <StoreIcon size={12} /> {p.seller_name || 'Verified Merchant'}
+                          </span>
                         </div>
                         <div className="hero-card-price-row">
                           <div>
@@ -348,7 +378,9 @@ export function LandingPage() {
                       <h4>Havells 10W Cool Day LED</h4>
                     </th>
                     <th className="product-col">
-                      <span className="best-dist-badge">📍 Nearest (0.8 km)</span>
+                      <span className="best-dist-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <PinIcon size={11} /> Nearest (0.8 km)
+                      </span>
                       <img
                         src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=300&auto=format&fit=crop&q=80"
                         alt="Philips 10W Smart LED"
@@ -397,41 +429,59 @@ export function LandingPage() {
                     <td className="row-label">Local Store</td>
                     <td>
                       <strong>Sharma Electronics</strong>
-                      <span className="verified-pill">✓ Verified</span>
+                      <span className="verified-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                      </span>
                     </td>
                     <td>
                       <strong>Gupta Electrical Works</strong>
-                      <span className="verified-pill">✓ Verified</span>
+                      <span className="verified-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                      </span>
                     </td>
                     <td>
                       <strong>Sharma Electronics</strong>
-                      <span className="verified-pill">✓ Verified</span>
+                      <span className="verified-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={11} strokeWidth={2.4} /> Verified
+                      </span>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="row-label">Store Distance</td>
                     <td>
-                      <span className="dist-chip">📍 1.2 km away</span>
+                      <span className="dist-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <PinIcon size={11} /> 1.2 km away
+                      </span>
                     </td>
                     <td>
-                      <span className="dist-chip nearest">📍 0.8 km away</span>
+                      <span className="dist-chip nearest" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <PinIcon size={11} /> 0.8 km away
+                      </span>
                     </td>
                     <td>
-                      <span className="dist-chip">📍 1.2 km away</span>
+                      <span className="dist-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <PinIcon size={11} /> 1.2 km away
+                      </span>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="row-label">Walk-In Purchase</td>
                     <td>
-                      <span className="walkin-pill open">🚶 Open for Walk-in</span>
+                      <span className="walkin-pill open" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <WalkinIcon size={12} /> Open for Walk-in
+                      </span>
                     </td>
                     <td>
-                      <span className="walkin-pill open">🚶 Open for Walk-in</span>
+                      <span className="walkin-pill open" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <WalkinIcon size={12} /> Open for Walk-in
+                      </span>
                     </td>
                     <td>
-                      <span className="walkin-pill open">🚶 Open for Walk-in</span>
+                      <span className="walkin-pill open" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <WalkinIcon size={12} /> Open for Walk-in
+                      </span>
                     </td>
                   </tr>
 
@@ -458,9 +508,10 @@ export function LandingPage() {
             </div>
 
             <div className="matrix-window-footer">
-              <p>💡 Compare up to 4 local items simultaneously in your customer dashboard.</p>
-              <Link to="/login" className="matrix-footer-link">
-                Launch Full Customer Comparison Matrix →
+              <p>Compare up to 4 local items simultaneously in your customer dashboard.</p>
+              <Link to="/login" className="matrix-footer-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <span>Launch Full Customer Comparison Matrix</span>
+                <ArrowRightIcon size={14} />
               </Link>
             </div>
           </div>
@@ -483,7 +534,9 @@ export function LandingPage() {
           <div className="steps-cards-grid">
             <div className="step-card">
               <div className="step-number-pill">01</div>
-              <div className="step-icon-bubble">📍</div>
+              <div className="step-icon-bubble" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <PinIcon size={24} />
+              </div>
               <h3>Discover Local Catalogs</h3>
               <p>
                 Browse live inventory from verified retail shops within a 10 km radius of your home or workplace.
@@ -492,7 +545,9 @@ export function LandingPage() {
 
             <div className="step-card">
               <div className="step-number-pill">02</div>
-              <div className="step-icon-bubble">⚖️</div>
+              <div className="step-icon-bubble" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <CompareIcon size={24} />
+              </div>
               <h3>Compare Price &amp; Distance</h3>
               <p>
                 Evaluate price differences, stock quantities, store distance, and seller ratings side-by-side.
@@ -501,7 +556,9 @@ export function LandingPage() {
 
             <div className="step-card">
               <div className="step-number-pill">03</div>
-              <div className="step-icon-bubble">🤝</div>
+              <div className="step-icon-bubble" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <ShieldCheckIcon size={24} />
+              </div>
               <h3>Order COD or Visit Shop</h3>
               <p>
                 Place a Cash on Delivery order for doorstep delivery, or get directions to inspect the item in person.
@@ -579,8 +636,9 @@ export function LandingPage() {
               </div>
 
               <div className="merchant-cta-buttons">
-                <Link to="/seller/apply" className="btn btn-emerald btn-lg">
-                  Register Your Store in 3 Minutes →
+                <Link to="/seller/apply" className="btn btn-emerald btn-lg" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span>Register Your Store in 3 Minutes</span>
+                  <ArrowRightIcon size={16} />
                 </Link>
                 <Link to="/about" className="btn btn-ghost-light">
                   Learn How Seller Verification Works
@@ -597,15 +655,18 @@ export function LandingPage() {
       <section className="landing-demo-helper-section">
         <div className="landing-container">
           <div className="demo-helper-bar">
-            <div className="helper-icon">⚡</div>
+            <div className="helper-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <ShieldCheckIcon size={20} />
+            </div>
             <div className="helper-text">
               <strong>Testing or Evaluating ShopNear?</strong>
               <span>
                 Use our instant one-click demo credentials on the login screen to test Customer, Seller, Pending Seller, and Admin roles immediately.
               </span>
             </div>
-            <Link to="/login" className="btn btn-outline-primary btn-sm">
-              Open Demo Sign-In →
+            <Link to="/login" className="btn btn-outline-primary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span>Open Demo Sign-In</span>
+              <ArrowRightIcon size={13} />
             </Link>
           </div>
         </div>

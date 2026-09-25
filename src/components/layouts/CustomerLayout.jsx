@@ -1,22 +1,45 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { useCart } from '../../useCart'
 import { AccessBanner } from '../common/AccessBanner'
+import {
+  CartIcon,
+  CompareIcon,
+  PinIcon,
+  StoreIcon,
+  PackageIcon,
+  HeartIcon,
+  UserIcon,
+  CloseIcon,
+  MenuIcon,
+  ChevronDownIcon,
+} from '../common/Icons'
 
 export function CustomerLayout() {
   const { user, profile, logout } = useAuth()
   const { itemCount } = useCart()
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false)
 
   function handleLogout() {
     logout()
     navigate('/', { replace: true })
   }
 
+  useEffect(() => {
+    if (!profileMenuOpen) return
+    function onKey(e) {
+      if (e.key === 'Escape') setProfileMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [profileMenuOpen])
+
   const userInitial = profile?.full_name?.trim()?.charAt(0) || profile?.name?.trim()?.charAt(0) || user?.email?.charAt(0) || 'U'
   const userDisplayName = profile?.full_name || profile?.name || 'My Account'
+  const userFirstName = profile?.full_name?.trim()?.split(' ')[0] || profile?.name?.trim()?.split(' ')[0] || 'Account'
 
   return (
     <div className="app-shell customer-shell">
@@ -37,14 +60,9 @@ export function CustomerLayout() {
               <span className="brand-badge">Shopper</span>
             </Link>
 
-            <div className="customer-header-location desktop-only" title="Your Current Local Discovery Zone">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="loc-pin-icon">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span className="loc-city">Sector 18, Noida</span>
-              <span className="loc-dot">•</span>
-              <span className="loc-radius">10 km Radius</span>
+            <div className="location-selector-pill desktop-only" title="Your Current Local Discovery Zone">
+              <PinIcon size={14} className="loc-pin-icon" />
+              <span className="loc-text"><strong>Sector 18, Noida</strong> · 10 km</span>
             </div>
           </div>
 
@@ -76,67 +94,87 @@ export function CustomerLayout() {
               to="/customer/compare"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
-              </svg>
+              <CompareIcon size={15} />
               <span>Compare</span>
             </NavLink>
             <NavLink
               to="/customer/sellers"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
-              </svg>
+              <StoreIcon size={15} />
               <span>Stores</span>
             </NavLink>
             <NavLink
               to="/customer/orders"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                <line x1="12" y1="22.08" x2="12" y2="12" />
-              </svg>
+              <PackageIcon size={15} />
               <span>Orders</span>
             </NavLink>
             <NavLink
               to="/customer/wishlist"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-              </svg>
+              <HeartIcon size={15} />
               <span>Saved</span>
             </NavLink>
           </nav>
 
           <div className="header-right">
             <Link to="/customer/cart" className="cart-header-link" aria-label="Shopping Cart">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
-              </svg>
+              <CartIcon size={16} />
               <span className="desktop-only">Cart</span>
               {itemCount > 0 && <span className="cart-count-pill">{itemCount}</span>}
             </Link>
 
-            <div className="user-profile-menu desktop-only">
-              <Link to="/customer/profile" className="user-avatar-btn" title="View Customer Profile">
-                <span className="user-initial">{userInitial}</span>
-                <span className="user-display-name">{userDisplayName}</span>
-              </Link>
+            <div className="profile-dropdown-container desktop-only">
               <button
                 type="button"
-                className="btn btn-outline-danger btn-xs"
-                onClick={handleLogout}
-                style={{ minHeight: '32px', padding: '0 12px' }}
-                title="Sign Out"
+                className={`profile-trigger-btn ${profileMenuOpen ? 'open' : ''}`}
+                onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+                aria-expanded={profileMenuOpen}
+                aria-label="User Account Menu"
               >
-                Sign Out
+                <span className="user-initial">{userInitial}</span>
+                <span className="user-display-name">{userFirstName}</span>
+                <ChevronDownIcon size={13} className="chevron-icon" />
               </button>
+
+              {profileMenuOpen && (
+                <>
+                  <div className="profile-dropdown-backdrop" onClick={() => setProfileMenuOpen(false)} aria-hidden="true" />
+                  <div className="profile-dropdown-popover" role="menu">
+                    <div className="profile-dropdown-header">
+                      <span className="profile-name">{userDisplayName}</span>
+                      <span className="profile-email">{user?.email || 'customer@shopnear.local'}</span>
+                    </div>
+                    <Link to="/customer/profile" className="profile-dropdown-item" onClick={() => setProfileMenuOpen(false)}>
+                      <UserIcon size={15} />
+                      <span>Profile &amp; Address Book</span>
+                    </Link>
+                    <Link to="/customer/orders" className="profile-dropdown-item" onClick={() => setProfileMenuOpen(false)}>
+                      <PackageIcon size={15} />
+                      <span>My Orders</span>
+                    </Link>
+                    <Link to="/customer/wishlist" className="profile-dropdown-item" onClick={() => setProfileMenuOpen(false)}>
+                      <HeartIcon size={15} />
+                      <span>Saved Wishlist</span>
+                    </Link>
+                    <div className="profile-dropdown-divider" />
+                    <button
+                      type="button"
+                      className="profile-dropdown-signout"
+                      onClick={() => {
+                        setProfileMenuOpen(false)
+                        handleLogout()
+                      }}
+                    >
+                      <CloseIcon size={14} />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
 
             <button
@@ -145,7 +183,7 @@ export function CustomerLayout() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? '✕' : '☰'}
+              {mobileMenuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
             </button>
           </div>
         </div>
@@ -168,7 +206,7 @@ export function CustomerLayout() {
                   type="button"
                   className="btn btn-outline-danger btn-sm"
                   onClick={handleLogout}
-                  style={{ minHeight: '38px', padding: '0 14px' }}
+                  style={{ minHeight: '36px', padding: '0 12px' }}
                 >
                   Sign Out
                 </button>
@@ -202,9 +240,7 @@ export function CustomerLayout() {
                   className="mobile-nav-link"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h18" />
-                  </svg>
+                  <CompareIcon size={15} className="mr-2" style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                   Compare Shops
                 </NavLink>
                 <NavLink
@@ -212,9 +248,7 @@ export function CustomerLayout() {
                   className="mobile-nav-link"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M3 9l1-5h16l1 5M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9M9 21V12h6v9M3 9h18" />
-                  </svg>
+                  <StoreIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                   Local Stores
                 </NavLink>
                 <NavLink
@@ -222,11 +256,7 @@ export function CustomerLayout() {
                   className="mobile-nav-link"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                    <line x1="12" y1="22.08" x2="12" y2="12" />
-                  </svg>
+                  <PackageIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                   My Orders
                 </NavLink>
                 <NavLink
@@ -234,9 +264,7 @@ export function CustomerLayout() {
                   className="mobile-nav-link"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                  </svg>
+                  <HeartIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                   Saved Wishlist
                 </NavLink>
                 <NavLink
@@ -244,11 +272,20 @@ export function CustomerLayout() {
                   className="mobile-nav-link"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
-                  </svg>
+                  <UserIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                   Profile &amp; Address Book
                 </NavLink>
+              </div>
+
+              <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--border-subtle)' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger"
+                  style={{ width: '100%', minHeight: '40px' }}
+                  onClick={handleLogout}
+                >
+                  Sign Out of Account
+                </button>
               </div>
             </div>
           </>

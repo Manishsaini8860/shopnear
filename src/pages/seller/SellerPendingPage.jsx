@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
+import { ClockIcon, CheckIcon, LockIcon, RefreshIcon } from '../../components/common/Icons'
 
 export function SellerPendingPage() {
   const { profile, logout } = useAuth()
@@ -14,7 +15,7 @@ export function SellerPendingPage() {
     <div className="portal-content-container">
       <div className="pending-application-card">
         <div className="status-header-banner pending">
-          <div className="status-icon-bubble">⏳</div>
+          <div className="status-icon-bubble"><ClockIcon size={24} /></div>
           <div className="status-header-text">
             <h2>Your seller application is under review.</h2>
             <p>Your shop will become visible to neighborhood customers only after admin verification.</p>
@@ -55,7 +56,7 @@ export function SellerPendingPage() {
           <h3>Verification Milestones</h3>
           <div className="timeline-steps-row" style={{ margin: '24px 0 28px' }}>
             <div className="timeline-step completed">
-              <div className="step-circle">✓</div>
+              <div className="step-circle"><CheckIcon size={14} strokeWidth={2.5} /></div>
               <span className="step-label">Application Submitted</span>
             </div>
             <div className="timeline-step active">
@@ -70,7 +71,7 @@ export function SellerPendingPage() {
 
           <div className="milestones-track">
             <div className="milestone-item completed">
-              <span className="milestone-marker">✓</span>
+              <span className="milestone-marker"><CheckIcon size={14} strokeWidth={2.5} /></span>
               <div>
                 <strong>Application &amp; Documents Submitted</strong>
                 <p>Store profile details received by the administrative desk.</p>
@@ -78,7 +79,7 @@ export function SellerPendingPage() {
             </div>
 
             <div className="milestone-item active">
-              <span className="milestone-marker">⏳</span>
+              <span className="milestone-marker"><ClockIcon size={14} /></span>
               <div>
                 <strong>Physical &amp; License Audit (In Progress)</strong>
                 <p>Checking storefront validity and business credentials for customer safety.</p>
@@ -97,7 +98,7 @@ export function SellerPendingPage() {
 
         <div className="locked-features-warning">
           <div className="warning-content">
-            <span className="warning-icon">🔒</span>
+            <span className="warning-icon"><LockIcon size={20} /></span>
             <div>
               <strong>Live Commerce Features Restricted</strong>
               <p>
@@ -113,7 +114,7 @@ export function SellerPendingPage() {
             className="btn btn-outline"
             onClick={() => window.location.reload()}
           >
-            🔄 Check Approval Status
+            <RefreshIcon size={16} /> Check Approval Status
           </button>
           <button
             type="button"

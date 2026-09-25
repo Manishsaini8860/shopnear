@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { dataService } from '../../services/dataService'
+import { WalkinIcon, PackageIcon, StoreIcon, TrashIcon, CloseIcon, SearchIcon } from '../../components/common/Icons'
 
 export function AdminProductsPage() {
   const [products, setProducts] = useState([])
@@ -99,7 +100,9 @@ export function AdminProductsPage() {
 
       {filtered.length === 0 ? (
         <div className="empty-state-box">
-          <div className="empty-state-icon">🔍</div>
+          <div className="empty-state-icon" style={{ display: 'flex', justifyContent: 'center' }}>
+            <SearchIcon size={32} />
+          </div>
           <h3>No products match your criteria</h3>
           <p>Try adjusting your search query or status filter.</p>
         </div>
@@ -135,8 +138,16 @@ export function AdminProductsPage() {
                         />
                         <div>
                           <strong>{prod.name}</strong>
-                          <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                            {prod.walk_in_available ? '🚶 Walk-in allowed' : '📦 Delivery only'}
+                          <div style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                            {prod.walk_in_available ? (
+                              <>
+                                <WalkinIcon size={12} /> Walk-in allowed
+                              </>
+                            ) : (
+                              <>
+                                <PackageIcon size={12} /> Delivery only
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -144,7 +155,9 @@ export function AdminProductsPage() {
                     <td>{prod.category}</td>
                     <td><strong>₹{prod.price}</strong></td>
                     <td>
-                      <span>🏪 {prod.seller_name}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <StoreIcon size={13} /> {prod.seller_name}
+                      </span>
                     </td>
                     <td>
                       <span className={`status-badge ${prod.is_in_stock ? 'status-approved' : 'status-rejected'}`}>
@@ -162,7 +175,7 @@ export function AdminProductsPage() {
                       )}
                     </td>
                     <td>
-                      <div style={{ display: 'flex', gap: '0.4rem' }}>
+                      <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
                         {status !== 'approved' && (
                           <button
                             type="button"
@@ -189,8 +202,10 @@ export function AdminProductsPage() {
                           className="portal-btn portal-btn-sm portal-btn-secondary"
                           onClick={() => handleDelete(prod)}
                           title="Delete product"
+                          aria-label="Delete product"
+                          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}
                         >
-                          🗑️
+                          <TrashIcon size={14} />
                         </button>
                       </div>
                     </td>
@@ -208,7 +223,9 @@ export function AdminProductsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
             <div className="modal-header">
               <h2>Moderate Product: {rejectModal.name}</h2>
-              <button type="button" className="close-btn" onClick={() => setRejectModal(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setRejectModal(null)} aria-label="Close modal">
+                <CloseIcon size={14} />
+              </button>
             </div>
             <form onSubmit={handleRejectSubmit} className="modal-body">
               <p style={{ color: '#475569', fontSize: '0.9rem', marginBottom: '1rem' }}>

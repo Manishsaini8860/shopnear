@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { dataService } from '../../services/dataService'
+import { CloseIcon, CheckIcon } from '../../components/common/Icons'
 
 export function AdminReportsPage() {
   const [reports, setReports] = useState([])
@@ -95,7 +96,9 @@ export function AdminReportsPage() {
                         Investigate & Resolve
                       </button>
                     ) : (
-                      <span style={{ fontSize: '0.8rem', color: '#16a34a' }}>✓ Closed</span>
+                      <span style={{ fontSize: '0.8rem', color: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <CheckIcon size={13} strokeWidth={2.5} /> Closed
+                      </span>
                     )}
                   </td>
                 </tr>
@@ -111,7 +114,7 @@ export function AdminReportsPage() {
           <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
             <div className="modal-header">
               <h2>Resolve Incident: {selectedReport.id}</h2>
-              <button type="button" className="close-btn" onClick={() => setSelectedReport(null)}>✕</button>
+              <button type="button" className="close-btn" onClick={() => setSelectedReport(null)} aria-label="Close modal"><CloseIcon size={16} /></button>
             </div>
             <form onSubmit={handleResolveSubmit} className="modal-body">
               <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '6px', marginBottom: '1rem' }}>

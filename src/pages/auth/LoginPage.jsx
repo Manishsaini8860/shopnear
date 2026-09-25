@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { authService } from '../../services/authService'
+import { CartIcon, StoreIcon, ClockIcon, CloseIcon, LockIcon, ExternalLinkIcon } from '../../components/common/Icons'
 
 export function LoginPage() {
   const { user, login } = useAuth()
@@ -152,42 +153,42 @@ export function LoginPage() {
         {/* Instant Demo Account Selector for Rapid Multi-Role Verification (DEV ONLY) */}
         {import.meta.env.DEV && (
           <div className="demo-accounts-box">
-            <p className="demo-box-title">⚡ Instant Demo Sign-In (Click to Test):</p>
+            <p className="demo-box-title">Instant Demo Sign-In (Click to Test):</p>
             <div className="demo-chips-grid">
               <button
                 type="button"
                 className="demo-chip chip-customer"
                 onClick={() => fillDemoAccount('customer@shopnear.local', 'CustomerPass123!')}
               >
-                🛍️ Shopper
+                <CartIcon size={14} /> Shopper
               </button>
               <button
                 type="button"
                 className="demo-chip chip-seller"
                 onClick={() => fillDemoAccount('seller@shopnear.local', 'SellerPass123!')}
               >
-                🏪 Approved Seller
+                <StoreIcon size={14} /> Approved Seller
               </button>
               <button
                 type="button"
                 className="demo-chip chip-pending"
                 onClick={() => fillDemoAccount('pending_seller@shopnear.local', 'PendingPass123!')}
               >
-                ⏳ Pending Seller
+                <ClockIcon size={14} /> Pending Seller
               </button>
               <button
                 type="button"
                 className="demo-chip chip-rejected"
                 onClick={() => fillDemoAccount('rejected_seller@shopnear.local', 'RejectPass123!')}
               >
-                ✕ Rejected Seller
+                <CloseIcon size={14} strokeWidth={2.5} /> Rejected Seller
               </button>
               <button
                 type="button"
                 className="demo-chip chip-admin"
                 onClick={() => fillDemoAccount('admin@shopnear.local', 'AdminPass123!')}
               >
-                🔒 Administrator
+                <LockIcon size={14} /> Administrator
               </button>
             </div>
           </div>
@@ -201,8 +202,8 @@ export function LoginPage() {
             </Link>
           </p>
           <p style={{ marginTop: '8px' }}>
-            <Link to="/seller/signup" className="auth-link secondary">
-              Register as a Local Merchant ↗
+            <Link to="/seller/signup" className="auth-link secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              Register as a Local Merchant <ExternalLinkIcon size={13} />
             </Link>
           </p>
         </div>

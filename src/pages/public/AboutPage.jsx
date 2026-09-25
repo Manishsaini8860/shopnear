@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ShieldCheckIcon, CompareIcon, CashIcon } from '../../components/common/Icons'
 
 export function AboutPage() {
   return (
@@ -30,7 +31,9 @@ export function AboutPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '40px' }}>
           <div className="stat-card" style={{ padding: '24px' }}>
-            <span style={{ fontSize: '2rem' }}>🛡️</span>
+            <div style={{ marginBottom: '12px' }}>
+              <ShieldCheckIcon size={32} style={{ color: 'var(--primary)' }} />
+            </div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '8px 0', color: 'var(--ink)' }}>
               Strict Seller Verification
             </h3>
@@ -40,7 +43,9 @@ export function AboutPage() {
           </div>
 
           <div className="stat-card" style={{ padding: '24px' }}>
-            <span style={{ fontSize: '2rem' }}>⚖️</span>
+            <div style={{ marginBottom: '12px' }}>
+              <CompareIcon size={32} style={{ color: 'var(--primary)' }} />
+            </div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '8px 0', color: 'var(--ink)' }}>
               Transparent Comparison
             </h3>
@@ -50,7 +55,9 @@ export function AboutPage() {
           </div>
 
           <div className="stat-card" style={{ padding: '24px' }}>
-            <span style={{ fontSize: '2rem' }}>💵</span>
+            <div style={{ marginBottom: '12px' }}>
+              <CashIcon size={32} style={{ color: 'var(--primary)' }} />
+            </div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '8px 0', color: 'var(--ink)' }}>
               Safe Cash on Delivery
             </h3>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { dataService } from '../../services/dataService'
+import { CloseIcon } from './Icons'
 
 export function AccessBanner() {
   const [dismissed, setDismissed] = useState(false)
@@ -21,7 +22,7 @@ export function AccessBanner() {
           onClick={() => setDismissed(true)}
           aria-label="Dismiss status message"
         >
-          ✕
+          <CloseIcon size={14} />
         </button>
       </div>
     </aside>

@@ -1,9 +1,29 @@
 import { useState } from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../useAuth'
+import { authService } from '../../services/authService'
 import { AccessBanner } from '../common/AccessBanner'
+import {
+  SearchIcon,
+  CompareIcon,
+  StoreIcon,
+  CloseIcon,
+  MenuIcon,
+  UserIcon,
+} from '../common/Icons'
 
 export function PublicLayout() {
+  const { user, profile, logout } = useAuth()
+  const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const portalDestination = user ? authService.getDestinationForUser(user) : '/customer'
+  const userDisplayName = profile?.full_name?.trim()?.split(' ')[0] || user?.email?.split('@')[0] || 'My Account'
+
+  function handleLogout() {
+    logout()
+    navigate('/', { replace: true })
+  }
 
   return (
     <div className="app-shell public-shell">
@@ -39,12 +59,32 @@ export function PublicLayout() {
           </nav>
 
           <div className="public-header-actions desktop-only">
-            <Link to="/login" className="btn btn-ghost btn-sm">
-              Sign In
-            </Link>
-            <Link to="/signup" className="btn btn-primary btn-sm">
-              Join Free →
-            </Link>
+            {user ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Link to={portalDestination} className="btn btn-secondary btn-sm" title="Go to your portal">
+                  <UserIcon size={14} />
+                  <span>{userDisplayName}</span>
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger btn-xs"
+                  onClick={handleLogout}
+                  title="Sign Out"
+                  style={{ minHeight: '32px', padding: '0 10px' }}
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link to="/login" className="btn btn-secondary btn-sm">
+                  Sign In
+                </Link>
+                <Link to="/signup" className="btn btn-primary btn-sm">
+                  Join Free →
+                </Link>
+              </>
+            )}
           </div>
 
           <button
@@ -53,7 +93,7 @@ export function PublicLayout() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? '✕' : '☰'}
+            {mobileMenuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
           </button>
         </div>
 
@@ -66,30 +106,65 @@ export function PublicLayout() {
               aria-hidden="true"
             />
             <div className="mobile-nav-drawer">
+              {user && (
+                <div className="mobile-user-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid var(--border-subtle)', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span className="user-initial" style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>
+                      {userDisplayName.charAt(0).toUpperCase()}
+                    </span>
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--ink)' }}>{userDisplayName}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline-danger btn-xs"
+                    onClick={() => {
+                      setMobileMenuOpen(false)
+                      handleLogout()
+                    }}
+                    style={{ minHeight: '32px', padding: '0 10px' }}
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              )}
+
               <div className="mobile-nav-links">
                 <a href="/#how-it-works" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  🔍 How It Works
+                  <SearchIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                  How It Works
                 </a>
                 <a href="/#compare-showcase" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  ⚖️ Compare Matrix
+                  <CompareIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                  Compare Matrix
                 </a>
                 <Link to="/about" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  ℹ️ About ShopNear
+                  <StoreIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                  About ShopNear
                 </Link>
                 <Link to="/seller/apply" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  🏪 For Local Sellers
+                  <StoreIcon size={15} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                  For Local Sellers
                 </Link>
               </div>
-              <div className="mobile-nav-actions">
-                <Link to="/login" className="btn btn-outline" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                  Sign In
-                </Link>
-                <Link to="/signup" className="btn btn-primary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                  Create Shopper Account →
-                </Link>
-                <Link to="/seller/apply" className="btn btn-secondary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
-                  Register Your Shop
-                </Link>
+
+              <div className="mobile-nav-actions" style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {user ? (
+                  <Link to={portalDestination} className="btn btn-primary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                    Go to Portal ({userDisplayName}) →
+                  </Link>
+                ) : (
+                  <>
+                    <Link to="/login" className="btn btn-secondary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                      Sign In
+                    </Link>
+                    <Link to="/signup" className="btn btn-primary" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                      Create Shopper Account →
+                    </Link>
+                    <Link to="/seller/apply" className="btn btn-outline" style={{ width: '100%' }} onClick={() => setMobileMenuOpen(false)}>
+                      Register Your Shop
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </>

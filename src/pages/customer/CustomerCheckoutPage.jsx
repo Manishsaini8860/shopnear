@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { useCart } from '../../useCart'
 import { dataService } from '../../services/dataService'
+import { CartIcon, CashIcon, ShieldCheckIcon, ArrowRightIcon } from '../../components/common/Icons'
 
 export function CustomerCheckoutPage() {
   const { user, profile } = useAuth()
@@ -24,7 +25,9 @@ export function CustomerCheckoutPage() {
     return (
       <div className="portal-content-container">
         <div className="empty-state-card">
-          <span className="empty-icon">🛒</span>
+          <span className="empty-icon" style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}>
+            <CartIcon size={40} />
+          </span>
           <h3>No items selected for checkout</h3>
           <p>Your shopping bag is empty.</p>
           <Link to="/customer/products" className="btn btn-primary" style={{ marginTop: '16px' }}>
@@ -146,8 +149,9 @@ export function CustomerCheckoutPage() {
               <div className="payment-option-card active">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <input type="radio" checked readOnly id="pay-cod" />
-                  <label htmlFor="pay-cod" style={{ fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}>
-                    💵 Cash on Delivery (COD)
+                  <label htmlFor="pay-cod" style={{ fontWeight: 600, fontSize: '1rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <CashIcon size={16} />
+                    <span>Cash on Delivery (COD)</span>
                   </label>
                 </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '6px', marginLeft: '24px' }}>
@@ -193,7 +197,7 @@ export function CustomerCheckoutPage() {
             </div>
 
             <div className="product-trust-callout" style={{ margin: '16px 0 12px', padding: '12px 14px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0', display: 'flex', gap: '10px', alignItems: 'center' }}>
-              <span style={{ fontSize: '1.3rem' }}>🛡️</span>
+              <ShieldCheckIcon size={24} style={{ color: '#166534', flexShrink: 0 }} />
               <div>
                 <strong style={{ fontSize: '0.84rem', color: '#166534', display: 'block' }}>Open-Box Delivery Verification</strong>
                 <p style={{ fontSize: '0.78rem', color: '#15803d', margin: 0 }}>
@@ -206,10 +210,11 @@ export function CustomerCheckoutPage() {
               type="submit"
               form="checkout-form"
               className="btn btn-primary btn-lg"
-              style={{ width: '100%', marginTop: '12px' }}
+              style={{ width: '100%', marginTop: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               disabled={submitting}
             >
-              {submitting ? 'Placing Order...' : 'Confirm Order (COD) →'}
+              <span>{submitting ? 'Placing Order...' : 'Confirm Order (COD)'}</span>
+              {!submitting && <ArrowRightIcon size={15} />}
             </button>
           </div>
         </div>

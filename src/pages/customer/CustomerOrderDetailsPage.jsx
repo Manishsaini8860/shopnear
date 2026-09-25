@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dataService } from '../../services/dataService'
+import { PackageIcon, CheckIcon, PhoneIcon, PinIcon, CloseIcon } from '../../components/common/Icons'
 
 export function CustomerOrderDetailsPage() {
   const { id } = useParams()
@@ -26,7 +27,9 @@ export function CustomerOrderDetailsPage() {
     return (
       <div className="portal-content-container">
         <div className="empty-state-card">
-          <span className="empty-icon">📦</span>
+          <span className="empty-icon" style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}>
+            <PackageIcon size={38} />
+          </span>
           <h3>Order Not Found</h3>
           <p>This order record could not be retrieved.</p>
           <Link to="/customer/orders" className="btn btn-primary" style={{ marginTop: '16px' }}>
@@ -87,7 +90,7 @@ export function CustomerOrderDetailsPage() {
               const isCurrent = idx === currentStepIndex
               return (
                 <div key={step} className={`timeline-step ${isPast ? 'completed' : ''} ${isCurrent ? 'current' : ''}`}>
-                  <div className="step-circle">{isPast ? '✓' : idx + 1}</div>
+                  <div className="step-circle">{isPast ? <CheckIcon size={12} strokeWidth={2.5} /> : idx + 1}</div>
                   <span className="step-label">{step.charAt(0).toUpperCase() + step.slice(1)}</span>
                 </div>
               )
@@ -137,8 +140,8 @@ export function CustomerOrderDetailsPage() {
 
             <div style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
               <p><strong>Recipient:</strong> {currentOrder.customer_name}</p>
-              <p><strong>Phone:</strong> 📞 {currentOrder.customer_phone}</p>
-              <p><strong>Delivery Address:</strong> 📍 {currentOrder.delivery_address}</p>
+              <p style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><strong>Phone:</strong> <PhoneIcon size={13} /> {currentOrder.customer_phone}</p>
+              <p style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><strong>Delivery Address:</strong> <PinIcon size={13} /> {currentOrder.delivery_address}</p>
               <p><strong>Payment Terms:</strong> {currentOrder.payment_method}</p>
             </div>
 
@@ -158,8 +161,8 @@ export function CustomerOrderDetailsPage() {
           <div className="modal-window" style={{ maxWidth: '460px' }}>
             <div className="modal-header">
               <h2>Cancel Order #{currentOrder.order_number}</h2>
-              <button type="button" className="modal-close-btn" onClick={() => setShowCancelModal(false)}>
-                ✕
+              <button type="button" className="modal-close-btn" onClick={() => setShowCancelModal(false)} aria-label="Close modal">
+                <CloseIcon size={14} />
               </button>
             </div>
 

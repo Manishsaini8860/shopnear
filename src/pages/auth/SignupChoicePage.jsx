@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CartIcon, StoreIcon, ArrowRightIcon } from '../../components/common/Icons'
 
 export function SignupChoicePage() {
   return (
@@ -22,24 +23,30 @@ export function SignupChoicePage() {
 
         <div className="signup-choices-grid">
           <div className="choice-card">
-            <div className="choice-icon">🛍️</div>
+            <div className="choice-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <CartIcon size={32} />
+            </div>
             <h2>I Want to Shop Locally</h2>
             <p>
               Compare products and prices across neighborhood shops. Choose whether to order Cash on Delivery or visit the physical store.
             </p>
-            <Link to="/customer/signup" className="btn btn-primary" style={{ width: '100%', marginTop: 'auto' }}>
-              Register as Shopper →
+            <Link to="/customer/signup" className="btn btn-primary" style={{ width: '100%', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <span>Register as Shopper</span>
+              <ArrowRightIcon size={14} />
             </Link>
           </div>
 
           <div className="choice-card choice-card-seller">
-            <div className="choice-icon">🏪</div>
+            <div className="choice-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <StoreIcon size={32} />
+            </div>
             <h2>I Own a Local Shop</h2>
             <p>
               List your physical store, reach neighborhood buyers, display in-stock inventory, and accept verified local orders.
             </p>
-            <Link to="/seller/signup" className="btn btn-outline" style={{ width: '100%', marginTop: 'auto' }}>
-              Apply as Local Seller →
+            <Link to="/seller/signup" className="btn btn-outline" style={{ width: '100%', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <span>Apply as Local Seller</span>
+              <ArrowRightIcon size={14} />
             </Link>
           </div>
         </div>

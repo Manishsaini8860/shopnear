@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../useAuth'
 import { AccessBanner } from '../common/AccessBanner'
+import { StoreIcon, CheckIcon, CloseIcon, MenuIcon } from '../common/Icons'
 
 export function SellerLayout() {
   const { profile, logout } = useAuth()
@@ -28,7 +29,7 @@ export function SellerLayout() {
               onClick={() => setSidebarOpen(!sidebarOpen)}
               aria-label="Toggle Seller Sidebar"
             >
-              ☰
+              <MenuIcon size={18} />
             </button>
             <Link to="/seller" className="brand-logo">
               <div className="brand-icon">
@@ -46,21 +47,24 @@ export function SellerLayout() {
 
           <div className="seller-status-header-info">
             <div className="shop-identity">
-              <span className="shop-icon">🏪</span>
+              <StoreIcon size={15} className="shop-icon" />
               <span className="shop-name">{profile?.shop_name || 'My Local Store'}</span>
             </div>
 
             {isApproved ? (
               <span className="status-pill status-verified" title="Storefront is live in customer search">
-                ✓ Verified Seller
+                <CheckIcon size={12} />
+                <span>Verified Seller</span>
               </span>
             ) : verificationStatus === 'rejected' ? (
               <span className="status-pill status-rejected" title="Application rejected">
-                ✕ Action Required
+                <CloseIcon size={12} />
+                <span>Action Required</span>
               </span>
             ) : (
               <span className="status-pill status-pending" title="Awaiting admin verification">
-                ⏳ Pending Verification
+                <span style={{ fontSize: '0.78rem' }}>⏳</span>
+                <span>Pending Verification</span>
               </span>
             )}
 
